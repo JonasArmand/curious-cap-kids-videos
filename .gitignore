@@ -1,0 +1,5 @@
+models/
+backgrounds/
+*.wav
+sheet_*.png
+__pycache__/
