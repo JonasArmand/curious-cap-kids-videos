@@ -32,3 +32,6 @@ Sky blue (not published), sunset orange, grass green, rain, salty sea.
 - Series idea: Cap (hat boy) + Pip (little blue bird). Nature and science, told as small stories/discoveries; vary format per episode (story, experiment, quiz, song) to avoid the "template/mass-produced" monetization problem.
 - Code: `build4.py` (any length, 2 voices, landscape via env `CCK_LAND=1`), `episodes/leaves_bgs.py` (backgrounds) + `episodes/leaves_story.py` (scenes + script). Run `CCK_LAND=1 PYTHONPATH=. python3 episodes/leaves_bgs.py`, then `PYTHONPATH=. python3 episodes/leaves_story.py --still` (check sheet4.png), then without `--still`.
 - Pilot `why_leaves_change_colour` (1:40) made, not published.
+
+## Learnings
+See IDEAS.md for research findings, strategy and the idea bank. Prefer long landscape videos (watch hours); vary the format each episode; add a '3 words to learn' end card.
