@@ -67,13 +67,19 @@ def build(name,scene,lines,bgs,voices,cam=None,sfx=(),bgdir='backgrounds',title=
     for b in bgs:
         f,_,fl=b.partition('|'); im=cv2.resize(cv2.imread(os.path.join(bgdir,f)),(W,H),interpolation=cv2.INTER_CUBIC)
         imgs.append(cv2.flip(im,1) if fl else im)
-    cam=cam or [(1.08+.04*(i%2),1.16-.04*(i%2),(.2+.6*(i%2))*(1 if i%3 else -1)) for i in range(n)]
+    cam=cam or [((1.05,1.18) if i%3==0 else (1.19,1.06) if i%3==1 else (1.08,1.15))+((.15+.7*(i%2))*(1 if i%2 else -1),) for i in range(n)]
     def layer(i,p,t):
-        z0,z1,pan=cam[i]; q=ease(p); z=z0+(z1-z0)*q
+        (z0,z1),pan=cam[i][:2],cam[i][2]; q=ease(p); z=z0+(z1-z0)*q
         tx=-(z-1)*W*(q*pan if pan>=0 else 1-q*(-pan))
-        img=cv2.warpAffine(imgs[i],np.float32([[z,0,tx],[0,z,H*(1-z)*.55]]),(W,H),borderMode=cv2.BORDER_REPLICATE)
+        sw=math.sin(t*.9+i)*6; sv=math.cos(t*.7+i)*4
+        img=cv2.warpAffine(imgs[i],np.float32([[z,0,tx+sw],[0,z,H*(1-z)*.55+sv]]),(W,H),borderMode=cv2.BORDER_REPLICATE)
+        # parallax: nearer grass/ground strip moves faster than the sky
+        zn=1+(z-1)*1.7; txn=tx*1.7+sw*1.6; yn=H*(1-zn)*.55+sv*1.4
+        near=cv2.warpAffine(imgs[i],np.float32([[zn,0,txn],[0,zn,yn]]),(W,H),borderMode=cv2.BORDER_REPLICATE)
+        ym=np.clip((np.arange(H,dtype=np.float32)/H-.66)/.12,0,1)[:,None,None]; img=(img*(1-ym)+near*ym).astype(np.uint8)
         c.save(); c.set_operator(cairo.OPERATOR_CLEAR); c.paint(); c.restore()
         scene(i,p,t,lines[i][0]); surf.flush(); b=np.frombuffer(surf.get_data(),np.uint8).reshape(H,W,4)
+        zf=1+(z-1)*1.2; b=cv2.warpAffine(b,np.float32([[zf,0,tx*1.2+sw*1.2+W*(1-zf)*.5*0],[0,zf,H*(1-zf)*.8+sv*1.2]]),(W,H))
         return cv2.add(cv2.multiply(img,cv2.merge([255-b[...,3]]*3),scale=1/255),cv2.cvtColor(b,cv2.COLOR_BGRA2BGR))
     def frame(t):
         i=max(k for k in range(n) if t>=bnd[k]-1e-9); p=(t-bnd[i])/(bnd[i+1]-bnd[i]); img=layer(i,p,t); XF=.5
