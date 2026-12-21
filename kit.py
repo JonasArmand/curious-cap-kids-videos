@@ -6,6 +6,7 @@ M=os.environ.get('KOKORO_DIR','models'); D=os.environ.get('BG_DIR','backgrounds'
 LAND=os.environ.get('CCK_LAND')=='1'
 W,H=(1920,1080) if LAND else (1080,1920); R=24000
 CAPY=30 if LAND else 230
+SHADE=os.environ.get('CCK_SHADE')=='1'
 cache={}
 def caption(words,hi,col=(1,.84,.1)):
     key=(tuple(words),hi,col)
@@ -65,9 +66,16 @@ def figure(x,y,t,pose,look=0,wow=False):
     c.new_path(); n=neck[1]
     for i,(dx,dy) in enumerate([(-55,8),(55,8),(108,68),(72,100),(60,82),(72,205),(-72,205),(-60,82),(-72,100),(-108,68)]):
         (c.line_to if i else c.move_to)(x+dx,n+dy)
-    c.close_path(); c.set_source_rgb(.08,.72,.74); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(11); c.stroke()
+    c.close_path()
+    if SHADE:
+        g=cairo.LinearGradient(x-100,n,x+100,n+205); g.add_color_stop_rgb(0,.25,.88,.86); g.add_color_stop_rgb(1,.03,.5,.56); c.set_source(g)
+    else: c.set_source_rgb(.08,.72,.74)
+    c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(11); c.stroke()
     hx,hy=x+look*8,neck[1]-105
     disc(hx,hy,125,(1,.98,.95,1),13)
+    if SHADE:
+        c.save(); c.new_path(); c.arc(hx,hy,121,0,7); c.clip(); g=cairo.RadialGradient(hx-45,hy-50,10,hx,hy,130); g.add_color_stop_rgba(0,1,1,1,.0); g.add_color_stop_rgba(.7,.55,.6,.8,.0); g.add_color_stop_rgba(1,.35,.4,.7,.38); c.set_source(g); c.paint()
+        g=cairo.RadialGradient(hx+60,hy+70,5,hx+60,hy+70,90); g.add_color_stop_rgba(0,1,.8,.6,.22); g.add_color_stop_rgba(1,1,.8,.6,0); c.set_source(g); c.paint(); c.restore()
     blink=(t%2.7)<.12
     for s in(-1,1):
         ex,ey=hx+s*44+look*22,hy-2
@@ -79,7 +87,10 @@ def figure(x,y,t,pose,look=0,wow=False):
         c.arc(hx+look*22,hy+25,42,.25*math.pi,.75*math.pi); c.set_source_rgb(*INK); c.set_line_width(11); c.stroke()
     # cap
     c.new_path(); c.arc(hx,hy-52,100,math.pi,2*math.pi); c.close_path()
-    c.set_source_rgb(1,.8,.08); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(11); c.stroke()
+    if SHADE:
+        g=cairo.LinearGradient(hx-90,hy-150,hx+90,hy-52); g.add_color_stop_rgb(0,1,.92,.3); g.add_color_stop_rgb(1,.9,.6,.02); c.set_source(g)
+    else: c.set_source_rgb(1,.8,.08)
+    c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(11); c.stroke()
     d=1 if look>=0 else -1
     line([(hx+d*40,hy-55),(hx+d*165,hy-48)],34,INK+(1,)); line([(hx+d*40,hy-55),(hx+d*165,hy-48)],18,(1,.8,.08,1))
 def dot(x,y,r,col,a=1):

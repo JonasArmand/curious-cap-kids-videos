@@ -1,4 +1,4 @@
-import os; os.environ['CCK_LAND']='1'
+import os; os.environ['CCK_LAND']='1'; os.environ['CCK_SHADE']='1'
 import math,random,cairocffi as cairo
 import kit, build4
 from kit import W,H,c,ease,disc,line,figure,INK
@@ -30,9 +30,13 @@ def pip(x,y,t,speak,k=1.0,look=1,fly=True):
 def qmark(x,y,s,a=1):
     c.save(); c.select_font_face('DejaVu Sans',0,cairo.FONT_WEIGHT_BOLD); c.set_font_size(130*s); c.move_to(x,y); c.text_path('?'); c.set_source_rgba(.05,.05,.07,a); c.set_line_width(16*s); c.stroke_preserve(); c.set_source_rgba(1,.9,.2,a); c.fill(); c.restore()
 def label(x,y,txt,col,a=1,sz=54):
-    c.save(); c.select_font_face('DejaVu Sans',0,cairo.FONT_WEIGHT_BOLD); c.set_font_size(sz); w=c.text_extents(txt)[4]
-    c.new_path(); c.rectangle(x-w/2-24,y-sz-6,w+48,sz+34); c.set_source_rgba(.05,.05,.07,.75*a); c.fill()
-    c.move_to(x-w/2,y); c.set_source_rgba(*col,a); c.show_text(txt); c.restore()
+    if a<=0: return
+    c.save(); c.select_font_face('DejaVu Serif',1,0); c.set_font_size(sz*.9); w=c.text_extents(txt)[4]; h=sz*1.5
+    for d,al in ((10,.10),(6,.12),(3,.14)):
+        c.new_path(); c.rectangle(x-w/2-30-d,y-sz-10-d+10,w+60+2*d,h+2*d); c.set_source_rgba(0,0,0,al*a); c.fill()
+    c.new_path(); c.rectangle(x-w/2-30,y-sz-10,w+60,h); c.set_source_rgba(.97,.97,1,.96*a); c.fill()
+    c.new_path(); c.rectangle(x-w/2-30,y-sz-10,10,h); c.set_source_rgba(*col,a); c.fill()
+    c.move_to(x-w/2,y-4); c.set_source_rgba(.1,.12,.2,a); c.show_text(txt); c.restore()
 def falling(t,n=14,seed=1,cols=(ORANGE,YEL,RED),s=.2):
     r=random.Random(seed)
     for k in range(n):
@@ -132,4 +136,4 @@ lines=[('cap',"Good morning, explorers! Today, Pip and I are going on an autumn 
 ('cap',"Thanks for exploring with us. See you next time!")]
 bgs=['l_A.jpg','l_B.jpg','l_A.jpg|flip','l_C.jpg','l_C.jpg|flip','l_C2.jpg','l_D.jpg','l_B.jpg|flip','l_E.jpg','l_B.jpg','l_E.jpg|flip','l_F.jpg','l_F.jpg|flip','l_H.jpg','l_H.jpg|flip','l_A.jpg|flip','l_G.jpg|flip','l_G.jpg']
 voices={'cap':('am_michael',1.0,(1,.84,.1)),'pip':('af_heart',1.05,(1,.45,.7))}
-build4.build('why_leaves_change_colour',sc,lines,bgs,voices,sfx=[(1,1.2,'pop'),(3,2.5,'ding'),(5,1.0,'pop'),(7,.8,'ding'),(8,.6,'ding'),(10,2.0,'ding'),(15,3.0,'pop'),(15,4.2,'pop')])
+build4.build('why_leaves_change_colour',sc,lines,bgs,voices,title=('AUTUMN ADVENTURE','Why do leaves','change colour?'),sfx=[(1,1.2,'pop'),(3,2.5,'ding'),(5,1.0,'pop'),(7,.8,'ding'),(8,.6,'ding'),(10,2.0,'ding'),(15,3.0,'pop'),(15,4.2,'pop')])

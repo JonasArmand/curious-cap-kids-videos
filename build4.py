@@ -25,9 +25,37 @@ def speak4(lines,voices,wav,lead=.6,gap=.65,tail=2.6):
                 cp.append((st,pos+real*acc/sum(wl),[q.strip(',.!?').upper() for q in gr],hi,col))
         pos+=dur+gap
     voice=voice[:int(TOTAL*R)]; sf.write(wav,voice,R); return voice,starts,[s+len(x)/R for s,x in zip(starts,a)],cp,TOTAL
-def build(name,scene,lines,bgs,voices,cam=None,sfx=(),bgdir='backgrounds'):
-    kit.cache.clear(); voice,starts,ends,kit.caps,TOTAL=speak4(lines,voices,name+'.wav'); n=len(lines)
-    bnd=[0]+[s-.5 for s in starts[1:]]+[TOTAL]; print('total',round(TOTAL,1),'s')
+def make_grade():
+    yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
+    v=1-.34*np.clip(((xx-W/2)/(W*.62))**2+((yy-H*.5)/(H*.66))**2-.12,0,1.4); vig=np.dstack([v]*3)
+    rays=np.zeros((H,W,3),np.float32)
+    for k in range(6):
+        x0=W*(.05+k*.19); m=np.clip(1-np.abs((xx-x0)-yy*.55)/(W*.045),0,1)**2; rays+=m[...,None]*np.array([.55,.7,1.0],np.float32)*10
+    rays=np.roll(rays,0,1); gr=[np.random.default_rng(k).normal(0,4.5,(H,W,1)).astype(np.float32) for k in range(6)]
+    return vig,rays,gr
+def grade(img,t,G):
+    vig,rays,gr=G; f=img.astype(np.float32)
+    sm=cv2.resize(img,(W//4,H//4),interpolation=cv2.INTER_AREA); b=cv2.GaussianBlur(sm,(0,0),9).astype(np.float32); b=cv2.resize(np.clip(b-110,0,255),(W,H))
+    f=f+.55*b+np.roll(rays,int(t*20)%W,1)*(.6+.4*math.sin(t*.7))
+    f=f*vig*np.array([1.0,.99,.96],np.float32)+gr[int(t*24)%6]
+    return np.clip(f,0,255).astype(np.uint8)
+def title_card(t,parts,lead):
+    c.save(); c.set_operator(cairo.OPERATOR_CLEAR); c.paint(); c.restore()
+    k=lambda a,b:ease((t-a)/b)
+    c.select_font_face('DejaVu Sans',0,cairo.FONT_WEIGHT_BOLD); c.set_font_size(34); lab=parts[0]; w=c.text_extents(lab)[4]
+    c.set_source_rgba(.35,.6,1,k(.1,.5)); c.move_to(W/2-w/2-len(lab)*4,H/2-130); 
+    for ch in lab: c.show_text(ch); c.rel_move_to(8,0)
+    x=W/2; 
+    a_t,b_t=parts[1],parts[2]; c.select_font_face('DejaVu Serif',0,0); c.set_font_size(120); w1=c.text_extents(a_t+' ')[4]
+    c.select_font_face('DejaVu Serif',1,0); c.set_font_size(120); w2=c.text_extents(b_t)[4]
+    x0=W/2-(w1+w2)/2; y=H/2+20
+    c.select_font_face('DejaVu Serif',0,0); c.set_font_size(120); c.move_to(x0,y+(1-k(.3,.6))*30); c.set_source_rgba(1,1,1,k(.3,.6)); c.show_text(a_t)
+    c.select_font_face('DejaVu Serif',1,0); c.set_font_size(120); c.move_to(x0+w1,y+(1-k(.9,.6))*30); c.set_source_rgba(1,.62,.2,k(.9,.6)); c.show_text(b_t)
+def build(name,scene,lines,bgs,voices,cam=None,sfx=(),bgdir='backgrounds',title=None):
+    LEAD=3.6 if title else .6
+    kit.cache.clear(); voice,starts,ends,kit.caps,TOTAL=speak4(lines,voices,name+'.wav',lead=LEAD); n=len(lines); GR=make_grade()
+    bnd=[0]+[s-.5 for s in starts[1:]]+[TOTAL]
+    if title: bnd[0]=0; print('total',round(TOTAL,1),'s')
     mix=voice.astype(np.float64).copy(); mu=music(int(TOTAL)+1); mus=np.zeros_like(mix); m=min(mix.size,mu.size); mus[:m]=mu[:m]
     mus*=np.minimum(1,(TOTAL-np.arange(mix.size)/SR)/2.5).clip(0,1)
     vv=np.convolve(np.abs(mix),np.ones(int(.3*SR))/(.3*SR),'same'); duck=1-.6*np.clip(vv/.06,0,1)
@@ -51,9 +79,14 @@ def build(name,scene,lines,bgs,voices,cam=None,sfx=(),bgdir='backgrounds'):
         i=max(k for k in range(n) if t>=bnd[k]-1e-9); p=(t-bnd[i])/(bnd[i+1]-bnd[i]); img=layer(i,p,t); XF=.5
         if i<n-1 and t>bnd[i+1]-XF:
             a=ease((t-(bnd[i+1]-XF))/XF); img=cv2.addWeighted(img,1-a,layer(i+1,0,t),a,0)
-        draw(img,t); return img
+        if title and t<LEAD:
+            bg=np.zeros((H,W,3),np.uint8); bg[:]=(38,24,18); title_card(t,title,LEAD); surf.flush(); b=np.frombuffer(surf.get_data(),np.uint8).reshape(H,W,4)
+            card=cv2.add(cv2.multiply(bg,cv2.merge([255-b[...,3]]*3),scale=1/255),cv2.cvtColor(b,cv2.COLOR_BGRA2BGR)); a=ease((t-(LEAD-.7))/.7)
+            img=cv2.addWeighted(card,1-a,img,a,0) if a>0 else card
+        img=grade(img,t,GR); draw(img,t); return img
     if '--still' in sys.argv:
-        ts=[(bnd[i]*.35+bnd[i+1]*.65) for i in range(n)]; tw,th=(480,270) if W>H else (270,480); cols=4
+        ts=[(bnd[i]*.35+bnd[i+1]*.65) for i in range(n)]
+        if title: ts=[1.9]+ts[:3]+[ts[3],ts[6],ts[8],ts[13]]; tw,th=(480,270) if W>H else (270,480); cols=4
         fr=[cv2.resize(frame(t),(tw,th)) for t in ts]
         while len(fr)%cols: fr.append(np.zeros_like(fr[0]))
         cv2.imwrite('sheet4.png',np.vstack([np.hstack(fr[r:r+cols]) for r in range(0,len(fr),cols)])); print('bnd',[round(x,1) for x in bnd]); return
