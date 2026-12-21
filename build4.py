@@ -92,7 +92,10 @@ def build(name,scene,lines,bgs,voices,cam=None,sfx=(),bgdir='backgrounds',title=
         img=grade(img,t,GR); draw(img,t); return img
     if '--still' in sys.argv:
         ts=[(bnd[i]*.35+bnd[i+1]*.65) for i in range(n)]
-        if title: ts=[1.9]+ts[:3]+[ts[3],ts[6],ts[8],ts[13]]; tw,th=(480,270) if W>H else (270,480); cols=4
+        base=ts
+        if title: ts=[1.9]+ts[:3]+[ts[3],ts[6],ts[8],ts[13]]
+        if os.environ.get('STILLS'): ts=[base[int(k)] for k in os.environ['STILLS'].split(',')]
+        if title: tw,th=(480,270) if W>H else (270,480); cols=4
         fr=[cv2.resize(frame(t),(tw,th)) for t in ts]
         while len(fr)%cols: fr.append(np.zeros_like(fr[0]))
         cv2.imwrite('sheet4.png',np.vstack([np.hstack(fr[r:r+cols]) for r in range(0,len(fr),cols)])); print('bnd',[round(x,1) for x in bnd]); return
