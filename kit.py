@@ -3,34 +3,39 @@ An episode file does: from kit import *; then build(name, scene, texts, imgs).""
 import os,sys,subprocess,re,math,numpy as np,soundfile as sf,cairocffi as cairo,cv2
 from kokoro_onnx import Kokoro
 M=os.environ.get('KOKORO_DIR','models'); D=os.environ.get('BG_DIR','backgrounds')
-W,H,R=1080,1920,24000
+LAND=os.environ.get('CCK_LAND')=='1'
+W,H=(1920,1080) if LAND else (1080,1920); R=24000
+CAPY=30 if LAND else 230
 cache={}
-def caption(words,hi):
-    key=(tuple(words),hi)
+def caption(words,hi,col=(1,.84,.1)):
+    key=(tuple(words),hi,col)
     if key in cache: return cache[key]
     surf=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,420); c=cairo.Context(surf)
-    c.select_font_face('DejaVu Sans',0,cairo.FONT_WEIGHT_BOLD); size=100; c.set_font_size(size)
-    wid=lambda s:c.text_extents(s)[4]
-    lines=[[]]
-    for i,w in enumerate(words):
-        if lines[-1] and wid(' '.join([words[x] for x in lines[-1]]+[w]))>940: lines.append([])
-        lines[-1].append(i)
+    c.select_font_face('DejaVu Sans',0,cairo.FONT_WEIGHT_BOLD)
+    for size in ((84,76,68,60) if LAND else (100,88,76,66)):
+        c.set_font_size(size); wid=lambda s:c.text_extents(s)[4]
+        lines=[[]]
+        for i,w in enumerate(words):
+            if lines[-1] and wid(' '.join([words[x] for x in lines[-1]]+[w]))>(W-140): lines.append([])
+            lines[-1].append(i)
+        if len(lines)<=2: break
     c.set_line_join(1)
     for li,l in enumerate(lines):
-        x=(W-wid(' '.join(words[i] for i in l)))/2; y=130+li*128
+        x=(W-wid(' '.join(words[i] for i in l)))/2; y=130+li*int(size*1.28)
         for i in l:
             c.move_to(x,y); c.text_path(words[i]); c.set_source_rgb(.04,.05,.08); c.set_line_width(22); c.stroke_preserve()
-            c.set_source_rgb(*((1,.84,.1) if i==hi else (1,1,1))); c.fill()
+            c.set_source_rgb(*(col if i==hi else (1,1,1))); c.fill()
             x+=wid(words[i]+' ')
     surf.flush()
     b=np.frombuffer(surf.get_data(),np.uint8).reshape(420,W,4).copy()
     cache[key]=(b[...,:3],255-b[...,3:4]); return cache[key]
 def draw(f,t):
-    for i,(s,e,w,hi) in enumerate(caps):
-        nxt=caps[i+1][0] if i+1<len(caps) else 30
+    for i,cp in enumerate(caps):
+        s,e,w,hi=cp[:4]; col=cp[4] if len(cp)>4 else (1,.84,.1)
+        nxt=caps[i+1][0] if i+1<len(caps) else 1e9
         if s<=t<min(nxt,e+.35):
-            rgb,inv=caption(w,hi); roi=f[230:650]
-            f[230:650]=cv2.add(cv2.multiply(roi,np.repeat(inv,3,2),scale=1/255),rgb)
+            rgb,inv=caption(w,hi,col); roi=f[CAPY:CAPY+420]
+            f[CAPY:CAPY+420]=cv2.add(cv2.multiply(roi,np.repeat(inv,3,2),scale=1/255),rgb)
             return
 
 surf=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(surf)

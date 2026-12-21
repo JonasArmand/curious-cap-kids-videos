@@ -24,8 +24,12 @@ def sc(i,p,t):
     else:
         figure(300,g,t,'cheer',0)
         for n in range(8): disc(120+n*120+30*math.sin(t*3+n),700+80*math.sin(t*2+n*2),14,(.25,.55,1,.9),3)
-T=["Why is the sky blue? Let's find out!","Sunlight looks white, but it hides every colour.","Air is full of tiny, tiny specks.","Blue light bounces around the most.","That blue reaches your eyes. So the sky looks blue!"]
-import build2
-build2.build('why_is_the_sky_blue_v2',sc,T,[(f'{k}.jpg',1) for k in (1,2,3,4,5)],
+T=["Have you ever wondered why the sky is blue? Let's find out!",
+"Sunlight looks white, but it is really made of every colour of the rainbow.",
+"On its way down, it travels through the air, which is full of tiny, tiny specks.",
+"Red light zooms straight through, but blue light bounces off the specks and scatters all across the sky.",
+"So when you look up, blue light is coming from everywhere, and that is why the sky looks blue!"]
+import build3
+build3.build('why_is_the_sky_blue',sc,T,[f'{k}.jpg' for k in (1,2,3,4,5)],
  cam=[(1.12,1.2,.3),(1.1,1.22,.8),(1.12,1.2,-1),(1.25,1.12,.6),(1.2,1.12,.2)],sky_scenes={0,2,3,4},
- sfx=[(7.0,'ding'),(12.6,'pop'),(13.0,'pop'),(13.4,'pop'),(18.8,'pop'),(19.3,'pop'),(26.6,'ding'),(27.2,'ding')])
+ sfx=[(1,1.0,'ding'),(3,1.6,'pop'),(3,2.0,'pop'),(3,2.4,'pop'),(4,3.4,'ding'),(4,4.0,'ding')])

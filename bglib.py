@@ -1,5 +1,6 @@
 import math,random,numpy as np,cv2,cairocffi as cairo
-W,H=1080,1920; rnd=random.Random(11)
+import os
+W,H=(1920,1080) if os.environ.get('CCK_LAND')=='1' else (1080,1920); rnd=random.Random(11)
 import os; os.makedirs('backgrounds',exist_ok=True)
 def layer(): s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); return s,cairo.Context(s)
 def arr(s): s.flush(); return np.frombuffer(s.get_data(),np.uint8).reshape(H,W,4).copy()

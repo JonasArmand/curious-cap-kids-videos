@@ -27,3 +27,8 @@ Sky blue (not published), sunset orange, grass green, rain, salty sea.
 - build2 adds quiet music (ducked under voice), whoosh on cuts, pops/dings, camera zoom/pan, drifting clouds, flash transitions.
 - Reference style: flat 2D vector scenes with camera moves, sound and small animated graphics.
 - Example: why_is_the_sky_blue (made, not published).
+
+## Style v4 — long landscape episodes with a story (pilot 2026-12-21)
+- Series idea: Cap (hat boy) + Pip (little blue bird). Nature and science, told as small stories/discoveries; vary format per episode (story, experiment, quiz, song) to avoid the "template/mass-produced" monetization problem.
+- Code: `build4.py` (any length, 2 voices, landscape via env `CCK_LAND=1`), `episodes/leaves_bgs.py` (backgrounds) + `episodes/leaves_story.py` (scenes + script). Run `CCK_LAND=1 PYTHONPATH=. python3 episodes/leaves_bgs.py`, then `PYTHONPATH=. python3 episodes/leaves_story.py --still` (check sheet4.png), then without `--still`.
+- Pilot `why_leaves_change_colour` (1:40) made, not published.
