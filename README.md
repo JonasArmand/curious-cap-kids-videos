@@ -19,3 +19,11 @@ Every publish needs the owner's yes first.
 
 ## Topics already used
 Sky blue (not published), sunset orange, grass green, rain, salty sea.
+
+## Style v2 (drawn backgrounds, music, sfx, camera moves) — default from 2026-12-21
+- No TikTok images needed. Backgrounds are drawn in code: `bglib.py` (sky, glow, cloud, hill, stars, grass helpers).
+- Episode = `episodes/<topic>_bgs.py` (draws 5 different backgrounds into `backgrounds/`) + `episodes/<topic>.py` (foreground `sc(i,p,t)`, 5 narration lines, then `build2.build(...)` with `cam`, `sky_scenes`, `sfx`).
+- Run from repo root: `KOKORO_DIR=<models dir> python3 episodes/<topic>_bgs.py && python3 episodes/<topic>.py --still` (check sheet2.png) then without `--still`.
+- build2 adds quiet music (ducked under voice), whoosh on cuts, pops/dings, camera zoom/pan, drifting clouds, flash transitions.
+- Reference style: flat 2D vector scenes with camera moves, sound and small animated graphics.
+- Example: why_is_the_sky_blue (made, not published).
