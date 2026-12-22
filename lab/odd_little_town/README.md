@@ -17,6 +17,16 @@
 - Framing: heads, eggs and props fully in frame, never hidden by a held object, big text or the caption.
 - Cast: Bo (green shirt, the underdog), Mia, Max, Zoe, Leo.
 
+## Look to aim for (Jonas, 22 Dec 2026: "more like" the big "In this town" channels; seen in a 1:48 video with 9.7M views)
+- Places: a NEW, fully furnished place every 2-4 s (kitchen, bathroom, classroom, main street with shops and towers, town square with fountain), not the same road again. Rooms have floor, walls, ceiling, window and 6+ props.
+- Surfaces: tiles, stripes, wood, brick, asphalt, glass windows, soft fabric (canvas textures), not only flat colours. Bright, slightly overexposed daylight, soft contact shadows, blue sky with thin clouds. One or two shots with a strong other mood (neon, night).
+- People: chunkier, blockier toy people of our OWN design (own proportions, rounded edges, own faces), many extras in the background doing things. Everyday actions: eating, brushing teeth, sitting at a desk.
+- One huge, funny creature or object towering over the street as the big picture of the video.
+- Camera: wide shot down a street, then close at table height; always drifting.
+- Captions: one lower-case word, rounded bold, yellow-green with thick black outline, about 3/4 down.
+- Length 60-110 s: the strange rule shown in 4-5 everyday situations first, then the problem, then the twist.
+- Take the craft, never his stories, characters, sets or any game's avatars.
+
 ## Stories
 | Story | File | Status |
 |---|---|---|
