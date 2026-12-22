@@ -80,7 +80,9 @@ def main(CUTS,sfx,bright=(),out=None):
         return o
     def drip():
         w=np.arange(int(.12*SR))/SR; return np.sin(2*np.pi*(700+4200*w)*w)*np.exp(-w*32)
-    for s,t,g in sfx: place(mix,{'pop':popS,'ding':ding,'shim':shim,'splash':splash,'drip':drip}[s](),t,g)
+    def purr():
+        n=int(1.5*SR); u=np.arange(n)/SR; x=np.convolve(rg.normal(0,1,n),np.ones(26)/26,'same')*3; o=(x*.55+.6*np.sin(2*np.pi*75*u)+.4*np.sin(2*np.pi*150*u))*np.clip(np.sin(2*np.pi*25*u)+.25,0,1.2)*(.75+.25*np.sin(2*np.pi*1.3*u)); return o*np.minimum(1,u/.15)*np.minimum(1,(1.5-u)/.3)*.35
+    for s,t,g in sfx: place(mix,{'purr':purr,'pop':popS,'ding':ding,'shim':shim,'splash':splash,'drip':drip}[s](),t,g)
     sf.write(f'{WK}/mix.wav',mix/max(1,np.abs(mix).max()),SR); h=NF//2; ps=[subprocess.Popen([sys.executable,sys.argv[0],'seg',str(x),str(y),f'{WK}/{G.NAME}_{q}.mp4']) for q,(x,y) in enumerate(((0,h),(h,NF)))]
     assert not any([p.wait() for p in ps]); open(f'{WK}/l.txt','w').write(''.join(f"file '{WK}/{G.NAME}_{q}.mp4'\n" for q in(0,1)))
     subprocess.check_call(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',f'{WK}/l.txt','-i',f'{WK}/mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart',out]); print('done',out)

@@ -34,3 +34,7 @@
 - Planet rhyme / Weather rhyme / Colour-mixing rhyme
 ### Rules
 Kid-safe, correct facts (verify by search when unsure), no brands, real people or copyrighted songs, no medical/danger topics.
+
+## Made 2026-12-22 (v5 shorts, do not repeat)
+- What If You Never Blinked? (26 Dec) / Why Do Cats Purr? (27 Dec) / What Happens When You Sneeze? (28 Dec) / Why Do We Yawn? (29 Dec)
+- Reusable props for body and animal topics: toon/props_body.py (cat, brain, giant eye, dust friends)

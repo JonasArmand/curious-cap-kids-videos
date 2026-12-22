@@ -75,7 +75,7 @@ def poses(t,keys):
         if t<=t0: break
         k=back((t-t0)/.42,1.4); q=POSE[n]; P=[[lerp(P[i][j],q[i][j],k) for j in(0,1)] for i in(0,1)]
     return P
-def boy(c,x,y,k,t,arms,mouth=0.,look=(0,0),d=1,talk=0.,walk=None,look2=CAPC,shadow=.35,tilt=0.,hop=0.,helmet=False,float_=False,sh_dx=0.):
+def boy(c,x,y,k,t,arms,mouth=0.,look=(0,0),d=1,talk=0.,walk=None,look2=CAPC,shadow=.35,tilt=0.,hop=0.,helmet=False,float_=False,sh_dx=0.,eyes='auto'):
     """d=1 faces right. Arm index 0 = back/left on screen, 1 = right on screen."""
     c.save(); c.translate(x,y); c.scale(k,k)
     if shadow: 
@@ -115,7 +115,7 @@ def boy(c,x,y,k,t,arms,mouth=0.,look=(0,0),d=1,talk=0.,walk=None,look2=CAPC,shad
     c.save(); c.new_path(); c.arc(0,hy,119,0,7); c.clip(); c.set_source(rad(-45,hy-50,10,0,hy,130,(0,(1,1,1,0)),(.7,(.55,.6,.8,0)),(1,(.35,.4,.7,.38)))); c.paint(); c.set_source(rad(60,hy+70,5,60,hy+70,90,(0,(1,.8,.6,.22)),(1,(1,.8,.6,0)))); c.paint()
     if not look2['hair']: c.set_source(lin(0,hy-52,0,hy-14,(0,(.25,.2,.35,.35)),(1,(.25,.2,.35,0)))); c.paint()     # cap shadow on the face
     c.restore()
-    blink=(t*1.0+x*.013)%3.1<.13
+    blink=(t*1.0+x*.013)%3.1<.13 if eyes=='auto' else eyes=='shut'
     for s in(-1,1):
         ex,ey=s*44+fx,hy+fy
         if blink: line(c,[(ex-13,ey),(ex+13,ey)],9,INK)
@@ -138,7 +138,7 @@ def boy(c,x,y,k,t,arms,mouth=0.,look=(0,0),d=1,talk=0.,walk=None,look2=CAPC,shad
         c.set_source_rgba(1,1,1,.75); c.set_line_width(12); c.arc(0,hy-14,164,math.pi*1.12,math.pi*1.32); c.stroke()
     c.restore()
 # ---------- Pip ----------
-def pip(c,x,y,k,t,mouth=0.,look=(0,0),talk=0.,shadow=None,flap=1.,rot=0.,helmet=False):
+def pip(c,x,y,k,t,mouth=0.,look=(0,0),talk=0.,shadow=None,flap=1.,rot=0.,helmet=False,eyes='auto'):
     fy=14*math.sin(t*3.2)*flap; 
     if shadow is not None:
         c.save(); c.translate(x,shadow); s=k*(1-fy/90); c.scale(s,s*.2); c.set_source(rad(0,0,10,0,0,90,(0,(0,0,0,.4)),(1,(0,0,0,0)))); c.arc(0,0,90,0,7); c.fill(); c.restore()
@@ -148,7 +148,7 @@ def pip(c,x,y,k,t,mouth=0.,look=(0,0),talk=0.,shadow=None,flap=1.,rot=0.,helmet=
     line(c,[(0,-70),(6*math.sin(t*5),-98)],7,INK); disc(c,6*math.sin(t*5),-102,9,(1,.4,.5),5)
     disc(c,0,0,72,(.35,.62,1),9); c.save(); c.new_path(); c.arc(0,0,67,0,7); c.clip(); c.set_source(rad(-22,-28,6,0,0,74,(0,(.72,.88,1,.75)),(.5,(.4,.66,1,.0)),(1,(.05,.15,.55,.5)))); c.paint(); c.restore()
     c.save(); c.new_path(); c.arc(0,0,67,0,7); c.clip(); c.new_path(); c.arc(0,24,47,0,7); c.set_source(lin(0,-20,0,72,(0,(.86,.94,1)),(1,(.6,.76,.96)))); c.fill(); c.restore()
-    lx,ly=look; blink=(t+1.3)%2.7<.12
+    lx,ly=look; blink=(t+1.3)%2.7<.12 if eyes=='auto' else eyes=='shut'
     for s in(-1,1):
         if blink: line(c,[(s*26+lx*6-12,-14),(s*26+lx*6+12,-14)],7,INK)
         else: disc(c,s*26+lx*6,-14+ly*3,16,(1,1,1),6); disc(c,s*26+lx*12,-13+ly*8,7.5,INK); disc(c,s*26+lx*12+2.5,-16+ly*8,2.6,(1,1,1))
