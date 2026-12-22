@@ -57,11 +57,11 @@ def blanket(c,x,y,s): c.save(); c.translate(x,y); c.scale(s,s*.24); c.rotate(.78
 def bite(t,i,a,b):
     g=W_(0,'GULP'); sw=W_(0,'SWALLOW')-.1; cm=cam(t,a,b,(850,510,1.18),(800,500,1.34)); f=gard(t,cm)
     def d(c):
-        blanket(c,760,940,1.5); C(c,t,i,720,930,.98,[(0,'eat'),(g+.55,'open'),(sw+.3,'tummy')],(.5,.3) if t<g+.4 else (.05,.6) if t>sw else (.1,0),mouth=max(moth(i,t,'cap')[0],.8 if t<g+.1 else 0)); P(c,t,i,1130,430,1.1,(-.9,.2),shadow=935,hat=None)
+        blanket(c,760,940,1.5); C(c,t,i,720,930,.98,[(0,'eat'),(g+.55,'open'),(sw+.3,'tummy')],(.5,.3) if t<g+.4 else (.05,.6) if t>sw else (.1,0),mouth=max(moth(i,t,'cap')[0],.8 if t<g+.46 else 0)); P(c,t,i,1130,430,1.1,(-.9,.2),shadow=935,hat=None)
         if t<g+.55: melon(c,850,560,.62,-.55,1)
         else: melon(c,1040,800,.62,.4,1)
         u=(t-g-.02)/.5
-        if 0<u<1.2: seed(c,lerp(815,734,cl(u)),lerp(500,545,cl(u))-40*math.sin(math.pi*cl(u)),.34*(1-.7*sm(.8,1.1,u)),t,2*u,z=False)
+        if 0<u<1.2: seed(c,lerp(835,742,cl(u)),lerp(590,548,cl(u)),.24*(1-.7*sm(.75,1.1,u)),t,-1.5*u,z=False)
     return labs(fdraw(f,d,cm,rim=RM),(t,'GULP!',1230,170,140,GR,g,sw-.05),(t,'A SEED!',1220,150,130,GOLD,sw+.2,INF))
 def earhead(c,t,i,x,y,k,gk):   # what Pip is afraid of
     for e in(-1,1): c.save(); c.translate(x+e*118*k,y-455*k); c.rotate(e*1.0); sprout(c,0,0,1.25*k,gk,t+e); c.restore()
@@ -107,11 +107,12 @@ def wave(t,a,T=1.35): return -260+((t-a)%T)/T*760
 def fpipe(t,i,a,b):
     so=W_(6,'SOMETHING')-.15; cs=W_(6,'CAN')-.1; q=t-a; wv=wave(t,so,1.5) if t>so else -400; cm=cam(t,a,b,(960,540,1.04),(960,520,1.16)); push=30*math.sin(cl((wv+260)/760)*math.pi) if t>so else 0; f=plate(INB,cm,.2)
     f=fdraw(f,lambda c:(pipe(c,t,q*240,wv),ride(c,960,600+push,1.1,t,.5*math.exp(-((wv-440)/120)**2)),inset(c,t,i)),cm); return labs(f,(t,'FOOD PIPE',1420,190,120,WHT,W_(6,'FOOD')-.1,so),(t,'WHAT PUSHES?',1420,190,110,GOLD,so,INF))
+def musy(wv): return max(560,min(760,wv+330),760-200*sm(-260,170,wv))   # pushed down by the squeeze, then drifts back: never jumps
 @shot(cut(7))
 def musc(t,i,a,b):
     pa=W_(7,'LIKE')-.2; sq=W_(7,'SQUEEZE')-.35; q=t-a; wv=wave(t,sq,1.3) if t>sq else wave(t,sq-2.6,1.3); cm=cam(t,a,b,(960,540,1.12),(960,540,1.05)); f=plate(INB,cm,.2)
     def d(c):
-        pipe(c,t,q*300,wv); ride(c,960,min(760,wv+330) if wv>-100 else 560,1.05,t,.6); squeeze_arrows(c,max(150,wv),pop(t,sq),t) if t>sq and wv>60 else None; inset(c,t,i); k=pop(t,pa,.5)
+        pipe(c,t,q*300,wv); ride(c,960,musy(wv),1.05,t,.6*cl((wv+100)/330)); squeeze_arrows(c,wv,pop(t,sq),t) if sq<t<pa and wv>310 else None; inset(c,t,i); k=pop(t,pa,.5)
         if k>.01:
             z=.5+.5*math.sin((t-pa)*3.4-1.2); c.save(); c.translate(1545,660); c.scale(k*.92,k*.92); rrect(c,-290,-300,580,600,46); c.set_source(lin(0,-300,0,300,(0,hx('fff6d8')),(1,hx('ffd98a')))); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(13); c.stroke()
             for e in(-1,1): line(c,[(e*250,-30),(e*(128-46*z),-40)],38,INK); disc(c,e*(118-46*z),-40,34,INK)
@@ -195,9 +196,9 @@ def out(t,i,a,b):
     dy=W_(20,'ONE')-.2; to=W_(20,'TOILET')-.45; pl=W_(20,'PLOP')-.05
     if t<to:
         cm=cam(t,a,to,(960,560,1.08),(980,550,1.18)); D=['1','2','3']
-        return labs(fdraw(gard(t,cm),lambda c:(C(c,t,i,520,930,.88,[(0,'open'),(dy,'point')],(.2,0) if t<dy else (.9,-.1)),P(c,t,i,820,400,1.05,(.1,.2) if t<dy else (.9,.1),shadow=935),[(c.save(),c.translate(1080+q*230,560),c.scale(pop(t,dy+.22*q)+.001,pop(t,dy+.22*q)+.001),rrect(c,-98,-120,196,240,26),c.set_source_rgb(1,1,1),c.fill_preserve(),c.set_source_rgb(*INK),c.set_line_width(11),c.stroke(),rrect(c,-98,-120,196,66,26),c.set_source_rgb(.95,.35,.38),c.fill_preserve(),c.set_source_rgb(*INK),c.stroke(),text(c,n,0,42,150,(.25,.32,.5),1,0),c.restore()) for q,n in enumerate(D)] if t>dy else None),cm,rim=RM),(t,'1 TO 3 DAYS',1310,270,120,GOLD,dy,INF))
+        return labs(fdraw(gard(t,cm),lambda c:(C(c,t,i,520,930,.88,[(0,'open'),(dy,'point')],(.2,0) if t<dy else (.9,-.1)),P(c,t,i,800,330,.95,(.1,.2) if t<dy else (.9,.1),shadow=935),[(c.save(),c.translate(1080+q*230,560),c.scale(pop(t,dy+.22*q)+.001,pop(t,dy+.22*q)+.001),rrect(c,-98,-120,196,240,26),c.set_source_rgb(1,1,1),c.fill_preserve(),c.set_source_rgb(*INK),c.set_line_width(11),c.stroke(),rrect(c,-98,-120,196,66,26),c.set_source_rgb(.95,.35,.38),c.fill_preserve(),c.set_source_rgb(*INK),c.stroke(),text(c,n,0,42,150,(.25,.32,.5),1,0),c.restore()) for q,n in enumerate(D)] if t>dy else None),cm,rim=RM),(t,'1 TO 3 DAYS',1350,290,110,GOLD,dy,INF))
     q=t-pl; sh=9*math.sin(q*40)*math.exp(-5*q) if q>0 else 0; cm=Cam(960+sh,560+sh,1.02+.05*(t-to)); f=plate(BATH,cm,1.)
-    return labs(fdraw(f,lambda c:(P(c,t,i,460,620,1.4,(.9,0),shadow=950,eyes='auto'),[ (lambda p,x:drop(c,x,lerp(880,760,p)-0,20*math.sin(math.pi*min(1,p+.05)),a=.9))(cl(q*1.6-z*.12),830+z*65) for z in range(5) if 0<q*1.6-z*.12<1] if q>0 else None),cm),(t,'PLOP!',1610,420,150,(.6,.9,1),pl,INF))
+    return labs(fdraw(f,lambda c:(P(c,t,i,460,620,1.4,(.9,0),shadow=950,eyes='auto'),),cm),(t,'PLOP!',1610,420,150,(.6,.9,1),pl,INF))
 @shot(cut(21))
 def bye1(t,i,a,b):
     cc=W_(21,'CASE')-.15; cm=cam(t,a,b,(900,560,1.14),(880,560,1.24)); f=plate(BATH,cm,1.); return labs(fdraw(f,lambda c:(P(c,t,i,520,560,1.6,(.3,.1),shadow=950,rot=7*math.sin(t*12) if t<cc else 0,eyes='shut' if t<W_(21,'BYE')-.1 else 'auto'),),cm),(t,'CASE',1600,340,112,GR,cc,INF),(t,'CLOSED!',1600,460,112,GR,W_(21,'CLOSED')-.12,INF))
