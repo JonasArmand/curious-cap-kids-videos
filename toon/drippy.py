@@ -1,11 +1,24 @@
+"""LOOPS (see LOOPS.md). Main loop: where does the rain go?
+line | opens | closes
+0  | MAIN: where does the rain go? |
+1  | where does Drippy live? |
+2  | LONG: how will Drippy get back home? | in a cloud
+4  | where did Drippy land? | 5: on a mountain
+7  | reminder: home is far away. Where does the river go? | 8: to the sea
+9  | what does the sun do to Drippy? |
+10 | invisible: where did Drippy go? | 11: up, into a new cloud
+12 | | LONG: back home
+13 | | MAIN: down, along, and up again (the water cycle)
+15 | the child's task |
+"""
 import ep; from ep import *; import sets,props; from props import *
-L=[('cap',"Hello, explorers! Today Pip and I have a story for you. It is about a little raindrop named Drippy."),('pip',"A raindrop? Where does Drippy live?"),('cap',"Drippy lives high up in a fluffy white cloud, together with millions of tiny friends."),
+L=[('cap',"Hello, explorers! Where does the rain go? Here is a story about a little raindrop named Drippy."),('pip',"A raindrop? Where does Drippy live?"),('cap',"Drippy lives high up in a fluffy white cloud, together with millions of tiny friends. But raindrops fall! How will Drippy ever get back home?"),
 ('cap',"One day, the cloud grew heavy and grey. Drippy felt a wiggle, and then whoosh! Down they all fell, as rain."),('pip',"Wheee! Where did Drippy land?"),('cap',"Plop! On top of a mountain. Drippy slid down a tiny stream, past rocks and flowers."),
-('cap',"The stream joined a bigger stream, and then a wide, shining river. Drippy floated along, giggling all the way."),('pip',"Where does the river go?"),('cap',"All the way to the big blue sea! Now Drippy was one tiny drop in a giant ocean."),
-('cap',"Then the sun came out, warm and bright. The sun heated the water, and Drippy turned into an invisible gas, called water vapour."),('pip',"Invisible? Whoa!"),('cap',"Up, up, up Drippy floated, into the cold sky. There, the vapour cooled down and turned back into tiny drops, and made a new cloud."),
-('pip',"So Drippy is back home!"),('cap',"Yes! This journey is called the water cycle, and it never stops. The water you drink today has travelled around the world many times."),('cap',"Here are three words to learn. Evaporate, when water turns into vapour. Condense, when vapour turns back into drops. And cycle, something that goes round and round."),
+('cap',"The stream joined a bigger stream, and then a wide, shining river. Drippy floated along, giggling all the way."),('pip',"But home is so far away now! Where does the river go?"),('cap',"All the way to the big blue sea! Now Drippy was one tiny drop in a giant ocean."),
+('cap',"But then the sun came out, warm and bright. The sun heated the water, and Drippy turned into an invisible gas, called water vapour."),('pip',"Invisible? So where did Drippy go?"),('cap',"Up, up, up Drippy floated, into the cold sky. There, the vapour cooled down and turned back into tiny drops, and made a new cloud."),
+('pip',"So Drippy is back home!"),('cap',"Yes! The rain goes down, along, and up again. This journey is called the water cycle, and it never stops. The water you drink today has travelled around the world many times."),('cap',"Here are three words to learn. Evaporate, when water turns into vapour. Condense, when vapour turns back into drops. And cycle, something that goes round and round."),
 ('pip',"Your challenge is to look at the sky today, and find a cloud that looks like an animal!"),('cap',"Thanks for listening. See you next time!")]
-ep.load('drippy_the_raindrop_v5',L); S,E,TOTAL=ep.S,ep.E,ep.TOTAL
+ep.load('drippy_the_raindrop_v6',L,lead=.35); S,E,TOTAL=ep.S,ep.E,ep.TOTAL
 BLU=(.35,.72,1.)
 # ---------- Drippy ----------
 def drip(c,x,y,s,t,rot=0.,a=1.,mood='happy',look=(0,0),arms=0.,ghost=0.,sq=0.,talk=0.,sweat=False):
@@ -74,8 +87,6 @@ def puffs(f,P,cm,ds,tint=None,dx=0):
     for q,d in zip(P,ds): f=over(f,plate(q,Cam(cm.cx+dx*d,cm.cy,cm.z),d,cv2.BORDER_CONSTANT),tint=tint)
     return f
 # ---------- scenes ----------
-def s_title(t,i):
-    cm=Cam(960+14*t,560,1.05+.03*t); f=plate(SKC,cm,.1); f=glow(f,960,430,900,(255,200,120),.35); f=puffs(f,CP,cm,(.3,.6,1.),dx=30*t); f=cv2.multiply(f,(.74,.62,.58,0)); c=LA.clear(); k=back(cl((t-1.3)/.6)); drip(c,960,lerp(1300,800,k),1.25,t,arms=1,mood='laugh'); f=over(f,LA.arr(),rim=RB_); c=LA.clear(); ep.title(c,t,'STORY TIME','Drippy the','Raindrop',430,140); return over(f,LA.arr())
 def s0(t,i):
     a,b=cut(0),cut(1); st=W_(0,'STORY')-.2; dr=W_(0,'RAINDROP')-.2; cm=cam(t,a,b,(930,560,1.04),(1010,555,1.18)); mo,ta=moth(i,t,'cap'); f=wood(t,cm,0,0,(1500,150))
     def d(c):
@@ -84,19 +95,25 @@ def s0(t,i):
             X,Y=1110,800; c.save(); c.translate(X,Y); c.scale(k,k); c.set_line_join(1)
             for e in(-1,1): c.new_path(); c.move_to(0,10); c.curve_to(e*70,-36,e*180,-30,e*240,-4); c.line_to(e*240,110); c.curve_to(e*180,84,e*70,80,0,122); c.close_path(); c.set_source_rgb(*hx('d9534a')[:3]); c.set_line_width(20); c.fill_preserve(); c.set_source_rgb(*INK); c.stroke(); c.new_path(); c.move_to(0,-2); c.curve_to(e*70,-48,e*170,-42,e*224,-18); c.line_to(e*224,88); c.curve_to(e*170,66,e*70,62,0,104); c.close_path(); c.set_source(lin(0,0,e*224,0,(0,(.86,.82,.74)),(.2,(1,.98,.92)),(1,(1,.98,.92)))); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(7); c.stroke(); [line(c,[(e*40,14+z*24-12),(e*195,4+z*24-6)],5,(.6,.66,.78)) for z in range(3)]
             c.restore()
+    wh=W_(0,'WHERE')-.1; c=LA.clear(); w=random.Random(6)   # rain falls behind them and vanishes: the picture opens the main loop
+    for _ in range(34):
+        x,y0,sp=w.uniform(0,1920),w.uniform(0,900),w.uniform(620,900); y=-60+(t-wh)*sp-y0
+        if t>wh and -60<y<930 and t<st+.9: droplet(c,x,y,2.0,.95*(1-sm(st+.4,st+.9,t)))
+    f=over(f,LA.arr())
     f=fdraw(f,d,cm,rim=RM); k=pop(t,st)
     if k>0: x,y=cm.pt(1110,760); f=glow(f,x,y-60,520*k,(150,225,255),.6)
     def e(c): 
         q=back(cl((t-dr)/.6)); drip(c,1110,lerp(790,560,q),.95*cl((t-dr)/.3),t,arms=1,mood='laugh',sq=.18*math.exp(-4*max(0,t-dr-.4))*math.sin(18*(t-dr))); r=random.Random(3); [disc(c,1110+260*math.cos(u)*p,740-300*abs(math.sin(u))*p,7*(1-p)+1,(1,.95,.5,1-p)) for u,p in [(r.uniform(0,6.28),(t*.7+r.random())%1) for _ in range(22)]] if k>0 else 0
         label(c,'DRIPPY',1110,385,84,BLU,t,W_(0,'DRIPPY')-.1)
-    return fdraw(f,e,cm,rim=RB_)
+    f=fdraw(f,e,cm,rim=RB_); wh=W_(0,'WHERE')-.1; c=LA.clear()
+    label(c,'WHERE DOES THE RAIN GO?',960,150,112,(1,.86,.25),t,wh+.15,st-.1); return over(f,LA.arr())
 def s1(t,i): a,b=cut(1),cut(2); cm=cam(t,a,b,(1200,530,1.4),(1220,520,1.55)); mo,ta=moth(i,t,'pip'); f=wood(t,cm,0,0,(1500,150)); return fdraw(f,lambda c:(drip(c,1000,560,1.0,t,arms=.2,look=(.8,-.1)),pip(c,1420,520,1.45,t,mo,(-.9,.1),ta)),cm,rim=RM)
 def cloudhome(t,cm,P,k,fn,tint=None,sk=None): f=sk if sk is not None else day(t,cm,k); f=over(f,plate(P[0],Cam(cm.cx+t*4,cm.cy,cm.z),.35,cv2.BORDER_CONSTANT),tint=tint); f=over(f,plate(P[1],Cam(cm.cx-t*6,cm.cy,cm.z),.6,cv2.BORDER_CONSTANT),tint=tint); f=fdraw(f,fn,cm,rim=RB_); return over(f,plate(P[2],cm,1.,cv2.BORDER_CONSTANT),tint=tint)
 BUD=[(260,560,.8),(480,690,.95),(1420,690,.95),(1660,540,.8),(720,420,.6),(1230,400,.6),(380,360,.5),(1560,330,.5),(980,300,.45),(130,740,.8),(1790,730,.85),(1080,760,.8),(840,770,.8)]
 def s2(t,i):
     a,b=cut(2),cut(3); fr=W_(2,'MILLIONS')-.3; cm=cam(t,a,b,(960,600,1.32),(960,540,1.0))
     def d(c): [buddy(c,x+12*math.sin(t*1.4+z),y+16*math.sin(t*2+z*1.3)-34*abs(math.sin(t*4+z))*(1 if t>fr else 0),s_*pop(t,fr-.5+.09*z,.4)+.001,t,z) for z,(x,y,s_) in enumerate(BUD)]; drip(c,960,560+10*math.sin(t*2),1.35,t,arms=1 if t>fr else .1,mood='laugh' if t>fr else 'happy',look=(.4*math.sin(t*1.3),0))
-    return cloudhome(t,cm,CW,0,d)
+    f=cloudhome(t,cm,CW,0,d); c=LA.clear(); label(c,'BACK HOME?',960,130,124,(1,.86,.25),t,W_(2,'HOME')-.45); return over(f,LA.arr())
 def s3(t,i):
     a,b=cut(3),cut(4); gy=W_(3,'HEAVY')-.3; wg=W_(3,'WIGGLE')-.3; wh=W_(3,'WHOOSH')-.05; k=sm(a+.3,W_(3,'GREY')+.3,t)
     if t<wh:
@@ -242,6 +259,6 @@ def s15(t,i):
 def s16(t,i):
     a,b=cut(16),TOTAL; cm=cam(t,a,b,(900,560,1.25),(960,540,1.0)); mo,ta=moth(i,t,'cap'); f=wood(t,cm,0,.6,(1500,430)); w=sm(a+.3,a+.7,t); ar=poses(t,[(0,'open'),(a+.3,'wave')]); ar=[ar[0],[ar[1][0],ar[1][1]+24*math.sin(t*10)*w]]
     f=fdraw(f,lambda c:(boy(c,660,930,.92,t,ar,mo,(.15,0),talk=ta*.4),drip(c,1010,800,.9,t,mood='laugh',arms=1),pip(c,1330,560,1.15,t,0,(0,0),shadow=935)),cm,tint=(.92,.86,.94),rim=((.4,.7,1),6,3)); c=LA.clear(); label(c,'See you next time!',960,190,120,(1,1,1),t,W_(16,'SEE')-.1); return over(f,LA.arr())
-CUTS=[(0,s_title)]+[(cut(k),globals()[f's{k}']) for k in range(17)]
+CUTS=[(0,s0)]+[(cut(k),globals()[f's{k}']) for k in range(1,17)]
 P='pop'; SFX=[(P,W_(0,'STORY')-.2,.3),('shim',W_(0,'RAINDROP')-.2,.18),(P,W_(2,'MILLIONS')-.3,.25),('splash',W_(5,'PLOP')+.08,.45),(P,W_(6,'RIVER')-.3,.25),('splash',W_(8,'BIG')-.1,.3),('shim',W_(9,'TURNED')-.2,.18),(P,W_(9,'VAPOUR')-.35,.25),(P,W_(11,'COLD')-.4,.25),('shim',W_(11,'NEW')-.6,.18),('ding',cut(12)+.1,.2),('ding',W_(13,'WATER')-.2,.22)]+[('drip',W_(11,'TINY')-.4+.09*z,.25) for z in range(9)]+[(P,W_(14,w)-.1,.25) for w in('EVAPORATE','CONDENSE','CYCLE')]+[(P,W_(15,'CLOUD')-.3+.45*z,.28) for z in range(3)]
 if __name__=='__main__': ep.main(CUTS,SFX,bright=(s2,s12,s14,s8,s10))

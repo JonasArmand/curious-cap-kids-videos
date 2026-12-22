@@ -1,8 +1,37 @@
+"""LOOPS (see LOOPS.md). Main loop: where does the sun go every evening?
+line | opens | closes
+0  | MAIN: where does the sun go? |
+1  | does it go to sleep? a clue: the Earth spins |
+2  | why do we not feel it? | 3: it spins smoothly
+4  | LONG: who eats breakfast when we go to bed? |
+5-8 | what does the torch show? | day and night on the ball
+8  | is the sun gone? | 9: MAIN: it shines on the other side of the world
+10 | how do we get our sun back? | LONG: someone far away eats breakfast
+11 | | we keep spinning: sunrise
+12 | the quiz | 13
+15 | the child's task |
+"""
 import sys,os,json,math,subprocess,random; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from toon import *; import toon,sets; import soundfile as sf
-P=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','hf_episodes','day_and_night/')
-T=json.load(open(P+'timing.json')); S,E,CP,TOTAL=T['starts'],T['ends'],T['cp'],T['total']
-v,sr=sf.read(P+'voice.wav'); hop=sr//FPS; ENV=np.sqrt(np.convolve(v*v,np.ones(1400)/1400,'same')[::hop]); ENV=np.clip((ENV/np.percentile(ENV[ENV>.005],85)),0,1.15)
+from toon import *; import ep,toon,sets; import soundfile as sf
+L=[(('cap','pip')[k%2],x) for k,x in enumerate((
+"Pip, look! The sun is going down. Where does it go every evening?",
+"Does it go to sleep? Here is a clue. The Earth is spinning.",
+"The Earth is spinning? I do not feel anything!",
+"That is because it spins so smoothly. One full turn takes twenty four hours.",
+"Twenty four hours. That is one whole day! But who eats breakfast when we go to bed?",
+"Let us find out! This torch is the Sun, and this ball is the Earth.",
+"I will put a tiny sticker on the ball. That is us!",
+"When our sticker faces the light, it is day.",
+"And when the ball turns away, the sticker is in the dark. That is night! But is the sun gone?",
+"No! The sun is still shining. It is just shining on the other side of the world.",
+"So right now, someone far away is eating breakfast! But how do we get our sun back?",
+"We keep spinning! When the sticker turns back into the light, we get sunrise.",
+"Quiz time! Does the Sun go around us, or does the Earth spin?",
+"The Earth spins! You got it!",
+"Three words to learn: rotate, sunrise, and sunset.",
+"Tonight, look up at the moon, and wave to the other side of the world. Bye!"))]
+ep.load('day_and_night_v6',L,lead=.35,gap=.7); S,E,CP,TOTAL=ep.S,ep.E,ep.CP,ep.TOTAL
+v,sr=sf.read(f'{ep.WK}/day_and_night_v6.wav'); hop=sr//FPS; ENV=np.sqrt(np.convolve(v*v,np.ones(1400)/1400,'same')[::hop]); ENV=np.clip((ENV/np.percentile(ENV[ENV>.005],85)),0,1.15)
 def env(i): return float(ENV[min(max(i,0),len(ENV)-1)])
 def who(t):
     for k,(a,b) in enumerate(zip(S,E)):
@@ -10,24 +39,6 @@ def who(t):
     return -1,''
 def W_(li,word,n=0):  # time a word is spoken
     m=[a for a,b,w,h in CP if S[li]-.01<=a<E[li] and w[h].strip('.,:!?')==word]; return m[n]
-# ---- captions: whole short phrases, current word highlighted
-WORDS=[]; 
-for li in range(len(S)):
-    ws=[(a,b,w[h]) for a,b,w,h in CP if S[li]-.01<=a<E[li]]; raw=T['lines'][li][1].split(); assert len(raw)==len(ws); sent=[]
-    for j,(a,b,w) in enumerate(ws):
-        sent.append((a,b,raw[j].upper().strip('.,:')))
-        if raw[j][-1] in '.!?,:' or j==len(ws)-1:      # break at punctuation, then into even pieces of at most 5 words
-            n=math.ceil(len(sent)/5); m=len(sent)/n
-            for q in range(n): g=sent[round(q*m):round((q+1)*m)]; WORDS.append((g[0][0],g[-1][1],g,li))
-            sent=[]
-def caption(c,t):
-    for k,(a,b,ws,li) in enumerate(WORDS):
-        nxt=WORDS[k+1][0] if k+1<len(WORDS) else 1e9
-        if a-.04<=t<min(nxt-.04,b+.45):
-            col=(1,.84,.12) if li%2==0 else (1,.56,.78); c.select_font_face('Nunito Black'); z=78; c.set_font_size(z); sp=26; wd=[c.text_extents(w)[4] for _,_,w in ws]; tot=sum(wd)+sp*(len(ws)-1); q=min(1,1640/tot); x=960-tot*q/2; pp=.9+.1*back((t-a+.04)/.16)
-            for (wa,wb,w),ww in zip(ws,wd):
-                on=wa<=t<wb; text(c,w,x+ww*q/2,1000-(4 if on else 0),z*q,col if on else (1,1,1),1,.2,scale=pp*(1.07 if on else 1)); x+=(ww+sp)*q
-            return
 # ---- sets
 GD=sets.garden(); GN=sets.garden(True); O=(1,.62,.4)
 SKY1=sets.sky((0,hx('4a4a9c')),(.4,hx('c5648e')),(.62,hx('ff9466')),(.8,hx('ffd58a'))); SKY2=sets.sky((0,hx('1a1c55')),(.45,hx('5a3f86')),(.68,hx('c45f7c')),(.82,hx('f09a72')))
@@ -50,14 +61,6 @@ def fireflies(f,cm,t,n=26,col=(120,235,255),seed=4,ymin=640,ymax=960):
 def label(c,s,x,y,z,col,t,t0,t1=1e9): 
     k=pop(t,t0)*(1 if t<t1 else 0); text(c,s,x,y,z,col,1,.2,scale=k)
 # ================= scenes =================
-def s_title(t,i):
-    cm=Cam(960+30*math.sin(t*.4),540,1.02+.05*t/3.4); f=cv2.add(plate(SPACE,cm,.1),plate(STF,cm,.15)); f=cv2.add(f,plate(STN,cm,.4))
-    y=lerp(1500,1330,sm(0,3.2,t)); g=globe(20-t*9,18,sun=(-.75,.15,-.05),N=1400,atm=1,night=.1); f=glow(f,560,830,760,(255,170,70),.55); f=place_globe(f,g,960,y,860); f=glow(f,250,lerp(1000,880,sm(0,3,t)),520,(120,205,255),1.1*sm(.2,2.2,t))
-    c=LA.clear(); k=lambda a,b:sm(a,a+b,t); c.select_font_face('DejaVu Sans',0,1); c.set_font_size(34); s='SPACE SCIENCE'; w=c.text_extents(s)[4]+10*len(s); c.move_to(960-w/2,250); c.set_source_rgba(.45,.72,1,k(.1,.5))
-    for ch in s: c.show_text(ch); c.rel_move_to(10,0)
-    c.select_font_face('DejaVu Serif',0,0); c.set_font_size(150); w1=c.text_extents('Day and ')[4]; c.select_font_face('DejaVu Serif',1,0); w2=c.text_extents('Night')[4]; x=960-(w1+w2)/2
-    c.select_font_face('DejaVu Serif',0,0); c.move_to(x,440+(1-k(.3,.6))*40); c.set_source_rgba(1,1,1,k(.3,.6)); c.show_text('Day and '); c.select_font_face('DejaVu Serif',1,0); c.move_to(x+w1,440+(1-k(.9,.6))*40); c.set_source_rgba(1,.62,.2,k(.9,.6)); c.show_text('Night')
-    return over(f,LA.arr())
 def garden(t,i,cm,dusk,sun_y,capa,pipa,extra=None):
     f=cv2.addWeighted(plate(SKY1,cm,.12),1-dusk,plate(SKY2,cm,.12),dusk,0); sx,sy=cm.pt(1420,sun_y,.2)
     f=glow(f,sx,sy,900,(60,130,255),.65*(1-.45*dusk)); f=glow(f,sx,sy,330,(120,205,255),.9); R=112*cm.m(.2)[0]; cv2.circle(f,(int(sx*16),int(sy*16)),int(R*16),(int(165-60*dusk),int(238-50*dusk),255),-1,cv2.LINE_AA,4)
@@ -70,7 +73,7 @@ def s0(t,i):
     a,b=S[0]-.35,S[1]-.35; q=t-a; cm=cam(t,a,b,(900,560,1.04),(1080,560,1.22)); w=cl(q/1.15); x=lerp(150,690,w*(2-w)); mo,ta=moth(i,t,'cap'); wk=x/38 if w<.97 else None
     ar=poses(t,[(0,'rest'),(a+1.2,'point'),(W_(0,'WHERE')-.1,'shrug'),(b-.45,'rest')]); g=1 if t<W_(0,'WHERE') else .4
     if wk is not None: sw=26*math.sin(wk); ar=[[22+sw*.6,10+sw],[22-sw*.6,10-sw]]
-    px=lerp(-60,1040,sm(.1,1.9,q)); py=460-330*math.sin(math.pi*sm(.1,1.9,q))**.8 if 0<sm(.1,1.9,q)<1 else 460
+    px=lerp(-300,1040,sm(.1,1.9,q)); py=460-330*math.sin(math.pi*sm(.1,1.9,q))**.8 if 0<sm(.1,1.9,q)<1 else 460
     return garden(t,i,cm,.28*sm(0,4,q),lerp(560,672,q/(b-a)),dict(x=x,y=925,k=.92,t=t,arms=ar,mouth=mo,talk=ta*.8,look=(.9 if g==1 else .75,-.1 if g==1 else -.3),walk=wk,tilt=3 if q>1.3 else 0),dict(x=px,y=py,k=1.15,t=t,look=(.9,.2) if t<W_(0,'WHERE') else (-.9,.2),shadow=930,rot=10*(1-sm(1.2,1.9,q))))
 def s1(t,i):
     a,b=S[1]-.35,S[2]-.35; cm=cam(t,a,b,(1060,560,1.42),(1100,545,1.54)); mo,ta=moth(i,t,'pip')
@@ -200,7 +203,7 @@ def s10(t,i):
 def s11(t,i):
     a,b=S[11]-.35,S[12]-.35; cm=cam(t,a,b,(1080,470,1.2),(1120,400,1.46)); mo,ta=moth(i,t,'pip'); r0,r1=W_(11,'TURNS')-.35,W_(11,'GET')+.1; h=lerp(112,212,sm(r0,r1,t))+6*max(0,t-r1); vw=lerp(48,64,sm(a,r1,t)); k=sm(r1-.6,r1+.25,t)
     def L(c,cm,gx,gy,R): label(c,'SUNRISE!',*cm.pt(GX+20,GY+20),124,(1,.86,.2),t,W_(11,'SUNRISE')-.08)
-    f=demo(t,i,cm,h,1,view=vw,pip_=dict(x=1345,y=215,k=1.05,t=t,mouth=mo,talk=ta,look=(-.8,.5)),cap_=dict(CP_,t=t,arms=poses(t,[(0,'rest'),(r1,'cheer')]),look=(-.8,-.5)),pins=[(34,h+126,1,1-sm(a,a+.3,t)),(50,h,0,1)],after=L)
+    f=demo(t,i,cm,h,1,view=vw,pip_=dict(x=1475,y=215,k=1.0,t=t,mouth=mo,talk=ta,look=(-.8,.5)),cap_=dict(CP_,t=t,arms=poses(t,[(0,'rest'),(r1,'cheer')]),look=(-.8,-.5)),pins=[(34,h+126,1,1-sm(a,a+.3,t)),(50,h,0,1)],after=L)
     if k>0: qx,qy,_,_=on_globe(50,h,vw,GR*cm.m(1)[0],1.13); x,y=cm.pt(GX,GY); f=glow(f,x+qx,y+qy,230*cm.z,(70,170,255),.42*k)
     return f
 def qsky(t,cm): 
@@ -265,18 +268,6 @@ def s15(t,i):
     ar=poses(t,[(0,'rest'),(a+1.1,'pointup'),(wv,'wave')]); w=sm(wv,wv+.4,t); ar=[ar[0],[ar[1][0],ar[1][1]+24*math.sin(t*10)*w]]
     boy(c,690,925,.92,t,ar,.55*w*(1 if t>by else 0),(.75,-.95) if t<wv+.3 else (.1,0),shadow=.4,sh_dx=-50,tilt=-6*(1-w)); pip(c,1100,560,1.15,t,mo,(.7,-.9) if a+.6<t<W_(15,'AND') else (0,0),ta,shadow=930)
     f=over(f,LA.arr(),tint=(.96,.80,.76),rim=((1,.85,.68),-5*cm.z,3)); f=fireflies(f,cm,t,34); c=LA.clear(); label(c,'Bye!',1480,560,170,(1,1,1),t,by); return over(f,LA.arr())
-CUTS=[(0,s_title),(S[0]-.35,s0),(S[1]-.35,s1),(S[2]-.35,s2),(S[3]-.35,s3),(S[5]-.35,s5),(S[6]-.35,s6),(S[7]-.35,s7),(S[8]-.35,s8),(S[9]-.35,s9),(S[10]-.35,s10),(S[11]-.35,s11),(S[12]-.35,s12),(S[14]-.35,s14),(S[15]-.35,s15)]
-NF=int(TOTAL*FPS)
-def frame(i):
-    t=i/FPS; fn=[q for a,q in CUTS if a<=t+1e-6][-1]; f=grade(np.ascontiguousarray(fn(t,i)),i,.12 if fn in(s10,s12,s14) else .28); c=LA.clear(); caption(c,t); f=over(f,LA.arr())
-    if t>TOTAL-.7: f=cv2.multiply(f,(max(0,(TOTAL-t)/.7),)*3+(0,))
-    return f
-if __name__=='__main__':
-    if sys.argv[1]=='sheet':
-        ts=[float(x) for x in sys.argv[3:]]; th=[cv2.resize(frame(int(t*FPS)),(960,540),interpolation=cv2.INTER_AREA) for t in ts]
-        while len(th)%2: th.append(th[0]*0)
-        cv2.imwrite(sys.argv[2],np.vstack([np.hstack(th[j:j+2]) for j in range(0,len(th),2)]))
-    else:
-        a,b,out=int(sys.argv[2]),min(NF,int(sys.argv[3])),sys.argv[4]; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','21','-preset','veryfast','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
-        for i in range(a,b): p.stdin.write(frame(i).tobytes())
-        p.stdin.close(); sys.exit(p.wait())
+CUTS=[(0,s0)]+[(S[k]-.35,f) for k,f in((1,s1),(2,s2),(3,s3),(5,s5),(6,s6),(7,s7),(8,s8),(9,s9),(10,s10),(11,s11),(12,s12),(14,s14),(15,s15))]
+P='pop'; SFX=[(P,W_(1,'EARTH')-.1,.3),('click',W_(5,'TORCH'),.22),(P,W_(5,'SUN'),.2),(P,W_(5,'EARTH'),.2),(P,W_(6,'ON')+.42,.38),(P,W_(7,'DAY')-.1,.3),(P,W_(8,'NIGHT')-.1,.3),(P,W_(9,'OTHER')-.1,.3),('shim',W_(11,'GET')-.1,.16),(P,W_(12,'SUN')-.25,.25),(P,W_(12,'EARTH')-.45,.25),('ding',S[13]+.12,.25)]+[(P,W_(14,w)-.1,.25) for w in('ROTATE','SUNRISE','SUNSET')]+[('crickets',S[15],.022)]
+if __name__=='__main__': ep.main(CUTS,SFX,bright=(s10,s12,s14))

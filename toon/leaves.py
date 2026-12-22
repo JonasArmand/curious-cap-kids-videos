@@ -1,19 +1,29 @@
+"""LOOPS (see LOOPS.md). Main loop: why do leaves change colour in autumn?
+line | opens | closes
+0  | MAIN: why do leaves change colour? |
+1  | did someone paint it? |
+2  | what is the secret inside? LONG: which tree stays green all winter? | nobody painted it
+5-8 | what else hides in the leaf? what happens when it gets cold? | MAIN: the green fades, the hidden colours show
+9  | why are some red? reminder: where is the green tree? |
+10 | | red: a sugary colour made in autumn
+11 | what happens when it falls? | 12: food for the tree
+13 | do all trees lose their leaves? | 14: LONG: pine needles, tough and waxy
+16 | the child's task |
+"""
 import ep; from ep import *; import sets
 from sets import L2,solid,sky,cloud_layer,ridge
-L=[('cap',"Good morning, explorers! Today, Pip and I are going on an autumn adventure."),('pip',"Cap, look! This leaf was green yesterday, and now it is bright orange. Did someone paint it?"),('cap',"Great question, Pip! Nobody painted it. The secret is hiding inside the leaf."),
+L=[('cap',"Good morning, explorers! Why do leaves change colour in autumn? Pip has a guess!"),('pip',"Cap, look! This leaf was green yesterday, and now it is bright orange. Did someone paint it?"),('cap',"Good guess, Pip! But nobody painted it. The secret is hiding inside the leaf. And later, we will meet a tree that stays green all winter!"),
 ('cap',"In summer, a leaf is full of a green helper called chlorophyll. It catches sunlight, and turns it into food for the tree."),('pip',"So the leaf looks green because of the green helper?"),('cap',"Exactly! But hidden underneath, the leaf also holds yellow and orange colours, all summer long."),
-('cap',"When autumn comes, the days get shorter and colder. The tree stops making food, and the green helper slowly fades away."),('pip',"And then the hidden colours finally show up!"),('cap',"Yes! Yellow, orange, and sometimes even red. It is like a surprise party that was waiting all summer."),('pip',"Why are some leaves red?"),
-('cap',"Some trees make a red, sugary colour in autumn. Sunny days and cool nights make that red extra bright!"),('pip',"What happens when the leaf falls down?"),('cap',"It lands on the ground, and tiny helpers in the soil turn it into food, so the tree can grow again. Nothing in nature is wasted!"),('pip',"Do all trees lose their leaves?"),
-('cap',"Not all of them! Pine trees keep their needles all year, because the needles are tough and covered in a waxy coat."),('cap',"Three words to learn: autumn, chlorophyll, and soil."),('cap',"Here is a challenge for you! Next time you go outside, count how many colours of leaves you can find."),('pip',"I bet I can find five!"),('cap',"Thanks for exploring with us. See you next time!")]
-ep.load('why_leaves_change_colour_v5',L); S,E,TOTAL=ep.S,ep.E,ep.TOTAL
+('cap',"When autumn comes, the days get shorter and colder. The tree stops making food, and the green helper slowly fades away."),('pip',"And then the hidden colours finally show up!"),('cap',"Yes! Yellow, orange, and sometimes even red. It is like a surprise party that was waiting all summer."),('pip',"But why are some leaves red? And where is the green tree?"),
+('cap',"The green tree is coming soon! Some trees make a red, sugary colour in autumn. Sunny days and cool nights make that red extra bright!"),('pip',"What happens when the leaf falls down?"),('cap',"It lands on the ground, and tiny helpers in the soil turn it into food, so the tree can grow again. Nothing in nature is wasted!"),('pip',"So do all trees lose their leaves?"),
+('cap',"No! Here is our green tree. Pine trees keep their needles all year, because the needles are tough and covered in a waxy coat."),('cap',"Three words to learn: autumn, chlorophyll, and soil."),('cap',"Here is a challenge for you! Next time you go outside, count how many colours of leaves you can find."),('pip',"I bet I can find five!"),('cap',"Thanks for exploring with us. See you next time!")]
+ep.load('why_leaves_change_colour_v6',L,lead=.35); S,E,TOTAL=ep.S,ep.E,ep.TOTAL
 from props import *
 # ---------- scenes ----------
-def s_title(t,i):
-    cm=Cam(960,520+20*t,1.10+.03*t); f=cv2.multiply(cv2.GaussianBlur(cv2.resize(wood(t,cm,1,.75),(480,270)),(0,0),3.2),(.62,.55,.60,0)); f=cv2.resize(f,(W,H)); c=LA.clear(); falling(c,t+3,16,5,(.18,.5)); f=over(f,LA.arr(),tint=(.5,.5,.58)); c=LA.clear(); ep.title(c,t,'AUTUMN ADVENTURE','Why do leaves','change colour?',540,112); return over(f,LA.arr())
 def s0(t,i):
     a,b=cut(0),cut(1); q=t-a; cm=cam(t,a,b,(900,560,1.03),(1000,560,1.2)); w=cl(q/1.7); x=lerp(120,760,w*(2-w)); wk=x/38 if w<.97 else None; mo,ta=moth(i,t,'cap'); au=W_(0,'AUTUMN')
-    ar=walk_arms(wk) if wk else poses(t,[(0,'rest'),(a+1.75,'open'),(W_(0,'PIP')-.1,'point'),(au-.1,'cheer')]); f=wood(t,cm,1,0,(1450,170)); p=sm(.3,2.2,q)
-    def d(c): boy(c,x,930,.92,t,ar,mo,(.5,0) if t<W_(0,'PIP') else (.9,-.1),talk=ta*.7,walk=wk,sh_dx=-40); pip(c,lerp(-100,1130,p),520-260*math.sin(math.pi*p)**.8 if 0<p<1 else 520,1.12,t,0,(-.8,.1) if p>.8 else (.9,.2),shadow=935)
+    ar=walk_arms(wk) if wk else poses(t,[(0,'rest'),(a+1.75,'open'),(au-.1,'both'),(W_(0,'PIP')-.1,'point')]); f=wood(t,cm,1,0,(1450,170)); p=sm(.3,2.2,q)
+    def d(c): boy(c,x,930,.92,t,ar,mo,(.5,0) if t<W_(0,'PIP') else (.9,-.1),talk=ta*.7,walk=wk,sh_dx=-40); pip(c,lerp(-330,1130,p),520-260*math.sin(math.pi*p)**.8 if 0<p<1 else 520,1.12,t,0,(-.8,.1) if p>.8 else (.9,.2),shadow=935)
     f=fdraw(f,d,cm,rim=RM); return fdraw(f,lambda c:falling(c,t,13,3,(.14,.34)))
 def macro_bg(f0,t,cm,k=1): f=plate(f0,cm,.25); return glow(f,1500,60,1000,(160,230,255),.22)
 def branch(c,pal=(.42,.26,.17)):
@@ -27,9 +37,14 @@ def s1(t,i):
         if t>ps: q=pop(t,ps); c.save(); c.translate(1310,330); c.rotate(-.7+.25*math.sin(t*9)); c.scale(q+.001,q+.001); rrect(c,-14,-10,28,150,12); c.set_source_rgb(.85,.6,.35); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(8); c.stroke(); rrect(c,-26,-44,52,40,6); c.set_source_rgb(.8,.82,.88); c.fill_preserve(); c.set_source_rgb(*INK); c.stroke(); c.new_path(); c.move_to(-26,-44); c.curve_to(-30,-90,-8,-96,4,-122); c.curve_to(10,-96,30,-90,26,-44); c.close_path(); c.set_source_rgb(*ORG); c.fill_preserve(); c.set_source_rgb(*INK); c.stroke(); c.restore()
     return fdraw(f,d,cm,rim=RM)
 def s2(t,i):
-    a,b=cut(2),cut(3); hi=W_(2,'HIDING'); mo,ta=moth(i,t,'cap'); z=sm(hi,b,t); cm=cam(t,a,b,(900,540,1.05),(900,540,1.12)); cm=Cam(lerp(cm.cx,1240,z),lerp(cm.cy,470,z),cm.z*math.exp(1.75*z*z)); f=macro_bg(MA,t,Cam(960,540,1+.12*z+.05)); no=W_(2,'NOBODY')
+    a,b=cut(2),W_(2,'LATER')-.35; hi=W_(2,'HIDING'); mo,ta=moth(i,t,'cap'); z=sm(hi,b,t); cm=cam(t,a,b,(900,540,1.05),(900,540,1.12)); cm=Cam(lerp(cm.cx,1240,z),lerp(cm.cy,470,z),cm.z*math.exp(1.75*z*z)); f=macro_bg(MA,t,Cam(960,540,1+.12*z+.05)); no=W_(2,'NOBODY')
     def d(c): boy(c,560,1060,1.25,t,poses(t,[(0,'open'),(no,'shrug'),(W_(2,'SECRET')-.1,'point')]),mo,(.9,-.2) if t>W_(2,'SECRET') else (.1,0),talk=ta,shadow=0,tilt=7*math.sin((t-no)*9)*sm(no,no+.2,t)*(1-sm(no+.9,no+1.2,t))); leaf(c,1240,470,1.35,.06*math.sin(t*1.5)*(1-z),ORG); pip(c,1640,330,1.1,t,0,(-.9,.3))
     f=fdraw(f,d,cm,rim=RM); return f
+def s2b(t,i):   # opens the long loop: a tree that stays green (closed in s14)
+    a,b=W_(2,'LATER')-.35,cut(3); cm=cam(t,a,b,(960,540,1.05),(1000,520,1.2)); f=plate(SKW,cm,.1); f=glow(f,1500,120,700,(190,235,255),.4); f=over(f,plate(CL,cm,.25,cv2.BORDER_CONSTANT)); [f:=over(f,plate(PN[q],cm,(.45,.72,1.)[q])) for q in range(3)]; mo,ta=moth(i,t,'cap'); gr=W_(2,'GREEN')-.1
+    f=fdraw(f,lambda c:(boy(c,780,930,.92,t,poses(t,[(0,'open'),(gr-.2,'pointup')]),mo,(.8,-.6),talk=ta*.7),pip(c,1150,540,1.12,t,0,(.7,-.6),shadow=935)),cm,rim=((1,.95,.85),-5,3)); c=LA.clear(); r=random.Random(4)
+    [disc(c,(r.uniform(0,2100)+30*math.sin(t+q)-t*30)%2000-40,(r.uniform(0,1200)+t*r.uniform(70,140))%1140-30,r.uniform(3,8),(1,1,1,.9)) for q in range(80)]
+    label(c,'STILL GREEN?',960,150,130,(.75,1,.55),t,gr); return over(f,LA.arr())
 LAY=[(330,300),(620,520),(900,345),(1180,500),(1470,280),(420,740),(1040,730),(1660,560),(760,900),(1380,820)]
 def inside(t,cm,au=0.): f=plate(CG,cm,.5) if au<=0 else plate(CA,cm,.5) if au>=1 else cv2.addWeighted(plate(CA,cm,.5),au,plate(CG,cm,.5),1-au,0); return f
 def beams(f,t,k=1.):
@@ -164,6 +179,7 @@ def s17(t,i):
 def s18(t,i):
     a,b=cut(18),TOTAL; cm=cam(t,a,b,(940,560,1.28),(960,540,1.0)); f=wood(t,cm,1,.62,(1420,560)); mo,ta=moth(i,t,'cap'); w=sm(a+.3,a+.7,t); ar=poses(t,[(0,'open'),(a+.3,'wave')]); ar=[ar[0],[ar[1][0],ar[1][1]+24*math.sin(t*10)*w]]; sy=W_(18,'SEE')-.1
     f=fdraw(f,lambda c:(boy(c,720,930,.92,t,ar,mo,(.15,0),talk=ta*.4),pip(c,1130,560,1.15,t,0,(0,0),shadow=935)),cm,tint=(.88,.84,.95),rim=((.4,.7,1),6,3)); f=fdraw(f,lambda c:falling(c,t,14,3,(.14,.32)),tint=(.8,.78,.95)); return fdraw(f,lambda c:label(c,'See you next time!',960,190,120,(1,1,1),t,sy))
-CUTS=[(0,s_title)]+[(cut(k),f) for k,f in((0,s0),(1,s1),(2,s2),(3,s3a))]+[(W_(3,'FULL')-.1,s3),(cut(4),s4),(cut(5),s5),(cut(6),s6a),(W_(6,'STOPS')-.45,s6)]+[(cut(k),globals()[f's{k}']) for k in range(7,19)]
-P='pop'; SFX=[(P,W_(1,'GREEN')-.1,.3),(P,W_(1,'NOW'),.3),(P,W_(3,'CHLOROPHYLL')-.1,.3),(P,W_(4,'BECAUSE'),.25),(P,W_(5,'YELLOW')-.1,.3),(P,W_(5,'ORANGE')-.1,.3),('shim',W_(7,'COLOURS')-.15,.2),(P,W_(8,'YELLOW')-.1,.3),(P,W_(8,'ORANGE')-.1,.3),(P,W_(8,'RED')-.1,.3),('ding',W_(8,'SURPRISE')-.1,.25),(P,W_(10,'SUNNY')-.15,.25),(P,W_(10,'COOL')-.15,.25),('shim',W_(10,'EXTRA')-.1,.15),('shim',W_(12,'GROW')-.3,.16),(P,W_(14,'TOUGH')-.1,.25),(P,W_(14,'WAXY')-.1,.25)]+[(P,W_(15,w)-.1,.25) for w in('AUTUMN','CHLOROPHYLL','SOIL')]+[(P,W_(16,'COUNT')-.1+.42*q,.28) for q in range(4)]+[('ding',W_(17,'FIVE')-.1,.22)]
+CUTS=[(0,s0)]+[(cut(k),f) for k,f in((1,s1),(2,s2),(3,s3a))]+[(W_(2,'LATER')-.35,s2b)]+[(W_(3,'FULL')-.1,s3),(cut(4),s4),(cut(5),s5),(cut(6),s6a),(W_(6,'STOPS')-.45,s6)]+[(cut(k),globals()[f's{k}']) for k in range(7,19)]
+CUTS.sort(key=lambda q:q[0])
+P='pop'; SFX=[(P,W_(2,'GREEN')-.1,.3),(P,W_(1,'GREEN')-.1,.3),(P,W_(1,'NOW'),.3),(P,W_(3,'CHLOROPHYLL')-.1,.3),(P,W_(4,'BECAUSE'),.25),(P,W_(5,'YELLOW')-.1,.3),(P,W_(5,'ORANGE')-.1,.3),('shim',W_(7,'COLOURS')-.15,.2),(P,W_(8,'YELLOW')-.1,.3),(P,W_(8,'ORANGE')-.1,.3),(P,W_(8,'RED')-.1,.3),('ding',W_(8,'SURPRISE')-.1,.25),(P,W_(10,'SUNNY')-.15,.25),(P,W_(10,'COOL')-.15,.25),('shim',W_(10,'EXTRA')-.1,.15),('shim',W_(12,'GROW')-.3,.16),(P,W_(14,'TOUGH')-.1,.25),(P,W_(14,'WAXY')-.1,.25)]+[(P,W_(15,w)-.1,.25) for w in('AUTUMN','CHLOROPHYLL','SOIL')]+[(P,W_(16,'COUNT')-.1+.42*q,.28) for q in range(4)]+[('ding',W_(17,'FIVE')-.1,.22)]
 if __name__=='__main__': ep.main(CUTS,SFX,bright=(s15,s14))
