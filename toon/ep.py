@@ -58,6 +58,8 @@ def main(CUTS,sfx,bright=(),out=None):
     def frame(i):
         t=i/FPS; fn=[q for a,q in CUTS if a<=t+1e-6][-1]; f=grade(np.ascontiguousarray(fn(t,i)),i,.12 if fn in bright else .26); c=LA.clear(); caption(c,t); f=over(f,LA.arr()); return cv2.multiply(f,(max(0,(G.TOTAL-t)/.7),)*3+(0,)) if t>G.TOTAL-.7 and not V else f
     a=sys.argv[1:]
+    if a and a[0]=='thumb':   # thumb out.jpg seconds : one full-size frame without captions
+        G.caption=lambda c,t:None; f=cv2.convertScaleAbs(frame(int(float(a[2])*FPS)),alpha=1.05,beta=2); return cv2.imwrite(a[1],f,[1,93])
     if a and a[0]=='sheet':
         th=[cv2.resize(frame(int(float(x)*FPS)),(W//2,H//2),interpolation=cv2.INTER_AREA) for x in a[2:]]
         if V: return cv2.imwrite(a[1],np.hstack(th))
