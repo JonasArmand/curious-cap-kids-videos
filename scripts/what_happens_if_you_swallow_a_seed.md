@@ -3,7 +3,7 @@
 Format: detective story (new for the channel). Long, landscape, style v5. Pip is the worried detective with a notebook, and is wrong until the end. Guest character: the Seed (no voice, asleep, a small smile).
 Title: "What Happens If You Swallow a Seed?" (35 characters, subject in the first 40).
 Hook formula: The Question (hookscore 57, WORKABLE, scored with "1 tiny seed"; the voice says "one"). Runner-up, also The Question: 57.
-Status: DRAFT, waiting for the owner's yes.
+Status: APPROVED 2026-12-22. Video made with toon/seed.py.
 
 ## Loop table
 
@@ -116,7 +116,9 @@ CAP: Thanks for exploring with us. See you next time!
 - The food pipe pushes food down with wave-like squeezes; the stomach churns it with acidic juice; the small intestine takes up nutrients and is about 6.7 m long in an adult (KidsHealth).
 - Seeds need water, oxygen and the right temperature to germinate; most do not need light (Univ. of Minnesota, Missouri Extension).
 - Birds spread seeds in their droppings; only some survive and grow, so the script says "sometimes" (PMC and Springer papers on seed dispersal).
-- From memory, check before rendering: a stomach rumble comes from food, juice and air moving; dry beans on wet paper show a root in a few days; raw beans should not be eaten.
+- A stomach rumble comes from muscles squeezing food, juice and gas along (Harvard Health, Scientific American).
+- Beans on wet paper show a root in about 2 to 4 days (CSU Chico seed viewer, Community Playthings).
+- Raw dried beans should not be eaten (FDA, natural toxins in food).
 
 ## Notes for the owner
 - Safety: seeds and beans are small. The script never asks the child to swallow anything, says "with a grown up", and "not for eating".

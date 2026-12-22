@@ -48,3 +48,11 @@ import props_ant as PA
 f=PA.meadow(T,Cam(960,540,1.15),None,0); f=glow(f,1250,480,900,(150,240,255),.45)
 def d(c): PA.ant(c,1470,1425,3.55,T,-1,flower=True,look=(.5,.5),shadow=0); boy(c,390,1010,.92,T,((108,150),(108,150)),.95,(.95,-.5),eyes='wide')
 f=put(f,d,((.65,1,.95),-6,3)); f=words(f,[('SMALL AS',440,120,150,WH,-.03),('AN ANT?',440,275,170,YL,-.03)]); save(f,'ant')
+# 6 swallow a seed
+import props_seed as PS
+f=props.wood(T,Cam(960,540,1.1),0,0,(1500,150))
+def d(c):
+    X,Y,K=1360,1420,2.0
+    for e in(-1,1): c.save(); c.translate(X+e*112*K,Y-440*K); c.rotate(e*(1.5 if e<0 else .8)); PS.sprout(c,0,0,1.45,1,T+e); c.restore()
+    boy(c,X,Y,K,T,((22,8),(22,8)),.75,(-.8,.35)); PS.seed(c,430,760,1.75,T,-.12)
+f=put(f,d,((.55,.85,1.),-6,3)); f=words(f,[('TREE IN',470,125,165,WH,-.03),('MY TUMMY?',510,285,140,YL,-.03)]); save(f,'seed')

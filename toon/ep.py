@@ -94,7 +94,14 @@ def main(CUTS,sfx,bright=(),out=None):
         w=np.arange(int(.7*SR))/SR; q=np.cumsum(a_*(b_/a_)**(w/.7))/SR; return np.sin(2*np.pi*q)*np.minimum(1,w/.02)*np.minimum(1,(.7-w)/.12)*.6
     def note():
         w=np.arange(int(.35*SR))/SR; return (np.sin(2*np.pi*784*w)+.4*np.sin(2*np.pi*1568*w))*np.exp(-w*8)*np.minimum(1,w/.01)*.5
-    for s,t,g in sfx: place(mix,{'boing':boing,'down':lambda:slide(900,220),'up':lambda:slide(220,900),'note':note,'click':click,'crickets':crickets,'purr':purr,'pop':popS,'ding':ding,'shim':shim,'splash':splash,'drip':drip}[s](),t,g)
+    def lowp(x,k): return np.convolve(x,np.ones(k)/k,'same')
+    def gulp():
+        w=np.arange(int(.32*SR))/SR; q=np.cumsum(170+190*np.sin(np.pi*w/.32)**2)/SR; return np.sin(2*np.pi*q)*np.sin(np.pi*w/.32)**1.5
+    def rumble():
+        n=int(1.5*SR); w=np.arange(n)/SR; x=lowp(np.random.default_rng(3).normal(size=n),190); x/=np.abs(x).max(); return (x*.7+.5*np.sin(2*np.pi*(74*w+3*np.sin(2*np.pi*5*w))))*(.55+.45*np.sin(2*np.pi*7*w))*np.minimum(1,w/.15)*np.minimum(1,(1.5-w)/.4)
+    def flush():
+        n=int(1.7*SR); w=np.arange(n)/SR; x=np.random.default_rng(4).normal(size=n); y=lowp(x,14)*(1-w/1.7)+lowp(x,50)*(w/1.7)*1.6; return y/np.abs(y).max()*np.minimum(1,w/.12)*np.minimum(1,(1.7-w)/.8)
+    for s,t,g in sfx: place(mix,{'gulp':gulp,'rumble':rumble,'flush':flush,'boing':boing,'down':lambda:slide(900,220),'up':lambda:slide(220,900),'note':note,'click':click,'crickets':crickets,'purr':purr,'pop':popS,'ding':ding,'shim':shim,'splash':splash,'drip':drip}[s](),t,g)
     sf.write(f'{WK}/{G.NAME}_mix.wav',mix/max(1,np.abs(mix).max()),SR); K=int(os.environ.get('CCK_SEGS','2')); B=[NF*q//K for q in range(K+1)]; ps=[subprocess.Popen([sys.executable,sys.argv[0],'seg',str(x),str(y),f'{WK}/{G.NAME}_{q}.mp4']) for q,(x,y) in enumerate(zip(B,B[1:]))]
     assert not any([p.wait() for p in ps]); open(f'{WK}/{G.NAME}_l.txt','w').write(''.join(f"file '{WK}/{G.NAME}_{q}.mp4'\n" for q in range(K)))
     subprocess.check_call(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',f'{WK}/{G.NAME}_l.txt','-i',f'{WK}/{G.NAME}_mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart',out]); print('done',out)
