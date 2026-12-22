@@ -25,7 +25,7 @@ mus*=np.minimum(1,(TOTAL-np.arange(mix.size)/SR)/2.5).clip(0,1)
 vv=np.convolve(np.abs(mix),np.ones(int(.3*SR))/(.3*SR),'same'); duck=1-.6*np.clip(vv/.06,0,1)
 mix=mix+.15*mus*duck
 bnd=[LEAD-.3]+[(ends[i]+starts[i+1])/2 for i in range(len(LINES)-1)]
-for b in bnd: place(mix,whoosh(.6),max(0,b-.3),.2)
+#for b in bnd: place(mix,whoosh(.6),max(0,b-.3),.2)
 place(mix,ding(),starts[12]+3.6,.25); place(mix,ding(1568),starts[13]+.1,.3); place(mix,pop(),starts[7],.3); place(mix,pop(),starts[8]+1.0,.3)
 mix=mix/max(1,np.abs(mix).max()); sf.write('hf_episodes/day_and_night/mix.wav',mix,SR)
 json.dump({'lines':LINES,'starts':starts,'ends':ends,'cp':[(a,b,w,h) for a,b,w,h,_ in cp],'total':TOTAL},open('hf_episodes/day_and_night/timing.json','w'))
