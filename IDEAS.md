@@ -1,5 +1,7 @@
 # Curious Cap Kids – research & idea bank (updated 2026-12-21)
 
+**Read reports/2026-12-22_what-works.md first: it overrides the strategy and topic order below.**
+
 ## Findings (free web research, no credits spent)
 - **YPP entry bar changes 1 Feb 2027**: 1,000 subscribers + 8,000 public watch hours in 365 days (was 4,000) or 20M Shorts views in 90 days (was 10M). Applying BEFORE 1 Feb 2027 uses the old 4,000-hour bar. Sources: blog.youtube YPP updates 2027; vidIQ and SEJ coverage. => Long-form (watch hours) is the realistic route; Shorts route is unrealistic for a new channel. Shorts-feed watch time does not count towards the watch-hour route.
 - **Made for kids**: personalised ads, comments and memberships are off; lower RPM than general content. Quality principles: originality, not repetitive or mass-produced. Template/mass-produced AI videos cannot be monetised; low-quality made-for-kids focus can get a channel suspended from YPP (YouTube Help "Best practices for kids & family content", AIR Media-Tech).

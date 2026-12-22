@@ -15,7 +15,7 @@ def load(name,lines,lead=3.4,gap=.6,tail=3.0):
         for k,(a,b,_) in enumerate(ws):
             sent.append((a,b,raw[k].upper().rstrip('.:').rstrip(',' if k==len(ws)-1 or raw[k][-1]=='.' else '')))
             if raw[k][-1] in '.!?:' or (raw[k][-1]==',' and len(sent)>2) or k==len(ws)-1:
-                n=math.ceil(len(sent)/5); m=len(sent)/n
+                n=math.ceil(len(sent)/(4 if V else 5)); m=len(sent)/n
                 for q in range(n): g=sent[round(q*m):round((q+1)*m)]; G.WORDS.append((g[0][0],g[-1][1],g,li))
                 sent=[]
 def W_(li,word,n=0): return [a for a,b,w,h in G.CP if G.S[li]-.01<=a<G.E[li] and w[h].strip('.,:!?')==word][n]
@@ -73,7 +73,14 @@ def main(CUTS,sfx,bright=(),out=None):
         o=np.zeros(int(1.6*SR))
         for j,q in enumerate((1047,1319,1568,2093,2637)): n=np.arange(o.size-int(j*.08*SR))/SR; o[int(j*.08*SR):]+=np.sin(2*np.pi*q*n)*np.exp(-n*4)*.4
         return o
-    for s,t,g in sfx: place(mix,{'pop':popS,'ding':ding,'shim':shim}[s](),t,g)
+    rg=np.random.default_rng(1)
+    def splash():
+        n=int(.8*SR); x=rg.normal(0,1,n); u=np.arange(n)/SR; k=np.exp(-np.arange(60)/9); x=np.convolve(x,k/k.sum(),'same')*2.2; o=x*np.minimum(1,u/.012)*np.exp(-u*6.5)
+        for j in range(5): q=int((.16+.09*j)*SR); m_=int(.07*SR); w=np.arange(m_)/SR; o[q:q+m_]+=.35*np.sin(2*np.pi*(420+90*j+2600*w)*w)*np.exp(-w*45)
+        return o
+    def drip():
+        w=np.arange(int(.12*SR))/SR; return np.sin(2*np.pi*(700+4200*w)*w)*np.exp(-w*32)
+    for s,t,g in sfx: place(mix,{'pop':popS,'ding':ding,'shim':shim,'splash':splash,'drip':drip}[s](),t,g)
     sf.write(f'{WK}/mix.wav',mix/max(1,np.abs(mix).max()),SR); h=NF//2; ps=[subprocess.Popen([sys.executable,sys.argv[0],'seg',str(x),str(y),f'{WK}/{G.NAME}_{q}.mp4']) for q,(x,y) in enumerate(((0,h),(h,NF)))]
     assert not any([p.wait() for p in ps]); open(f'{WK}/l.txt','w').write(''.join(f"file '{WK}/{G.NAME}_{q}.mp4'\n" for q in(0,1)))
     subprocess.check_call(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',f'{WK}/l.txt','-i',f'{WK}/mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart',out]); print('done',out)
