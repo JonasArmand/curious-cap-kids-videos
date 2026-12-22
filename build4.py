@@ -8,13 +8,13 @@ import kit, math, numpy as np, soundfile as sf, cv2, cairocffi as cairo, subproc
 from kit import W,H,R,surf,c,ease,draw
 from build2 import music,whoosh,ding,pop,place
 FPS=30; SR=R
-def speak4(lines,voices,wav,lead=.6,gap=.65,tail=2.6):
+def speak4(lines,voices,wav,lead=.6,gap=.65,tail=2.6,extra={}):   # extra = {line: more seconds of silence after it}
     k=kit._tts(); a=[]
     for sp,t in lines:
         v,spd,_=voices[sp]; a.append(kit.trim(k.create(t,voice=v,speed=spd,lang='en-us')[0]))
-    TOTAL=lead+sum(len(x)/R for x in a)+gap*(len(a)-1)+tail
+    TOTAL=lead+sum(len(x)/R for x in a)+gap*(len(a)-1)+sum(extra.values())+tail
     voice=np.zeros(int(R*TOTAL)+R,np.float32); starts=[]; cp=[]; pos=lead
-    for (sp,t),x in zip(lines,a):
+    for ln,((sp,t),x) in enumerate(zip(lines,a)):
         col=voices[sp][2]; dur=len(x)/R; starts.append(pos); voice[int(pos*R):int(pos*R)+len(x)]+=x
         words=t.split(); groups=[words[i:i+3] for i in range(0,len(words),3)]
         if len(groups)>1 and len(groups[-1])==1: l=groups.pop(); groups[-1]+=l
@@ -23,7 +23,7 @@ def speak4(lines,voices,wav,lead=.6,gap=.65,tail=2.6):
             for hi,w in enumerate(gr):
                 st=pos+real*acc/sum(wl); acc+=wl[j]; j+=1
                 cp.append((st,pos+real*acc/sum(wl),[q.strip(',.!?').upper() for q in gr],hi,col))
-        pos+=dur+gap
+        pos+=dur+gap+extra.get(ln,0)
     voice=voice[:int(TOTAL*R)]; sf.write(wav,voice,R); return voice,starts,[s+len(x)/R for s,x in zip(starts,a)],cp,TOTAL
 def make_grade():
     yy,xx=np.mgrid[0:H,0:W].astype(np.float32)

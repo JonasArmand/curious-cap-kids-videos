@@ -1,7 +1,7 @@
 """Thumbnails (1280x720) for long videos: one big face, one question, at most 4 words, nothing in the lower right corner (time badge).
 Run: KOKORO_DIR=<models> CCK_LAND=1 python3 toon/thumbs.py"""
 import os,random,math
-from toon import *; import day_night as D, props, sets, sinkfloat as SF, drippy as DR, leaves as LV
+from toon import *; import sys,day_night as D, props, sets, sinkfloat as SF, drippy as DR, leaves as LV
 from ep import Cam as C2
 L1=Layer(); OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','thumbs'); os.makedirs(OUT,exist_ok=True)
 def put(f,fn,rim=((1,.95,.85),-6,3)): c=L1.clear(); fn(c); return over(f,L1.arr(),rim=rim)
@@ -10,6 +10,9 @@ def rays(c,x,y,n,col,r=2300):
     for q in range(n): u=q*2*math.pi/n+.08; w=math.pi/n*.5; c.new_path(); c.move_to(x,y); c.line_to(x+r*math.cos(u-w),y+r*math.sin(u-w)); c.line_to(x+r*math.cos(u+w),y+r*math.sin(u+w)); c.close_path(); c.set_source_rgba(*col); c.fill()
 def save(f,n): f=grade(f,0,.14); f=cv2.resize(f,(1280,720),interpolation=cv2.INTER_AREA); f=cv2.convertScaleAbs(f,alpha=1.05,beta=2); cv2.imwrite(f'{OUT}/{n}.jpg',f,[1,93])
 YL,WH,GR,CY,OR=(1,.86,.12),(1,1,1),(.45,.95,.42),(.60,.92,1),(1,.62,.25); T=.9
+ONLY=sys.argv[1:]   # names to save; none = all
+_save=save
+def save(f,n): return _save(f,n) if not ONLY or n in ONLY else None
 # 1 sink or float
 f=props.macro([(.30,.72,1),(.08,.30,.78),(.6,.9,1),(.35,.65,1),(.85,.97,1)],4); f=plate(f,Cam(960,540,1.05),.3)
 def d(c):
@@ -40,3 +43,8 @@ f=plate(D.SKY1,Cam(960,540,1.),.1)*0; f[:]=(74,26,18); f=cv2.add(f,sets.stars(42
 g=globe(15,18,sun=(.92,.15,.36)); f=place_globe(f,g,1270,650,375,14)
 f=put(f,lambda c:(disc(c,1850,190,170,(1,.80,.22),14),[line(c,[(1850+205*math.cos(u),190+205*math.sin(u)),(1850+270*math.cos(u),190+270*math.sin(u))],26,(1,.80,.22)) for u in np.arange(1.0,3.6,.36)],boy(c,400,1430,1.66,T,((22,8),(110,140)),.95,(.95,-.1),eyes='wide')),((1,.85,.6),6,2))
 f=words(f,[('WHERE DOES',530,115,142,WH,-.02),('THE SUN GO?',530,265,142,YL,-.02)]); save(f,'day_and_night')
+# 5 small as an ant
+import props_ant as PA
+f=PA.meadow(T,Cam(960,540,1.15),None,0); f=glow(f,1250,480,900,(150,240,255),.45)
+def d(c): PA.ant(c,1470,1425,3.55,T,-1,flower=True,look=(.5,.5),shadow=0); boy(c,390,1010,.92,T,((108,150),(108,150)),.95,(.95,-.5),eyes='wide')
+f=put(f,d,((.65,1,.95),-6,3)); f=words(f,[('SMALL AS',440,120,150,WH,-.03),('AN ANT?',440,275,170,YL,-.03)]); save(f,'ant')
