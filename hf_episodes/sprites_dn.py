@@ -1,8 +1,19 @@
 # Render the real Cap and Pip (kit.py, shaded) as transparent PNG sprites for HyperFrames
 import os; os.environ['CCK_LAND']='1'; os.environ['CCK_SHADE']='1'
 import math, cairocffi as cairo, numpy as np, cv2
-import kit
-from kit import c, surf, disc, figure, INK, W, H
+import kit, inspect
+src_f=inspect.getsource(kit.figure)
+src_f=src_f.replace("[(-55,8),(55,8),(108,68),(72,100),(60,82),(72,205),(-72,205),(-60,82),(-72,100),(-108,68)]","[(-55,8),(55,8),(70,34),(76,205),(-76,205),(-70,34)]")
+mark="c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(11); c.stroke()\n    hx,hy"
+assert mark in src_f
+sl='''c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(11); c.stroke()
+    for a in arms:
+        sg=1 if a[0][0]>0 else -1; ss=(sh[0]+sg*52,sh[1]-8); e=(sh[0]+a[0][0],sh[1]+a[0][1]); p1=(ss[0]+(e[0]-ss[0])*.8,ss[1]+(e[1]-ss[1])*.8)
+        line([ss,p1],46,INK+(1,)); line([ss,p1],27,(.1,.7,.74,1))
+    hx,hy'''
+src_f=src_f.replace(mark,sl)
+ns2=dict(vars(kit)); exec(src_f,ns2); figure=ns2['figure']
+from kit import c, surf, disc, INK, W, H
 src=open('episodes/raindrop_story.py').read().split('\n')
 ns={'c':c,'disc':disc,'INK':INK,'math':math,'cairo':cairo}
 exec('\n'.join(src[18:29]),ns); pip=ns['pip']

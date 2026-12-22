@@ -121,22 +121,22 @@ g(f'tl.fromTo("#{p}t",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.5,ease:"power
 
 # L5-6 demo table setup
 p = 'd0'
-h = bg_room(p) + torch(p) + ball(p) + cap(p + 'cap', 1560, 860, .75, -1, 'point') + pip(p + 'pip', 1720, 860, .8, -1) + \
-    lbl(p + 'a', 'SUN', 270, 400, 70, '#ffe066') + lbl(p + 'b', 'EARTH', BX, BY + BR + 80, 60, '#fff')
+h = bg_room(p) + torch(p) + ball(p) + cap(p + 'cap', 1500, 880, 1.0, -1, 'point') + pip(p + 'pip', 1770, 860, .9, -1) + \
+    lbl(p + 'a', 'SUN', 150, 680, 70, '#ffe066') + lbl(p + 'b', 'EARTH', BX, BY + BR + 80, 60, '#fff')
 add(f'<svg viewBox="0 0 1920 1080">{h}</svg>', S[5] - .35, S[7] - .35)
 g(f'tl.fromTo("#{p}rot",{{rotation:-200,svgOrigin:"{BX} {BY}"}},{{rotation:-110,svgOrigin:"{BX} {BY}",duration:{S[7]-S[5]:.2f},ease:"power1.inOut"}},{S[5]-.3:.2f});')
 g(f'tl.fromTo("#{p}a",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{S[5]+1.8:.2f});tl.fromTo("#{p}b",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{S[5]+3.3:.2f});')
 
 # L7 day
 p = 'd1'
-h = bg_room(p) + torch(p) + ball(p) + cap(p + 'cap', 1560, 860, .75, -1, 'point') + pip(p + 'pip', 1720, 860, .8, -1) + lbl(p + 'day', 'DAY', BX, 190, 140, '#ffe066')
+h = bg_room(p) + torch(p) + ball(p) + cap(p + 'cap', 1500, 880, 1.0, -1, 'point') + pip(p + 'pip', 1770, 860, .9, -1) + lbl(p + 'day', 'DAY', BX, 190, 140, '#ffe066')
 add(f'<svg viewBox="0 0 1920 1080">{h}</svg>', S[7] - .35, S[8] - .35)
 g(f'tl.fromTo("#{p}rot",{{rotation:-110,svgOrigin:"{BX} {BY}"}},{{rotation:-70,svgOrigin:"{BX} {BY}",duration:{S[8]-S[7]:.2f},ease:"none"}},{S[7]-.3:.2f});')
 g(f'tl.fromTo("#{p}day",{{opacity:0,scale:.4,transformOrigin:"1120px 150px"}},{{opacity:1,scale:1,duration:.5,ease:"back.out(2)"}},{S[7]+1.6:.2f});')
 
 # L8 night
 p = 'd2'
-h = bg_room(p) + torch(p) + ball(p) + cap(p + 'cap', 1560, 860, .75, -1, 'point') + pip(p + 'pip', 1720, 860, .8, -1) + lbl(p + 'ni', 'NIGHT', BX, 190, 140, '#9db4ff')
+h = bg_room(p) + torch(p) + ball(p) + cap(p + 'cap', 1500, 880, 1.0, -1, 'point') + pip(p + 'pip', 1770, 860, .9, -1) + lbl(p + 'ni', 'NIGHT', BX, 190, 140, '#9db4ff')
 add(f'<svg viewBox="0 0 1920 1080">{h}</svg>', S[8] - .35, S[9] - .35)
 g(f'tl.fromTo("#{p}rot",{{rotation:-70,svgOrigin:"{BX} {BY}"}},{{rotation:80,svgOrigin:"{BX} {BY}",duration:{S[9]-S[8]-.4:.2f},ease:"power1.inOut"}},{S[8]-.3:.2f});')
 g(f'tl.fromTo("#{p}ni",{{opacity:0,scale:.4,transformOrigin:"1120px 150px"}},{{opacity:1,scale:1,duration:.5,ease:"back.out(2)"}},{S[8]+3.4:.2f});')
@@ -144,7 +144,7 @@ g(f'tl.fromTo("#{p}ni",{{opacity:0,scale:.4,transformOrigin:"1120px 150px"}},{{o
 # L9-10 far side
 p = 'f0'
 second = f'<g id="{p}s2" transform="rotate(180)"><circle cx="0" cy="{-BR+30}" r="30" fill="#ffd21f" stroke="#fff" stroke-width="7"/></g>'
-h = bg_room(p) + torch(p) + ball(p, second) + cap(p + 'cap', 1560, 860, .75, -1, 'point') + pip(p + 'pip', 1720, 860, .8, -1) + \
+h = bg_room(p) + torch(p) + ball(p, second) + cap(p + 'cap', 1500, 880, 1.0, -1, 'point') + pip(p + 'pip', 1770, 860, .9, -1) + \
     lbl(p + 'n', 'NIGHT here', 1380, 250, 70, '#9db4ff') + lbl(p + 'd', 'DAY there!', 850, 250, 70, '#ffe066')
 add(f'<svg viewBox="0 0 1920 1080">{h}</svg>', S[9] - .35, S[11] - .35)
 g(f'tl.fromTo("#{p}rot",{{rotation:60,svgOrigin:"{BX} {BY}"}},{{rotation:80,svgOrigin:"{BX} {BY}",duration:{S[11]-S[9]:.2f},ease:"none"}},{S[9]-.3:.2f});')
@@ -152,7 +152,7 @@ g(f'tl.fromTo("#{p}n",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.4}},{S[9]+2.2
 
 # L11 sunrise
 p = 'r0'
-h = bg_room(p) + torch(p) + ball(p) + cap(p + 'cap', 1560, 860, .75, -1, 'point') + pip(p + 'pip', 1720, 860, .8, -1) + lbl(p + 'sr', 'SUNRISE!', BX, 190, 140, '#ffffff')
+h = bg_room(p) + torch(p) + ball(p) + cap(p + 'cap', 1500, 880, 1.0, -1, 'point') + pip(p + 'pip', 1770, 860, .9, -1) + lbl(p + 'sr', 'SUNRISE!', BX, 190, 140, '#ffffff')
 add(f'<svg viewBox="0 0 1920 1080">{h}</svg>', S[11] - .35, S[12] - .35)
 g(f'tl.fromTo("#{p}rot",{{rotation:120,svgOrigin:"{BX} {BY}"}},{{rotation:235,svgOrigin:"{BX} {BY}",duration:{S[12]-S[11]-.3:.2f},ease:"power1.inOut"}},{S[11]-.3:.2f});')
 g(f'tl.fromTo("#{p}sr",{{opacity:0,scale:.4,transformOrigin:"1120px 150px"}},{{opacity:1,scale:1,duration:.5,ease:"back.out(2)"}},{S[11]+2.6:.2f});')
@@ -253,7 +253,7 @@ html,body{{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}}
 .zoom{{position:absolute;inset:0}}
 .zoom svg{{position:absolute;inset:0;width:100%;height:100%}}
 .vig{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,20,.45) 100%);z-index:5}}
-.rays{{position:absolute;inset:-200px;pointer-events:none;z-index:6;opacity:.14;mix-blend-mode:screen;background:repeating-linear-gradient(105deg,rgba(255,240,200,0) 0px,rgba(255,240,200,.9) 60px,rgba(255,240,200,0) 140px,rgba(255,240,200,0) 300px)}}
+.rays{{position:absolute;inset:-200px;pointer-events:none;z-index:6;opacity:.035;filter:blur(30px);mix-blend-mode:screen;background:repeating-linear-gradient(105deg,rgba(255,240,200,0) 0px,rgba(255,240,200,.9) 60px,rgba(255,240,200,0) 140px,rgba(255,240,200,0) 300px)}}
 .cap{{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-weight:900;font-size:92px;color:#fff;letter-spacing:2px;-webkit-text-stroke:14px #1a1a2e;paint-order:stroke fill;z-index:10}}
 .cap span{{display:inline-block}}
 </style></head><body>
