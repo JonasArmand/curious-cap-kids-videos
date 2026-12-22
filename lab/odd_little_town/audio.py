@@ -1,4 +1,4 @@
-import sys,json,os,numpy as np,soundfile as sf; R='/home/claude/curious-cap-kids-videos'; sys.path[:0]=[R]; os.environ['CCK_LAND']='1'
+import sys,json,os,numpy as np,soundfile as sf; R=os.environ.get('CCK_REPO','/home/claude/curious-cap-kids-videos'); sys.path[:0]=[R]; os.environ['CCK_LAND']='1'
 from build4 import music,ding,pop,place,SR
 v,_=sf.read('v.wav'); d=json.load(open('t.json')); S,E=d['S'],d['E']; W=lambda x,l:[a for a,b,q in d['W'] if S[l]-.01<=a<E[l] and q==x][0]
 N=v.size; m=np.zeros(N); mu=music(int(d['T'])+1); k=min(N,mu.size); m[:k]=mu[:k]; tt=np.arange(N)/SR; m*=np.clip((d['T']-tt)/1.5,0,1); st=(tt>S[5])&(tt<S[6]-.1); m[st]*=.25; st=(tt>S[7]-.1)&(tt<W('AND',8)); m[st]*=.45
