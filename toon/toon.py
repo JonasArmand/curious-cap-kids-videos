@@ -1,6 +1,6 @@
 """Curious Cap Kids v5: live rigged Cap and Pip, 3D globe, lighting. Everything is drawn per frame."""
 import math,os,numpy as np,cv2,cairocffi as cairo
-W,H,FPS=1920,1080,30; A=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets/')
+V=os.environ.get('CCK_V')=='1'; W,H=(1080,1920) if V else (1920,1080); FPS=30; BZ=1.43 if V else 1.; A=os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets/')
 INK=(.05,.05,.07); cv2.setNumThreads(1)
 def cl(x,a=0.,b=1.): return max(a,min(b,x))
 def sm(a,b,x): k=cl((x-a)/(b-a)); return k*k*(3-2*k)
@@ -19,7 +19,7 @@ def over(f,l,tint=None,rim=None):
     if not w: return f
     x0,y0=max(0,x-2),max(0,y-2); x1,y1=min(W,x+w+2),min(H,y+h+2); l=l[y0:y1,x0:x1]; a=l[...,3]; rgb=l[...,:3].copy()
     if rim:
-        col,dx,dy=rim; M=np.float32([[1,0,dx],[0,1,dy]]); e=cv2.subtract(a,cv2.warpAffine(a,M,(a.shape[1],a.shape[0]))); e=cv2.GaussianBlur(e,(0,0),1.6)
+        col,dx,dy=rim; M=np.float32([[1,0,dx],[0,1,dy]]); e=cv2.subtract(a,cv2.warpAffine(a,M,(a.shape[1],a.shape[0]),borderMode=cv2.BORDER_REPLICATE)); e=cv2.GaussianBlur(e,(0,0),1.6)
     if tint is not None: rgb=cv2.multiply(rgb,np.array([*tint,0],np.float64))
     if rim: rgb=cv2.min(cv2.add(rgb,cv2.merge([cv2.multiply(e,float(k)) for k in col])),cv2.merge([a]*3))
     R=f[y0:y1,x0:x1]; f[y0:y1,x0:x1]=cv2.add(cv2.multiply(R,cv2.merge([255-a]*3),scale=1/255),rgb); return f
@@ -38,7 +38,7 @@ def glow(f,x,y,r,col,k=1.):
 class Cam:
     def __init__(s,cx=960,cy=540,z=1.): s.cx,s.cy,s.z=cx,cy,z
     def m(s,d=1.):  # affine for a layer at depth d (0 = infinitely far, 1 = the character plane)
-        z=1+(s.z-1)*(.35+.65*d); cx=960+(s.cx-960)*d; cy=540+(s.cy-540)*d; return z,960-cx*z,540-cy*z
+        z=(1+(s.z-1)*(.35+.65*d))*BZ; cx=960+(s.cx-960)*d; cy=540+(s.cy-540)*d; return z,W/2-cx*z,H/2-cy*z
     def ctx(s,c,d=1.): z,tx,ty=s.m(d); c.translate(tx,ty); c.scale(z,z)
     def pt(s,x,y,d=1.): z,tx,ty=s.m(d); return x*z+tx,y*z+ty
 MX,MY=240,135   # painted layers cover world -240..2160 x -135..1215
