@@ -49,6 +49,37 @@ What makes it ours: short sentences, no contractions ("it is", "let us"), one id
 word only after its plain meaning ("a green helper called chlorophyll"), sound words (splash, plop,
 whoosh, wheee), and Pip being wrong so the child can feel clever.
 
+## Open and close loops (owner's script rule, mandatory)
+
+A loop is a question in the child's head. Every time one closes, the next is already open, so there
+is always a reason to keep watching. Full method and the loop table: `LOOPS.md` in the repo root.
+Fill in the loop table at the top of the episode file before rendering.
+
+From "What if you never blinked?" (short):
+
+> CAP: What if you never blinked? Try it with me. Three. Two. One!        (opens main loop)
+> PIP: Hey! Dust is landing on my eye. Who cleans it?                      (opens)
+> CAP: Your blink! It spreads your tears like a wiper, and sweeps the dust away. (closes)
+>      But what if the wiper stops?                                        (opens)
+> PIP: Then your eyes get dry, itchy, and blurry!                          (closes main)
+>      So how often do we blink?                                           (opens)
+> CAP: Most grown ups blink about fifteen times every minute, without even thinking. (closes)
+> PIP: Wait! Did you just blink?                                           (leads back to line 1)
+
+Rules in short:
+1. The first line opens the main loop (the title question). Its full answer comes in the last third.
+2. Every answer raises the next question. Never two plain facts in a row.
+3. Link with "but" and "so", not "and then".
+4. Long videos: open one long loop in the first 20 seconds, remind once in the middle, pay it off
+   near the end.
+5. The picture can open a loop too: a covered box, a shadow, half a picture, a counter that stops.
+6. At most 2 loops open at once. Close a short one within about 5 s (shorts) or 15–20 s (long).
+7. Close every loop. Never promise what the video does not show. If science does not know, say so.
+8. End: close the main loop first, then the child's challenge. The teaser for the next video is the
+   only loop left open, and only if that video is really planned.
+9. Vary who asks and how: a guess, a mistake, a surprise, a sound, a picture. Not "But why?" every
+   time.
+
 ## Words I never use
 
 - YouTube-creator talk: "smash that like button", "don't forget to subscribe", "hit the bell",
@@ -67,6 +98,7 @@ whoosh, wheee), and Pip being wrong so the child can feel clever.
 - Cap: "Great question, Pip!", "Exactly!", "Here is the secret.", "Great thinking, Pip!",
   "You are good at this!", "Surprise!", "Scientists call this …"
 - Pip: "Cap, look!", "Ooh!", "Whoa!", "Hmm…", "I think it will …", "I bet …!"
+- Loop links: "But what if …?", "So how …?", "Wait!", "Who …?"
 - Sound words that land on an action: splash, plop, whoosh, wheee, pop.
 - Plain helper words for hard ideas: "a green helper", "tiny helpers in the soil", "little pockets of
   air".
@@ -95,7 +127,7 @@ whoosh, wheee), and Pip being wrong so the child can feel clever.
   new. Main upload on Friday.
 - Shorts: vertical, about 30 seconds, a teaser for a long episode.
 - Vary the format each episode: story, experiment, guess game, quiz, rhyme (original only).
-- Opening: greeting plus the question in the first 5 seconds. No intro animation, no logo sting.
+- Opening: the main loop question in the first 5 seconds (shorts start straight on the question; long episodes may greet first). No intro animation, no logo sting.
 - Titles: a "What if…" / "What happens if…" / "Why…" question, under 60 characters, subject in the
   first 40.
 - Every action on screen lands on the word that names it. Hard cuts, lively camera, no transition
