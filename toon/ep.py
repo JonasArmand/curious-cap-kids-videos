@@ -56,7 +56,7 @@ def confetti(c,q,x,y,n=70,seed=9,sx=1.):
 def main(CUTS,sfx,bright=(),out=None):
     out=out or f'{HERE}/../videos/{G.NAME}.mp4'; NF=int(G.TOTAL*FPS)
     def frame(i):
-        t=i/FPS; fn=[q for a,q in CUTS if a<=t+1e-6][-1]; f=grade(np.ascontiguousarray(fn(t,i)),i,.12 if fn in bright else .26); c=LA.clear(); caption(c,t); f=over(f,LA.arr()); return cv2.multiply(f,(max(0,(G.TOTAL-t)/.7),)*3+(0,)) if t>G.TOTAL-.7 else f
+        t=i/FPS; fn=[q for a,q in CUTS if a<=t+1e-6][-1]; f=grade(np.ascontiguousarray(fn(t,i)),i,.12 if fn in bright else .26); c=LA.clear(); caption(c,t); f=over(f,LA.arr()); return cv2.multiply(f,(max(0,(G.TOTAL-t)/.7),)*3+(0,)) if t>G.TOTAL-.7 and not V else f
     a=sys.argv[1:]
     if a and a[0]=='sheet':
         th=[cv2.resize(frame(int(float(x)*FPS)),(W//2,H//2),interpolation=cv2.INTER_AREA) for x in a[2:]]
@@ -68,7 +68,7 @@ def main(CUTS,sfx,bright=(),out=None):
         for i in range(int(a[1]),min(NF,int(a[2]))): p.stdin.write(frame(i).tobytes())
         p.stdin.close(); sys.exit(p.wait())
     from build4 import music,ding,place,SR; from build4 import pop as popS
-    v,_=sf.read(f'{WK}/{G.NAME}.wav'); mix=v.astype(np.float64); N=mix.size; tt=np.arange(N)/SR; mu=music(int(G.TOTAL)+1); m=np.zeros(N); k=min(N,mu.size); m[:k]=mu[:k]; m*=np.clip((G.TOTAL-tt)/2.5,0,1); e=np.convolve(np.abs(v),np.ones(int(.3*SR))/(.3*SR),'same'); mix+=.16*m*(1-.6*np.clip(e/.06,0,1))
+    v,_=sf.read(f'{WK}/{G.NAME}.wav'); mix=v.astype(np.float64); N=mix.size; tt=np.arange(N)/SR; mu=music(int(G.TOTAL)+1); m=np.zeros(N); k=min(N,mu.size); m[:k]=mu[:k]; m*=np.clip((G.TOTAL-tt)/(.5 if V else 2.5),0,1); e=np.convolve(np.abs(v),np.ones(int(.3*SR))/(.3*SR),'same'); mix+=.16*m*(1-.6*np.clip(e/.06,0,1))
     def shim():
         o=np.zeros(int(1.6*SR))
         for j,q in enumerate((1047,1319,1568,2093,2637)): n=np.arange(o.size-int(j*.08*SR))/SR; o[int(j*.08*SR):]+=np.sin(2*np.pi*q*n)*np.exp(-n*4)*.4
@@ -83,6 +83,6 @@ def main(CUTS,sfx,bright=(),out=None):
     def purr():
         n=int(1.5*SR); u=np.arange(n)/SR; x=np.convolve(rg.normal(0,1,n),np.ones(26)/26,'same')*3; o=(x*.55+.6*np.sin(2*np.pi*75*u)+.4*np.sin(2*np.pi*150*u))*np.clip(np.sin(2*np.pi*25*u)+.25,0,1.2)*(.75+.25*np.sin(2*np.pi*1.3*u)); return o*np.minimum(1,u/.15)*np.minimum(1,(1.5-u)/.3)*.35
     for s,t,g in sfx: place(mix,{'purr':purr,'pop':popS,'ding':ding,'shim':shim,'splash':splash,'drip':drip}[s](),t,g)
-    sf.write(f'{WK}/mix.wav',mix/max(1,np.abs(mix).max()),SR); h=NF//2; ps=[subprocess.Popen([sys.executable,sys.argv[0],'seg',str(x),str(y),f'{WK}/{G.NAME}_{q}.mp4']) for q,(x,y) in enumerate(((0,h),(h,NF)))]
-    assert not any([p.wait() for p in ps]); open(f'{WK}/l.txt','w').write(''.join(f"file '{WK}/{G.NAME}_{q}.mp4'\n" for q in(0,1)))
-    subprocess.check_call(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',f'{WK}/l.txt','-i',f'{WK}/mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart',out]); print('done',out)
+    sf.write(f'{WK}/{G.NAME}_mix.wav',mix/max(1,np.abs(mix).max()),SR); h=NF//2; ps=[subprocess.Popen([sys.executable,sys.argv[0],'seg',str(x),str(y),f'{WK}/{G.NAME}_{q}.mp4']) for q,(x,y) in enumerate(((0,h),(h,NF)))]
+    assert not any([p.wait() for p in ps]); open(f'{WK}/{G.NAME}_l.txt','w').write(''.join(f"file '{WK}/{G.NAME}_{q}.mp4'\n" for q in(0,1)))
+    subprocess.check_call(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',f'{WK}/{G.NAME}_l.txt','-i',f'{WK}/{G.NAME}_mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart',out]); print('done',out)

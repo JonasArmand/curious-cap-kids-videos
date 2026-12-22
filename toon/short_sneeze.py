@@ -1,6 +1,6 @@
 from props_body import *
 L=[('cap',"What happens when you sneeze? Uh oh. Something is tickling my nose!"),('pip',"It is dust! And pollen! But how do we get them out?"),('cap',"My nose sends a message to my brain. Get it out! But what will the brain do?"),('pip',"It takes over! A deep breath, your chest squeezes, and then... Achoo!"),('cap',"A burst of air shoots out! But wait. Where did the dust go?"),('pip',"Into the air! So sneeze into your elbow, to keep your friends safe."),('cap',"Uh oh. Not again!")]
-ep.load('what_happens_when_you_sneeze_loops',L,lead=.35,gap=.4,tail=1.6); S,E,TOTAL=ep.S,ep.E,ep.TOTAL
+ep.load('what_happens_when_you_sneeze_v6',L,lead=.35,gap=.4,tail=1.0); S,E,TOTAL=ep.S,ep.E,ep.TOTAL
 NS=props.macro([(1,.70,.66),(.70,.28,.34),(1,.82,.76),(.98,.58,.58),(1,.9,.84),(.85,.42,.48)],5); BL=props.macro([(.30,.62,.96),(.12,.22,.60),(.55,.85,1),(.4,.65,1),(.8,.95,1),(.35,.5,.95)],7)
 DC=[(.80,.76,.86),(1,.86,.30),(.62,.86,.55)]
 def mst(c,t,x,y,rate=1): pass
@@ -15,7 +15,7 @@ def s0(t,i):
     uh=W_(0,'UH')-.1; tk=W_(0,'SOMETHING')-.1; cm=cam(t,0,cut(1),(960,590,1.18),(955,565,1.0),.10); mo,ta=moth(i,t,'cap'); f=wood(t,cm,0,0,(1230,60)); f=fdraw(f,lambda c:(boy(c,845,930,.80,t,poses(t,[(-1,'rest'),(.1,'shrug')]),mo,(.35,-.05),talk=ta*.5,tilt=4*math.sin(t*9)),[dust(c,1000+46*math.cos(t*2.2+z*2.1),640+70*math.sin(t*2.9+z*2.1),.42*pop(t,uh+.1*z),t,z,col=(.22,.22,.34)) for z in range(3)],pip(c,1145,500,.9,t,0,(-.8,0),shadow=935)),cm,rim=RM); return screen(f,lambda c:top(c,'What happens when you','SNEEZE?',250,WH,GOLD,t,0,84,176) if t<tk else top(c,'something','TICKLES!',250,WH,(1,.72,.42),t,tk,86,170))
 def s1(t,i):
     a,b=cut(1),cut(2); ti=a; ou=W_(1,'HOW')-.1; du,po=W_(1,'DUST')-.15,W_(1,'POLLEN')-.15; f=plate(NS,Cam(960,540,1.1),.3); mo,ta=moth(i,t,'pip')
-    f=screen(f,lambda c:(nosein(c,t,sm(ti,ti+.2,t)),[dust(c,540+[-190,170,-40,230,-230][z]+22*math.sin(t*(3 if t<ti else 9)+z*2),lerp(1700,[760,820,1010,1040,1010][z],back(cl((t-a-.12*z)/.8),.8))+16*math.sin(t*7+z),1.25,t,z,col=DC[0] if z%2==0 else DC[1],arms=1) for z in range(5)],pip(c,870,1235,1.0,t,mo,(-.6,.7),ta)),rim=((1,.9,.85),-4,4)); return screen(f,lambda c:(top(c,'how do we get them','OUT?',190,WH,GOLD,t,ou,84,200) if t>ou else (text(c,'DUST',300,220,150,(.88,.84,1),1,.18,scale=pop(t,du)),text(c,'POLLEN',760,220,140,(1,.86,.3),1,.18,scale=pop(t,po)))))
+    f=screen(f,lambda c:(nosein(c,t,sm(ti,ti+.2,t)),[dust(c,540+[-190,170,-40,230,-230][z]+22*math.sin(t*(3 if t<ti else 9)+z*2),lerp(1700,[760,820,1010,1040,1010][z],back(cl((t-a-.12*z)/.8),.8))+16*math.sin(t*7+z),1.25,t,z,col=DC[0] if z%2==0 else DC[1],arms=1) for z in range(5)],pip(c,870,1235,1.0,t,mo,(-.6,.7),ta)),rim=((1,.9,.85),-4,4)); return screen(f,lambda c:(top(c,'how do we get them','OUT?',190,WH,GOLD,t,ou,84,200) if t>ou else (text(c,'DUST',265,220,118,(.88,.84,1),1,.18,scale=pop(t,du)),text(c,'POLLEN',735,220,118,(1,.86,.3),1,.18,scale=pop(t,po)))))
 def s2(t,i):
     a,b=cut(2),cut(3); g=W_(2,'GET')-.15; br=W_(2,'BRAIN')-.25; mo,ta=moth(i,t,'cap'); u=sm(a+.35,br+.1,t); cx,cy=500,1130; f=plate(BL,Cam(960,540,1.1),.3); PT=[(850,1110),(800,990),(715,880),(620,790),(545,700)]
     def cur(v): n=len(PT)-1; q=min(int(v*n),n-1); w=v*n-q; w=w*w*(3-2*w); return lerp(PT[q][0],PT[q+1][0],w),lerp(PT[q][1],PT[q+1][1],w)
@@ -49,15 +49,17 @@ def s4(t,i):
         r=random.Random(8)
         for z in range(26): y=r.uniform(330,1330); p=(t*r.uniform(1.2,2.1)+r.random())%1; x=lerp(-200,1280,p); line(c,[(x,y),(x+r.uniform(90,220),y)],r.uniform(6,15),(1,1,1,.55))
         for z in range(14): p=(t*.8+z/14)%1; x=lerp(-150,1250,p); y=820+300*math.sin(z*2.1); R=60+40*math.sin(z); c.set_source(rad(x,y,1,x,y,R,(0,(1,1,1,.55)),(1,(1,1,1,0)))); c.new_path(); c.arc(x,y,R,0,7); c.fill()
-        for z in range(5): dust(c,540+[-250,-60,150,270,-160][z]+40*math.sin(t*3+z),820+[-200,-20,-190,120,190][z]+26*math.sin(t*4+z*2),1.35,t,z,'sad',col=DC[z%3],arms=1,rot=.5*math.sin(t*5+z))
-    f=screen(f,d,rim=((1,.95,.9),-4,3)); cy=Cam(960,560,1.0); f=fdraw(f,lambda c:boy(c,755,1275,.62,t,poses(t,[(0,'cheer')]),mo,(.5,-.7),talk=ta*.5,shadow=0),cy); return screen(f,lambda c:top(c,'a burst of','AIR!',190,WH,(.66,.92,1),t,C4-.05,90,200) if t<W_(4,'WHERE')-.1 else top(c,'where did the','DUST GO?',190,WH,GOLD,t,W_(4,'WHERE')-.1,90,160))
+        for z in range(5): dust(c,540+[-250,-60,150,270,60][z]+40*math.sin(t*3+z),820+[-200,-20,-190,120,190][z]+26*math.sin(t*4+z*2),1.35,t,z,'sad',col=DC[z%3],arms=1,rot=.5*math.sin(t*5+z))
+    f=screen(f,d,rim=((1,.95,.9),-4,3)); cy=Cam(960,560,1.0); f=fdraw(f,lambda c:boy(c,755,1000,.62,t,poses(t,[(0,'cheer')]),mo,(.5,-.7),talk=ta*.5,shadow=0),cy); return screen(f,lambda c:top(c,'a burst of','AIR!',190,WH,(.66,.92,1),t,C4-.05,90,200) if t<W_(4,'WHERE')-.1 else top(c,'where did the','DUST GO?',190,WH,GOLD,t,W_(4,'WHERE')-.1,90,160))
 def s5(t,i):
-    a=cut(5); TOTAL=cut(6); el=W_(5,'ELBOW')-.2; cm=cam(t,a,TOTAL,(960,580,1.18),(960,565,1.0)); mo,ta=moth(i,t,'pip'); f=wood(t,cm,0,0,(1230,60)); k=back(cl((t-a-.15)/.35),.8); on=sm(el+.5,el+.75,t)
+    a=cut(5); TOTAL=cut(6); el=W_(5,'ELBOW')-.2; cm=cam(t,a,TOTAL,(960,580,1.18),(960,565,1.0)); mo,ta=moth(i,t,'pip'); f=wood(t,cm,0,0,(1230,60)); k=back(cl((t-W_(5,'SNEEZE')+.25)/.35),.8); on=sm(el+.5,el+.75,t)
     def d(c):
         x,y,s_=830,930,.84; boy(c,x,y,s_,t,[[22,8],[22,8]] if k<.05 else [[22,8],[4,4]],0,(.3,.1) if t<el-.1 or t>el+1.1 else (0,0),tilt=8*k,eyes='shut' if el-.1<t<el+1.1 else 'auto')
-        # the bent arm is drawn in front of the face, sleeve first
-        S_=(x+50*s_+4,y-308*s_); E_=(lerp(S_[0]+30,x+128*s_,k),lerp(S_[1]+90,y-374*s_,k)); H_=(lerp(E_[0]+10,x-70*s_,k),lerp(E_[1]+90,y-394*s_,k)); (c.new_path(),c.move_to(*S_),c.line_to(*E_),c.line_to(*H_),c.close_path(),c.set_source_rgb(.05,.45,.50),c.fill()) if k>.6 else None; [line(c,q_,w_,k_) for q_ in([S_,E_],[E_,H_]) for w_,k_ in((64*s_+10,INK),(64*s_-8,(.10,.70,.74)))]; line(c,[(lerp(S_[0],E_[0],.55),lerp(S_[1],E_[1],.55)),E_],64*s_-8,(.10,.70,.74)); line(c,[(E_[0]-10,E_[1]-12),(lerp(E_[0],H_[0],.7),lerp(E_[1],H_[1],.7)-12)],7,(.45,.93,.92)); disc(c,H_[0]-22*s_,H_[1],21*s_+3,INK)
+        # the bent arm is drawn in front of the face, sleeve first; before 'sneeze' the normal arm shows
+        if k>=.05:
+         S_=(x+50*s_+4,y-308*s_); E_=(lerp(S_[0]+30,x+128*s_,k),lerp(S_[1]+90,y-374*s_,k)); H_=(lerp(E_[0]+10,x-70*s_,k),lerp(E_[1]+90,y-394*s_,k)); (c.new_path(),c.move_to(*S_),c.line_to(*E_),c.line_to(*H_),c.close_path(),c.set_source_rgb(.05,.45,.50),c.fill()) if k>.6 else None; [line(c,q_,w_,k_) for q_ in([S_,E_],[E_,H_]) for w_,k_ in((64*s_+10,INK),(64*s_-8,(.10,.70,.74)))]; line(c,[(lerp(S_[0],E_[0],.55),lerp(S_[1],E_[1],.55)),E_],64*s_-8,(.10,.70,.74)); line(c,[(E_[0]-10,E_[1]-12),(lerp(E_[0],H_[0],.7),lerp(E_[1],H_[1],.7)-12)],7,(.45,.93,.92)); disc(c,H_[0]-22*s_,H_[1],21*s_+3,INK)
         if el<t<el+1.: [line(c,[(x-150*s_*e_-10,y-560*s_+w*40),(x-190*s_*e_-10,y-575*s_+w*46)],10,(1,1,1,.8)) for e_ in(1,) for w in(0,1,2)]
+        if t<W_(5,'SNEEZE')+.3: [dust(c,1000+(z-1)*95+16*math.sin(t*2+z),350+45*math.sin(t*2.6+z*2),.5*(1-sm(W_(5,'SNEEZE'),W_(5,'SNEEZE')+.3,t)),t,z,col=DC[z],arms=1) for z in range(3)]
         pip(c,1140,540,.95,t,mo,(-.5,.1),ta,shadow=935)
     f=fdraw(f,d,cm,rim=RM); return screen(f,lambda c:(top(c,'into your','ELBOW!',220,WH,(.62,1,.62),t,el,90,190),confetti(c,t-W_(5,'SAFE'),540,560,46,3,.7) if t>W_(5,'SAFE') else 0))
 def s6(t,i):
