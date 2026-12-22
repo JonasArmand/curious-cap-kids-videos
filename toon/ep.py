@@ -5,10 +5,10 @@ from toon import *
 import soundfile as sf
 G=sys.modules[__name__]; WK=os.path.join(HERE,'work'); os.makedirs(WK,exist_ok=True); LA,LB=Layer(),Layer()
 VOICES={'cap':('am_michael',1.0,(1,.84,.1)),'pip':('af_heart',1.05,(1,.45,.7))}
-def load(name,lines,lead=3.4,gap=.6,tail=3.0):
-    j,w=f'{WK}/{name}.json',f'{WK}/{name}.wav'; key=json.dumps([lines,lead,gap,tail,VOICES])
+def load(name,lines,lead=3.4,gap=.6,tail=3.0,extra=None):
+    j,w=f'{WK}/{name}.json',f'{WK}/{name}.wav'; key=json.dumps([lines,lead,gap,tail,VOICES]+([sorted(extra.items())] if extra else []))
     if not (os.path.exists(j) and json.load(open(j))['key']==key):
-        import build4; v,st,en,cp,tot=build4.speak4(lines,VOICES,w,lead=lead,gap=gap,tail=tail); json.dump(dict(key=key,starts=st,ends=en,cp=[(a,b,q,h) for a,b,q,h,_ in cp],total=tot),open(j,'w'))
+        import build4; v,st,en,cp,tot=build4.speak4(lines,VOICES,w,lead=lead,gap=gap,tail=tail,extra=extra or {}); json.dump(dict(key=key,starts=st,ends=en,cp=[(a,b,q,h) for a,b,q,h,_ in cp],total=tot),open(j,'w'))
     T=json.load(open(j)); G.NAME=name; G.LINES=lines; G.S,G.E,G.CP,G.TOTAL=T['starts'],T['ends'],T['cp'],T['total']; v,sr=sf.read(w); e=np.sqrt(np.convolve(v*v,np.ones(1400)/1400,'same')[::sr//FPS]); G.ENV=np.clip(e/np.percentile(e[e>.005],85),0,1.15); G.WORDS=[]
     for li in range(len(G.S)):
         ws=[(a,b,q[h]) for a,b,q,h in G.CP if G.S[li]-.01<=a<G.E[li]]; raw=lines[li][1].split(); assert len(raw)==len(ws); sent=[]
@@ -88,7 +88,13 @@ def main(CUTS,sfx,bright=(),out=None):
         w=np.arange(int(.05*SR))/SR; return rg.normal(0,1,w.size)*np.exp(-w*220)+.6*np.sin(2*np.pi*1900*w)*np.exp(-w*160)
     def crickets():
         w=np.arange(int((G.TOTAL-dict((q[0],q[1]) for q in sfx)['crickets'])*SR))/SR; return np.sin(2*np.pi*4300*w)*(np.sin(2*np.pi*27*w)>0)*np.clip(np.sin(2*np.pi*1.1*w)-.2,0,1)*np.clip(w/.8,0,1)*np.clip(w[-1]-w,0,1)
-    for s,t,g in sfx: place(mix,{'click':click,'crickets':crickets,'purr':purr,'pop':popS,'ding':ding,'shim':shim,'splash':splash,'drip':drip}[s](),t,g)
-    sf.write(f'{WK}/{G.NAME}_mix.wav',mix/max(1,np.abs(mix).max()),SR); h=NF//2; ps=[subprocess.Popen([sys.executable,sys.argv[0],'seg',str(x),str(y),f'{WK}/{G.NAME}_{q}.mp4']) for q,(x,y) in enumerate(((0,h),(h,NF)))]
-    assert not any([p.wait() for p in ps]); open(f'{WK}/{G.NAME}_l.txt','w').write(''.join(f"file '{WK}/{G.NAME}_{q}.mp4'\n" for q in(0,1)))
+    def boing():
+        w=np.arange(int(.6*SR))/SR; return np.sin(2*np.pi*(190*w+26*np.sin(2*np.pi*9*w)/9*np.exp(-w*3)+60*w*w))*np.exp(-w*6)*np.minimum(1,w/.01)
+    def slide(a_,b_):
+        w=np.arange(int(.7*SR))/SR; q=np.cumsum(a_*(b_/a_)**(w/.7))/SR; return np.sin(2*np.pi*q)*np.minimum(1,w/.02)*np.minimum(1,(.7-w)/.12)*.6
+    def note():
+        w=np.arange(int(.35*SR))/SR; return (np.sin(2*np.pi*784*w)+.4*np.sin(2*np.pi*1568*w))*np.exp(-w*8)*np.minimum(1,w/.01)*.5
+    for s,t,g in sfx: place(mix,{'boing':boing,'down':lambda:slide(900,220),'up':lambda:slide(220,900),'note':note,'click':click,'crickets':crickets,'purr':purr,'pop':popS,'ding':ding,'shim':shim,'splash':splash,'drip':drip}[s](),t,g)
+    sf.write(f'{WK}/{G.NAME}_mix.wav',mix/max(1,np.abs(mix).max()),SR); K=int(os.environ.get('CCK_SEGS','2')); B=[NF*q//K for q in range(K+1)]; ps=[subprocess.Popen([sys.executable,sys.argv[0],'seg',str(x),str(y),f'{WK}/{G.NAME}_{q}.mp4']) for q,(x,y) in enumerate(zip(B,B[1:]))]
+    assert not any([p.wait() for p in ps]); open(f'{WK}/{G.NAME}_l.txt','w').write(''.join(f"file '{WK}/{G.NAME}_{q}.mp4'\n" for q in range(K)))
     subprocess.check_call(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',f'{WK}/{G.NAME}_l.txt','-i',f'{WK}/{G.NAME}_mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart',out]); print('done',out)
