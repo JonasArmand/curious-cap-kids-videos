@@ -22,4 +22,6 @@ A loop is a question in the viewer's head. Each time one is answered (closed), a
 | 4 | How often does it wipe? | main: dry, itchy, blurry |
 | 5 | Did you blink just now? | about 15 times a minute |
 
+Examples with loops: `toon/short_blink.py`, `short_purr.py`, `short_sneeze.py` (ends where it began), `short_yawn.py`. Give each new question time on screen, and cut on the word that opens the next loop.
+
 Check: does every line except the last open or carry a loop? Is every loop closed? If not, rewrite before rendering.
