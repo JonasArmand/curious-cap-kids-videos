@@ -39,6 +39,7 @@ See IDEAS.md for research findings, strategy and the idea bank. Prefer long land
 ## Style v5 (toon/) — DEFAULT from 2026-12-22, owner-approved
 All new videos use this. Older kit/build2/build4 visuals and the HyperFrames test are retired (build4 is still used for voice, music and sfx).
 - `toon/toon.py` figures (`boy`, `pip`: jointed arms, one-piece shirt), 3D `globe`, camera, light, grade. `toon/sets.py` painted sets. `toon/ep.py` engine: `load(name, LINES)`, `W_(line,'WORD')` = time a word is spoken, `cut(line)`, `moth`, `vocab`, `main(CUTS,SFX)`.
+- **NO TITLE CARD (2026-12-22):** a long video starts at once with Cap or Pip and the main question (`ep.load(..., lead=.35)`, first cut is `s0`). Loop table at the top of the episode file.
 - Examples: `toon/day_night.py` (experiment), `toon/leaves.py` (story, pigment characters), `toon/short_sunset.py` (vertical short, CCK_V=1).
 - More examples: `toon/sinkfloat.py` (guess game), `toon/drippy.py` (story with its own character), `toon/short_grass.py`, `short_rain.py`, `short_salt.py` (shorts, share `short_common.py`). Reusable props in `toon/props.py`.
 - Topic, title and length choices: `reports/2026-12-22_what-works.md`.

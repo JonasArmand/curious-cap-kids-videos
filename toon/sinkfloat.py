@@ -1,13 +1,24 @@
+"""LOOPS (see LOOPS.md). Main loop: why does a huge, heavy ship float?
+line | opens | closes
+0  | MAIN: why does a heavy ship float? |
+1  | does it sink, or does it float? (the game) |
+3-9 | a guess for each thing: stone, apple, coin, cork | each answer in the next line
+6  | reminder: remember the air for our ship |
+10 | | the secret: how heavy it is for its size
+11 | should a huge ship not sink? | 12: MAIN: a giant bowl full of air
+13 | can something that sinks learn to float? | 16: yes, as a boat
+17 | the child's task |
+"""
 import ep; from ep import *; import sets,props; from props import *
-L=[('cap',"Welcome back, explorers! Today we are playing a splashing game. It is called Sink or Float!"),('pip',"Ooh, I love games! How do we play?"),
-('cap',"Easy! We drop something into the water. If it goes down, it sinks. If it stays on top, it floats. But first, we guess! Here is a stone."),('pip',"Stones are heavy. I think it will sink!"),
-('cap',"Splash! You were right. It sinks to the bottom. Now, an apple."),('pip',"Hmm, apples are heavy too, but I think it floats."),('cap',"It floats! An apple has little pockets of air inside. Next, a tiny coin."),('pip',"It is so small and light. It must float!"),
+L=[('cap',"Welcome back, explorers! A huge ship is so heavy. Why does it float?"),('pip',"Ooh, let us play a game to find out! Does it sink, or does it float?"),
+('cap',"Great idea! We drop something into the water. If it goes down, it sinks. If it stays on top, it floats. But first, we guess! Here is a stone."),('pip',"Stones are heavy. I think it will sink!"),
+('cap',"Splash! You were right. It sinks to the bottom. Now, an apple."),('pip',"Hmm, apples are heavy too, but I think it floats."),('cap',"It floats! An apple has little pockets of air inside. Remember that for our big ship! Next, a tiny coin."),('pip',"It is so small and light. It must float!"),
 ('cap',"Surprise! It sinks. Small does not mean light. A coin is made of metal, and metal is very heavy for its size. And a cork?"),('pip',"It is small like the coin, but I think it floats."),
-('cap',"You are good at this! Here is the secret. It is not about big or small. It is about how heavy something is for its size. Scientists call this density."),('pip',"So a huge ship should sink, right?"),
-('cap',"Great thinking, Pip! A ship is made of heavy steel, but it is shaped like a giant bowl full of air. So overall, it is light for its size, and it floats."),('cap',"Let us test it with clay. First, a round ball of clay."),('pip',"A ball of clay? Sink!"),
-('cap',"Yes, it sinks. Now we squeeze the very same clay into a little boat."),('pip',"Whoa, it floats! It is the same clay!"),('cap',"The boat shape holds air, so it is lighter for its size. Here is your challenge. Find things at home, guess first, and then test them in a bowl of water."),
+('cap',"You are good at this! Here is the secret. It is not about big or small. It is about how heavy something is for its size. Scientists call this density."),('pip',"But a huge ship is so heavy! Should it not sink?"),
+('cap',"Great thinking, Pip! A ship is made of heavy steel, but it is shaped like a giant bowl full of air. So overall, it is light for its size, and it floats."),('cap',"But can something that sinks learn to float? Let us test it with clay. First, a round ball of clay."),('pip',"A ball of clay? Sink!"),
+('cap',"Yes, it sinks. Now we squeeze the very same clay into a little boat."),('pip',"Whoa, it floats! It is the same clay!"),('cap',"The boat shape holds air, just like the huge ship. So now it is light for its size. Here is your challenge. Find things at home, guess first, and then test them in a bowl of water."),
 ('pip',"I bet the spoon will sink!"),('cap',"Three words to learn: sink, float, and density."),('cap',"Thanks for playing. See you next time!")]
-ep.load('sink_or_float_v5',L); S,E,TOTAL=ep.S,ep.E,ep.TOTAL
+ep.load('sink_or_float_v6',L,lead=.35); S,E,TOTAL=ep.S,ep.E,ep.TOTAL
 CS,CF=(.36,.66,1.),(.42,.88,.45); TB=sets.table(805,('d9a066','8f5a32')); X0,X1,RIM,FL,WL=720,1330,455,812,540; CX=(X0+X1)/2
 # ---------- items ----------
 def item(c,k,x,y,s=1.,rot=0.,m=0.):
@@ -80,16 +91,14 @@ def poses2(t,ks):
         k=back((t-t0)/.35,1.2); P=[[lerp(P[i][j],q[i][j],k) for j in(0,1)] for i in(0,1)]
     return P
 # ---------- scenes ----------
-def s_title(t,i):
-    cm=Cam(1025,560+10*t,1.5+.05*t); f=yard(t,cm); f=cv2.resize(cv2.GaussianBlur(cv2.resize(f,(480,270)),(0,0),2.6),(W,H)); f=cv2.multiply(f,(.62,.48,.38,0)); c=LA.clear(); r=random.Random(3)
-    for q in range(26): x=r.uniform(0,1920); y=1150-((t+4)*r.uniform(90,240)+r.random()*1200)%1250; R=r.uniform(8,34); disc(c,x+16*math.sin(t*2+q),y,R,(.75,.93,1,.16),4,(.8,.95,1)); disc(c,x+16*math.sin(t*2+q)-R*.35,y-R*.35,R*.2,(1,1,1,.8))
-    f=over(f,LA.arr()); c=LA.clear(); ep.title(c,t,'SPLASH SCIENCE','Sink or','Float?',540,170); return over(f,LA.arr())
-def s0(t,i):
-    a,b=cut(0),cut(1); cm=cam(t,a,b,(900,560,1.0),(960,560,1.12)); mo,ta=moth(i,t,'cap'); sp=W_(0,'SPLASHING')-.1; sk=W_(0,'SINK')-.1; fl=W_(0,'FLOAT')-.1
-    f=yard(t,cm,CAPD(t,poses(t,[(0,'wave'),(sp,'cheer'),(sk,'open')]),mo,ta,(.6,0)),PIPD(t,x=lerp(2100,1560,back(cl((t-a-.6)/.8),1))),hit=sp)
-    c=LA.clear(); label(c,'SINK',600,170,160,CS,t,sk); label(c,'or',900,180,100,(1,1,1),t,sk+.3); label(c,'FLOAT!',1260,170,160,CF,t,fl); return over(f,LA.arr())
+def s0(t,i):   # opens the main loop with the ship itself
+    a,b=cut(0),cut(1); cm=cam(t,a,b,(960,560,1.0),(1010,540,1.12)); mo,ta=moth(i,t,'cap'); hu=W_(0,'HUGE')-.15; he=W_(0,'HEAVY')-.1; wy=W_(0,'WHY')-.15; fl=W_(0,'FLOAT')-.1
+    f=sea(t,cm,lambda c:ship(c,lerp(1560,1180,sm(a-.6,he,t)),750+9*math.sin(t*2),1.08,0,t))
+    f=fdraw(f,lambda c:(boy(c,390,1080,1.05,t,poses(t,[(0,'wave'),(hu,'both'),(he,'point'),(wy,'shrug')]),mo,(.1,0) if t<hu else (.9,-.1),talk=ta*.6,shadow=0),pip(c,665,395+14*math.sin(t*2),.95,t,0,(.9,.3))),cm,rim=((1,.95,.8),-4,3)); c=LA.clear()
+    label(c,'SO HEAVY!',1200,120,130,(.80,.86,1),t,he,wy); label(c,'WHY DOES IT FLOAT?',1160,120,118,(1,.86,.25),t,wy); return over(f,LA.arr())
 def s1(t,i):
-    a,b=cut(1),cut(2); cm=cam(t,a,b,(1420,520,1.4),(1440,530,1.55)); mo,ta=moth(i,t,'pip'); return yard(t,cm,None,dict(PIPD(t,mo,ta,(-.3,0),x=1500,y=500),k=1.45,rot=360*sm(a+.1,a+.8,t)))
+    a,b=cut(1),cut(2); cm=cam(t,a,b,(1420,520,1.4),(1440,530,1.55)); mo,ta=moth(i,t,'pip'); f=yard(t,cm,None,dict(PIPD(t,mo,ta,(-.3,0),x=1500,y=500),k=1.45,rot=360*sm(a+.1,a+.8,t)))
+    c=LA.clear(); label(c,'SINK',560,150,150,CS,t,W_(1,'SINK')-.1); label(c,'or',865,165,96,(1,1,1),t,W_(1,'OR')-.1); label(c,'FLOAT?',1290,150,150,CF,t,W_(1,'FLOAT')-.1); return over(f,LA.arr())
 def s2(t,i):
     a,b=cut(2),cut(3); cm=cam(t,a,b,(930,560,1.05),(900,560,1.16)); mo,ta=moth(i,t,'cap'); dn=W_(2,'DOWN')-.15; tp=W_(2,'TOP')-.2; gs=W_(2,'GUESS')-.1; st=W_(2,'STONE')-.35; hit=W_(2,'WATER')-.05
     def af(c): arrow(c,CX-120,680,170,1,CS,pop(t,dn)*(1-sm(gs-.2,gs,t))); arrow(c,CX+120,610,170,-1,CF,pop(t,tp)*(1-sm(gs-.2,gs,t)))
@@ -222,9 +231,9 @@ def s20(t,i):
     a,b=cut(20),TOTAL; cm=cam(t,a,b,(900,560,1.22),(960,540,1.0)); mo,ta=moth(i,t,'cap'); w=sm(a+.3,a+.7,t); ar=poses(t,[(0,'open'),(a+.3,'wave')]); ar=[ar[0],[ar[1][0],ar[1][1]+24*math.sin(t*10)*w]]; o=[(k,x,WL+FLOATS[k]+4*math.sin(t*2+x),s_,ro+.06*math.sin(t*1.8+x)) for k,x,s_,ro in(('apple',860,.9,0),('boat',1040,1.,0),('cork',1220,.9,1.35))]+[(k,x,REST[k],.9,0) for k,x in(('stone',900),('coin',1030),('spoon',1160))]
     f=yard(t,cm,CAPD(t,ar,mo,ta*.5,(.15,0)),PIPD(t,0,0,(0,0)),o,None,dusk=.6); c=LA.clear(); label(c,'See you next time!',960,170,120,(1,1,1),t,W_(20,'SEE')-.1); return over(f,LA.arr())
 s3,s5,s7,s9,s14=vote('stone',3,True,'SINK',bg=3),vote('apple',5,False,'FLOATS',bg=1),vote('coin',7,False,'FLOAT',2.2,bg=2),vote('cork',9,False,'FLOATS',bg=4),vote('clay',14,True,'SINK',bg=1)
-CUTS=[(0,s_title)]+[(cut(k),globals()[f's{k}']) for k in range(21)]
+CUTS=[(0,s0)]+[(cut(k),globals()[f's{k}']) for k in range(1,21)]
 def split(t0,fn): CUTS.append((t0,fn))
 CUTS=sorted(CUTS,key=lambda q:q[0])
 import numpy as _n
-P='pop'; SP='splash'; SFX=[(SP,W_(0,'SPLASHING')-.1,.5),(P,W_(0,'SINK')-.1,.3),(P,W_(0,'FLOAT')-.1,.3),(SP,W_(2,'WATER')-.05,.4),(P,W_(2,'DOWN')-.15,.25),(P,W_(2,'TOP')-.2,.25),(P,W_(2,'STONE')-.35,.3)]+[(P,W_(l,w)-.15,.3) for l,w in((3,'SINK'),(5,'FLOATS'),(7,'FLOAT'),(9,'FLOATS'),(14,'SINK'))]+[(SP,max(W_(l,w)+o,cut(l)+.62),.5) for l,w,o in((4,'SPLASH',0),(6,'IT',0),(8,'SURPRISE',0),(10,'YOU',.55),(15,'YES',0))]+[(SP,cut(16)+.62,.5),(SP,W_(18,'SINK')+.1,.5),(P,W_(4,'APPLE')-.3,.3),(P,W_(6,'POCKETS')-.15,.3),(P,W_(6,'COIN')-.3,.3),(P,W_(8,'CORK')-.3,.3),('ding',W_(10,'DENSITY')-.15,.25),(P,W_(12,'BOWL')-.2,.3),('ding',W_(12,'FLOATS')-.15,.22),('ding',W_(16,'FLOATS'),.22),(P,W_(17,'GUESS')-.1,.25),(P,W_(17,'TEST')-.1,.25)]+[(P,W_(17,'FIND')-.1+.18*z,.2) for z in range(4)]+[(P,W_(19,w)-.1,.25) for w in('SINK','FLOAT','DENSITY')]
+P='pop'; SP='splash'; SFX=[(P,W_(0,'HEAVY')-.1,.3),(P,W_(0,'FLOAT')-.1,.3),(P,W_(1,'SINK')-.1,.3),(P,W_(1,'FLOAT')-.1,.3),(SP,W_(2,'WATER')-.05,.4),(P,W_(2,'DOWN')-.15,.25),(P,W_(2,'TOP')-.2,.25),(P,W_(2,'STONE')-.35,.3)]+[(P,W_(l,w)-.15,.3) for l,w in((3,'SINK'),(5,'FLOATS'),(7,'FLOAT'),(9,'FLOATS'),(14,'SINK'))]+[(SP,max(W_(l,w)+o,cut(l)+.62),.5) for l,w,o in((4,'SPLASH',0),(6,'IT',0),(8,'SURPRISE',0),(10,'YOU',.55),(15,'YES',0))]+[(SP,cut(16)+.62,.5),(SP,W_(18,'SINK')+.1,.5),(P,W_(4,'APPLE')-.3,.3),(P,W_(6,'POCKETS')-.15,.3),(P,W_(6,'COIN')-.3,.3),(P,W_(8,'CORK')-.3,.3),('ding',W_(10,'DENSITY')-.15,.25),(P,W_(12,'BOWL')-.2,.3),('ding',W_(12,'FLOATS')-.15,.22),('ding',W_(16,'FLOATS'),.22),(P,W_(17,'GUESS')-.1,.25),(P,W_(17,'TEST')-.1,.25)]+[(P,W_(17,'FIND')-.1+.18*z,.2) for z in range(4)]+[(P,W_(19,w)-.1,.25) for w in('SINK','FLOAT','DENSITY')]
 if __name__=='__main__': ep.main(CUTS,SFX,bright=(s19,s11,s12))
