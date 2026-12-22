@@ -214,10 +214,11 @@ parts = []
 for n, html, t0, t1, cam, pan in scenes:
     dur = t1 - t0
     parts.append(f'<div id="sc{n}" class="clip scene" data-start="{t0:.2f}" data-duration="{dur:.2f}" data-track-index="1"><div id="zm{n}" class="zoom">{html}</div></div>')
-    g(f'tl.fromTo("#zm{n}",{{scale:{cam[0]},x:{pan[0]},transformOrigin:"50% 55%"}},{{scale:{cam[1]},x:{pan[0]-30 if n%2 else pan[0]+30},duration:{dur:.2f},ease:"none"}},{t0:.2f});')
-    g(f'tl.fromTo("#sc{n}",{{opacity:0}},{{opacity:1,duration:.3}},{t0:.2f});')
+    P = [(1.08, 1.24, -60, 50, 30, -20), (1.26, 1.09, 60, -50, -30, 20), (1.09, 1.25, 55, -60, -25, 25), (1.25, 1.09, -55, 60, 25, -25)]
+    z0, z1, x0, x1, y0, y1 = P[n % 4]
+    if n == 1: z0, z1, x0, x1, y0, y1 = 1.0, 1.1, 0, 0, 0, 0
+    g(f'tl.fromTo("#zm{n}",{{scale:{z0},x:{x0},y:{y0},transformOrigin:"50% 55%"}},{{scale:{z1},x:{x1},y:{y1},duration:{dur:.2f},ease:"sine.inOut"}},{t0:.2f});')
 
-g(f'tl.fromTo("#rays",{{x:-120}},{{x:120,duration:{TOTAL:.2f},ease:"none"}},0);')
 # title card text pop
 g(f'tl.fromTo("#t-1",{{y:60,opacity:0}},{{y:0,opacity:1,duration:.6,ease:"back.out(1.6)"}},.5);tl.fromTo("#t-2",{{y:60,opacity:0}},{{y:0,opacity:1,duration:.6,ease:"back.out(1.6)"}},1.1);tl.fromTo("#t-label",{{opacity:0}},{{opacity:1,duration:.5}},.1);')
 
