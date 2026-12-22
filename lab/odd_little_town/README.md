@@ -1,6 +1,15 @@
 # Odd Little Town (separate TikTok channel, NOT Curious Cap Kids)
 3D toy-town stories that start "In this town, ...". One new story a week (own scheduled task). The weekly Curious Cap Kids task must not use this folder.
 
+## USE ENGINE v2 (folder `v2/`, 23 Dec 2026). The old engine (scene.js, egg_story/) is only for reference.
+- `engine.js`: rendering, canvas textures (tiles, stripes, wood, facades, towers), sky, people (`guy()`), faces (`g.set(eyes, mouth, brows)`; eyes open/shut/half/wide/blink/up/down/left/right, mouth smile/grin/laugh/talk/o/flat/sad), poses, walk, floaty, captions.
+- `sets.js`: CITY street with shops and towers, KIT kitchen, BTH bathroom, CLS classroom, cars, fire truck, rope, dog, the furry monster (`MO.mood('grump'|'calm'|'happy'|'laugh')`), dust, floating words. Add new places with `room()`, `win()`, `chair()`, `plant()`.
+- `story.js`: shot list CT tied to spoken words + one block per shot. A new story = new story.js (and new sets), not a copy of this one with new words.
+- MAIN CAST, fixed looks Jonas asked for ("mega cool, cool hair"): Bo (navy spikes, teal tips, headphones, varsity jacket with bolt), Mia (spiky puffs with pink tips, gold star shades), Max (yellow-orange flame hair, red headband), Zoe (tall pink-purple ponytail), Leo (blue-tipped high top, cyan shades, gold chain). Keep them in every story. New side characters may be new.
+- Run: copy v2/ to a working folder, `npm i`, set CCK_REPO, KOKORO_DIR and CHROME, `python3 voice.py`, `sh build.sh`, `node shoot.mjs still st $(node mids.mjs)` + `python3 sheet.py` (LOOK, fix, repeat), `python3 audio.py`, two halves with `node shoot.mjs seg`. About 0.8 s per frame: run the halves in the background (50 s video = 10-12 min).
+- Only public domain sounds in v2/sfx (see credits.json) and our own synth sounds.
+- The blocky-3d-story-video skill (JonasArmand/claude-skills) is good reading for scripts and shot rhythm. Do not use its avatar: it has Roblox' exact proportions. Its renderer takes about 6 s per frame here, too slow.
+
 ## Files
 - `scene.js`: engine + pilot 1 (hats). `egg_story/`: pilot 2 (eggs); `eggs_tl.js` = its story, `build.py` = engine part of scene.js + story. Best template for a new story: more sets (swamp, ice, volcano), creatures, hatch(), chase(), moods.
 - `voice.py` (narrator am_puck, writes v.wav + t.json with word times), `audio.py` (music + effects), `shoot.mjs` (headless Chrome frames), `mids.mjs` (one time per shot, for stills).
@@ -32,3 +41,4 @@
 |---|---|---|
 | Hats grow out of your head (33 s) | scene.js | ready, not posted |
 | Everybody steals eggs from monsters (57 s) | egg_story/ | posted by Jonas 22 Dec 2026 |
+| Every time you laugh, you float (50 s) | v2/ | ready, not posted |

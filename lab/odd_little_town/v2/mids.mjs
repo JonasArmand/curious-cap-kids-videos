@@ -1,0 +1,1 @@
+import fs from 'fs';const s=fs.readFileSync('story.js','utf8');const {S,E,W,T}=JSON.parse(fs.readFileSync('t.json'));const w=(x,l,n=0)=>W.filter(q=>q[0]>=S[l]-.01&&q[0]<E[l]&&q[2]===x)[n][0];const CT=eval(s.match(/CT=(\[0,.*?1e9\])/)[1]);const k=+(process.argv[2]||.7);console.log(CT.slice(0,-1).map((c,i)=>(c+(Math.min(CT[i+1],T)-c)*k).toFixed(2)).join(' '))
