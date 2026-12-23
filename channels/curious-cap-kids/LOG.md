@@ -16,3 +16,6 @@ Status: scheduled / live / failed. Numbers are filled in by the weekly review.
 | 2026-12-28 11:00 | What Happens When You Sneeze? 🤧 #Shorts | short | Metricool 481197021 | scheduled | | | |
 | 2026-12-29 11:00 | Why Do We Yawn? 🥱 #Shorts | short | Metricool 481197044 | scheduled | | | |
 | 2027-01-01 18:00 | What If You Were as Small as an Ant? 🐜 | long | Metricool 481255299 | scheduled | | | |
+
+## Finished, not scheduled
+- **What Happens If You Swallow a Seed?** (long, 2:58, made 2026-12-22). Video `videos/what_happens_if_you_swallow_a_seed_v6.mp4`, thumbnail `thumbs/seed.jpg`, script and checked facts `scripts/what_happens_if_you_swallow_a_seed.md`, code `toon/seed.py`. Do not make this topic again. Title, description and tags are not written yet. Suggested slot: Fri 2027-01-08 18:00, not confirmed: Jonas has approved the script, but has not yet said yes to publishing the video. Nobody has listened to the sound yet. Move this line to the table when it is scheduled.
