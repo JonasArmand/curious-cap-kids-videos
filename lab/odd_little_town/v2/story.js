@@ -1,3 +1,4 @@
+// sets: button
 const w=word;const CT=[0,S[0]+.95,w('NOBODY',0)-.1,S[1]-.1,S[2]-.1,w('PRESSED',2)-.12,S[3]-.1,w('COWS',3)-.08,S[4]-.1,w('AND',4)-.08,w('WALKED',4)-.08,S[5]-.1,w('NOW',5)-.08,w('CHICKEN',5)-.08,S[6]-.1,w('SO',6)-.08,w("THAT'S",6)-.08,S[7]-.1,w('AND',7)-.08,w('BUTTON',7)-.1,w('TINY',7)-.12,S[8]-.1,w('TIRED',8)-.12,S[9]-.1,w('HE',9)-.1,w('SURPRISE',9)-.12,S[10]-.1,w('AND',10)-.08,S[11]-.1,w('AND',11)-.08,S[12]-.1,S[13]-.1,w('ALMOST',13)-.1,1e9];
 const saying=t=>W.some(v=>t>=v[0]&&t<=v[1]);
 window.render=t=>{let n=0;while(t>=CT[n+1])n++;const a=CT[n],b=Math.min(CT[n+1],T.T),q=t-a,u=cl(q/(b-a)),ez=u*u*(3-2*u)*.45+u*.55;let sh=0,zn='plz',press=0,ink=0;

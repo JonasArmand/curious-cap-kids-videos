@@ -1,0 +1,13 @@
+# Bo Bolt: what we learned
+Newest first. Only things with numbers or with Jonas' own words behind them. One change at a time.
+
+## From Jonas
+- 23 Dec 2026: the red button story is "perfekt". That is the level: bright town, cool cast, jump cuts on the spoken word, short, twist, funny last line.
+- 23 Dec 2026: the characters are cool enough; do not change their looks.
+- 22 Dec 2026: more like the big "In this town" channels: new furnished places all the time, strange rule in everyday life, one huge funny thing.
+
+## From the numbers
+- None yet. First Bo post through Buffer: 23 Dec 2026 17:00. First useful look: Sunday 3 Jan 2027.
+
+## Trying right now
+- Fixed series per weekday, 17:00, 30-50 s. Judge after 10 posts.

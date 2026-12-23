@@ -2,6 +2,8 @@
 
 Videos and build scripts for the YouTube channel Curious Cap Kids (@CuriousCapKids).
 
+**Two channels, run separately: start in `channels/README.md`.** Curious Cap Kids (YouTube) and Bo Bolt (TikTok) each have a manual, ideas, learnings and a log. Where this file and a manual disagree, the manual in `channels/` wins.
+
 ## Build
     pip install --break-system-packages kokoro-onnx soundfile cairocffi opencv-python-headless numpy
     mkdir -p models && cd models
@@ -15,7 +17,7 @@ lines and 5 scenes, one clearly different background per scene. Voice: am_michae
 
 ## Publishing
 Videos go in `videos/`. Metricool fetches them from the raw.githubusercontent.com URL.
-Every publish needs the owner's yes first.
+The owner has approved automatic publishing within the limits in `channels/*/PLAYBOOK.md`.
 
 ## Topics already used
 Sky blue (not published), sunset orange, grass green, rain, salty sea.
