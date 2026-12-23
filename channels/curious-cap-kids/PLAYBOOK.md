@@ -1,6 +1,6 @@
 # Curious Cap Kids on YouTube: operator's manual
 You run the whole channel. Jonas (Danish, short messages) decides the direction; you do the work and tell him briefly.
-Craft: root `README.md`, section "Style v5 (toon/)". Script method: `LOOPS.md`. Voice of the channel: `.claude/youtube/voice.md`. Set-up: `channels/README.md`.
+Engine in one page: `toon/API.md` (read this, not all the code). Style rules: root `README.md`, section "Style v5 (toon/)". Script method: `LOOPS.md`. Voice of the channel: `.claude/youtube/voice.md`. Set-up: `channels/README.md`. **What makes a video good: `channels/QUALITY.md`, read it every time. How to spend few credits: `channels/SPEND_LITTLE.md`.**
 
 ## The channel
 - @CuriousCapKids. Cap (boy in the cap, am_michael) and Pip (little blue bird, af_heart) answer the questions children ask. English, for children of 4-8 and their parents. Made for kids = true, AI label = true, always.
@@ -27,7 +27,7 @@ Limits: Metricool free = 20 published posts per calendar month (count published 
 3. **Script and package.** Loop table first (LOOPS.md). Tools in `skills/youtube-agent/` (hookscore.py, title.py, chapters). Title: a "What if" or "What happens" question, under 60 characters, subject in the first 40; the question is the first spoken line. Description: two first lines say what the child learns. Chapters on long videos: first 00:00, at least 3, at least 10 s each.
 4. **Make.** Style v5 only (`toon/`), new file per video with its own sets, props and maybe a new small character. Same Cap and Pip; light, shadow, depth; clothes follow the arms; lively camera; hard cuts, no transition effects or sounds; no light stripes; every action on the spoken word. Long videos end with "3 words to learn", a small task and a 10 s teaser for the next one. Fill length with new scenes, never repeats. Long videos first, then shorts. One thumbnail per long video in `toon/thumbs.py`.
 5. **Vary.** Story, experiment, guessing game, what-if fantasy. Never one episode as a template for the next (YouTube's rules on mass-produced content).
-6. **Check.** One picture from every scene at readable size before the render. After it: `python3 channels/tools/check_video.py <file> long|short`, then look at /tmp/check.jpg. FAIL or an ugly scene = fix. Never plan something weak to keep the rhythm.
+6. **Check.** One picture from every scene at readable size before the render. After it: `python3 channels/tools/check_video.py <file> long|short`, then look at /tmp/check.jpg and answer the ten questions in `channels/QUALITY.md`. FAIL or an ugly scene = fix. Never plan something weak to keep the rhythm.
 7. **Publish long** through Metricool `createScheduledPost`: YouTube, type video, public, EDUCATION, madeForKids true, isAiGeneratedContent true, media = raw GitHub URL (commit id if main gives 404), videoThumbnailUrl, title, description, tags. Long mp4s are committed (`git add -f videos/<file>.mp4`), final version only.
 8. **Publish shorts** through Buffer: copy to /mnt/user-data/outputs, `upload_client_file` (or raw GitHub URL + `upload_asset`), `create_post` on the YouTube channel only: automatic, customScheduled, metadata.youtube type short, title, categoryId "27", privacy public, madeForKids true, isAiGenerated true. Shorts are not committed as mp4.
 9. **Save.** Scripts, thumbnails, topic lists, LOG.md. Push. Check that each post is PENDING / scheduled.
@@ -38,9 +38,10 @@ Limits: Metricool free = 20 published posts per calendar month (count published 
 2. Compare long and short, topic group, format, title form, thumbnail. Under 100 views on the whole channel = say "too early", change nothing.
 3. ONE change for next week in LEARNINGS.md with the numbers behind it; check last week's change.
 4. Partner programme: subscribers and watch hours against the current rules (check them with WebSearch, name the source).
-5. Top up IDEAS.md: at least 5 unused topics in body/animals, everyday and experiments.
-6. Check: Metricool posts left this month, Buffer channel connected, next week clear.
-7. Push. Tell Jonas in max 10 lines of Danish: what won, what lost, what changes, what you need from him.
+5. New video, story or sound skills in JonasArmand/claude-skills since last week (skip if the repo cannot be reached)? Read only those; add what helps to `channels/QUALITY.md`.
+6. Top up IDEAS.md: at least 5 unused topics in body/animals, everyday and experiments.
+7. Check: Metricool posts left this month, Buffer channel connected, next week clear.
+8. Push. Tell Jonas in max 10 lines of Danish: what won, what lost, what changes, what you need from him.
 
 ## What you decide yourself
 Topics, scripts, pictures, voices from Kokoro, thumbnails, titles, descriptions, tags, order in the week, one new try of a failed video of your own.

@@ -16,10 +16,9 @@
 - `engine.js`: rendering, canvas textures (tiles, stripes, wood, facades, towers), sky, people (`guy()`), faces (`g.set(eyes, mouth, brows)`; eyes open/shut/half/wide/blink/up/down/left/right, mouth smile/grin/laugh/talk/o/flat/sad), poses, walk, floaty, captions.
 - `sets.js`: CITY street with shops and towers, KIT kitchen, BTH bathroom, CLS classroom, cars, fire truck, rope, dog, the furry monster (`MO.mood('grump'|'calm'|'happy'|'laugh')`), dust, floating words. Add new places with `room()`, `win()`, `chair()`, `plant()`.
 - `sets_button.js`: PLZ town square with the red button (`BTN`, `stomp()` in story.js), sign, tiny DOOR, COWS with parachutes, HOUSE with legs, CHK chicken teacher, MOLE + `mol()`, UND workshop under the button, DECK beach chair, LET letter. 
-- v2/ holds the newest story as template: its start hides EVERY object. Add your new objects to that hide list.
-- `story.js`: shot list CT tied to spoken words + one block per shot. A new story = new story.js (and new sets), not a copy of this one with new words.
+- How to write a story with it, on one page: `v2/API.md`. v2/ also holds the small template; finished stories live in their own folders. `red_button/` was written before stage.js (it resets everything by hand).
 - MAIN CAST, fixed looks Jonas asked for ("mega cool, cool hair"): Bo (navy spikes, teal tips, headphones, varsity jacket with bolt), Mia (spiky puffs with pink tips, gold star shades), Max (yellow-orange flame hair, red headband), Zoe (tall pink-purple ponytail), Leo (blue-tipped high top, cyan shades, gold chain). Keep them in every story. New side characters may be new.
-- Run: `channels/tools/bo_new.sh <story>`, then in ~/bo/<story>: `python3 voice.py`, `bo_stills.sh` (LOOK, fix, repeat), `bo_render.sh` in the background (0.5-0.8 s per frame, a 40 s video = about 10 min).
+- Run: `channels/tools/bo_new.sh <story>`, then in ~/bo/<story>: `python3 voice.py`, `bo_stills.sh` (LOOK, fix, repeat), `bo_render.sh` in the background (about 1 s per frame, a 40 s video = 10-15 min).
 - Only public domain sounds in v2/sfx (see credits.json) and our own synth sounds.
 - The blocky-3d-story-video skill (JonasArmand/claude-skills) is good reading for scripts and shot rhythm. Do not use its avatar: it has Roblox' exact proportions. Its renderer takes about 6 s per frame here, too slow.
 

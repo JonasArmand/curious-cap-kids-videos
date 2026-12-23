@@ -9,7 +9,7 @@ const cv=document.getElementById('gl'),R=new THREE.WebGLRenderer({canvas:cv,anti
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,PW/PH,.1,600);sc.fog=new THREE.Fog(0xcfeaff,60,260);
 const hemi=new THREE.HemisphereLight(0xf2f8ff,0xb9b2a4,2.0),sun=new THREE.DirectionalLight(0xfff0d6,2.1);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=3;sc.add(hemi,sun,sun.target);
 let seed=11;const rnd=(a=0,b=1)=>{seed=(seed*16807)%2147483647;return a+(b-a)*seed/2147483647};
-let WD=sc;const zone=()=>{const g=new THREE.Group();sc.add(g);WD=g;return g};
+const ZONE={},ZLIT={},PROPS=[],HIT=[];let WD=sc;const zone=()=>{const g=new THREE.Group();sc.add(g);WD=g;return g};
 const M=(c,o={})=>new THREE.MeshLambertMaterial({color:c,...o}),TX=(t,o={})=>new THREE.MeshLambertMaterial({map:t,...o}),B_=c=>new THREE.MeshBasicMaterial({color:c});
 const mesh=(g,m,x=0,y=0,z=0,p=WD)=>{const o=new THREE.Mesh(g,typeof m==='number'?M(m):m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const rb=(w,h,d,r=.1)=>new RoundedBoxGeometry(w,h,d,3,Math.min(r,w/2,h/2,d/2)),box=(w,h,d)=>new THREE.BoxGeometry(w,h,d),cyl=(a,b,h,n=24)=>new THREE.CylinderGeometry(a,b,h,n),sph=(r,a=24,b=16)=>new THREE.SphereGeometry(r,a,b),ico=(r,d=1)=>new THREE.IcosahedronGeometry(r,d);
@@ -67,7 +67,13 @@ const X=[];{const sh=[0x6cc04a,0xe85d4a,0x8e6be8,0xf5f0e6,0x35a7e0,0xffb03a,0xe8
 const pose=(k,l,r)=>{k.arms[0].rotation.set(l[1]||0,0,-l[0]);k.arms[1].rotation.set(r[1]||0,0,r[0])};
 const walk=(g,t,f=8,am=.6)=>{g.legs.forEach((l,i)=>l.rotation.x=am*Math.sin(t*f+i*Math.PI));g.arms[0].rotation.x=-am*Math.sin(t*f);g.arms[1].rotation.x=am*Math.sin(t*f);g.B.position.y=.07*Math.abs(Math.sin(t*f))};
 const floaty=(g,t,i=0,am=1)=>{g.set('shut','laugh','up');pose(g,[1.9+.35*Math.sin(t*5+i)],[1.9+.35*Math.cos(t*5+i)]);g.legs.forEach((l,j)=>l.rotation.x=.55*Math.sin(t*7+j*Math.PI+i));g.B.rotation.set(.16*Math.sin(t*1.7+i)*am,.4*Math.sin(t*1.1+i)*am,.26*Math.sin(t*1.9+i*2)*am);g.H.rotation.x=-.12+.09*Math.sin(t*17+i)};
-const look=(p,q,f=42)=>{cam.fov=f;cam.position.set(...p);cam.up.set(0,1,0);cam.lookAt(...q);cam.updateProjectionMatrix()},L3=(a,b,k)=>a.map((v,i)=>lp(v,b[i],k));
+let FOC=12;const look=(p,q,f=42)=>{FOC=Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);cam.fov=f;cam.position.set(...p);cam.up.set(0,1,0);cam.lookAt(...q);cam.updateProjectionMatrix()},L3=(a,b,k)=>a.map((v,i)=>lp(v,b[i],k));
+// ---------- acting and impact (from the skills sakuga-vfx and hyperframes: squash keeps volume, effects leave by shrinking) ----------
+const squash=(g,k)=>g.B.scale.set(1-k*.55,1+k,1-k*.55);
+const take=(g,q,a=1)=>{if(q<0)return;const k=q<.09?-.17*sm(0,.09,q):.2*Math.exp(-(q-.09)*8)*Math.cos((q-.09)*21+2.6);squash(g,k*a);g.H.rotation.x+=-.5*k*a};
+const hop=(g,q,h=.7,T=.42)=>{if(q<0||q>T+.25)return;if(q<T){const v=q/T;g.B.position.y+=4*h*v*(1-v);squash(g,.12*Math.sin(v*Math.PI*2+1.2))}else squash(g,-.16*Math.exp(-(q-T)*14))};
+const burst=(p,q,r=1)=>{if(q<0||q>.3)return;HIT.push([p,q,r])};
+function star([p,q,r]){const v=new THREE.Vector3(...p).project(cam),x=(v.x+1)*PW/2,y=(1-v.y)*PH/2;const k=q<.07?back(q/.07,2.2):1-cl((q-.1)/.2),n=12;if(k<=0)return;for(const[R1,c,lw]of[[230,'#ffffff',14],[150,'#ffd92e',0]]){cx.beginPath();for(let i=0;i<n*2;i++){const a=i*Math.PI/n+.2,d=(i%2?.52:.85+.3*((i*7)%5)/5)*R1*r*k;cx[i?'lineTo':'moveTo'](x+d*Math.cos(a),y+d*Math.sin(a))}cx.closePath();cx.lineJoin='round';if(lw){cx.lineWidth=lw;cx.strokeStyle='#1b1d2a';cx.stroke()}cx.fillStyle=c;cx.fill()}}
 // ---------- captions ----------
 const o2=document.getElementById('o'),cx=o2.getContext('2d');
-function overlay(t,sub=1){cx.drawImage(cv,0,0,PW,PH);const w=[...W].reverse().find(q=>t>=q[0]-.03);if(!w||t>w[1]+.35)return;const s=w[2].toLowerCase().replace(/^(bo|i)$/,c=>c==='bo'?'Bo':'I'),p=cl((t-w[0]+.03)/.1),k=.82+.18*back(p,2.6);cx.save();cx.translate(PW/2,PH*.735);cx.scale(k,k);cx.font='122px "Nunito Black"';cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.shadowColor='rgba(0,0,0,.35)';cx.shadowOffsetY=9;cx.shadowBlur=8;cx.lineWidth=32;cx.strokeStyle='#0c1005';cx.strokeText(s,0,0);cx.shadowColor='transparent';cx.fillStyle='#dcff2a';cx.fillText(s,0,0);cx.restore()}
+function overlay(t,sub=1){cx.drawImage(cv,0,0,PW,PH);HIT.splice(0).forEach(star);const w=[...W].reverse().find(q=>t>=q[0]-.03);if(!w||t>w[1]+.35)return;const s=w[2].toLowerCase().replace(/^(bo|i)$/,c=>c==='bo'?'Bo':'I'),p=cl((t-w[0]+.03)/.1),k=.82+.18*back(p,2.6);cx.save();cx.translate(PW/2,PH*.735);cx.scale(k,k);cx.font='122px "Nunito Black"';cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.shadowColor='rgba(0,0,0,.35)';cx.shadowOffsetY=9;cx.shadowBlur=8;cx.lineWidth=32;cx.strokeStyle='#0c1005';cx.strokeText(s,0,0);cx.shadowColor='transparent';cx.fillStyle='#dcff2a';cx.fillText(s,0,0);cx.restore()}

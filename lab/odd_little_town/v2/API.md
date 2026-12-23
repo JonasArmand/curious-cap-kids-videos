@@ -1,0 +1,41 @@
+# Bo engine in one page. READ THIS INSTEAD OF THE CODE (engine.js, sets*.js, post.js, stage.js are 80 kB)
+Working folder: `bash channels/tools/bo_new.sh <story>` -> ~/bo/<story>. You write only `voice.py` (the lines), `story.js`, `audio.py`, `sets_<story>.js`. The template files show the form. Open engine code only when something here is not enough, and then only the lines you need (grep).
+
+## Clock
+`S[i]`, `E[i]` start and end of line i. `w('WORD',i,nth)` = time a word is spoken. `const CT=[0,...,1e9]` = shot starts, on one line. In a shot: `t`, `q` seconds into it, `u` 0-1, `ez` eased.
+Per shot you may set: `zn` zone (default city), `sh` camera shake, `wide=1` big place, `fxo={dof:.3}` (dof 0-1 soft background, ao, glow, focus). Everything else is put back before every frame.
+
+## Units
+A person is about 3.7 high plus hair, floor y=0, +z towards the camera, rotation 0 = facing the camera, + turns to the viewer's right. Shoulders at y 2.1, face centre 2.8. Caption covers about y 73 % of the height: keep faces above it.
+
+## People
+`K.bo K.mia K.max K.zoe K.leo` (cast, looks fixed), `K.teach`, `K.fire`, `P(0..21)` townspeople. `at(g,x,z,rot,y)` puts one in the shot and returns it. `bo(x,z,rot,eyes,mouth,brows)` = Bo telling, mouth moves by itself. `talk(g)` the same for others. `crowd(n,radius)` walkers behind.
+`g.set(eyes,mouth,brows)`: eyes open half wide shut left right up down; mouth smile grin laugh talk o flat sad; brows ok up mad sad flat. Blinking is automatic.
+`pose(g,[out,forward],[out,forward])` arms: out 0 down, 1.6 sideways, 2.7 up; forward -1.5 = straight ahead. `walk(g,t,speed,size)`, `floaty(g,t,i)`, legs `g.legs[0].rotation.x` (sit = -1.45), body `g.B`, head `g.H`.
+Acting: `take(g,q-t0)` start of surprise (squash, stretch, settle), `hop(g,q-t0,height,time)`, `squash(g,k)`, `burst([x,y,z],q-t0,size)` impact star for 0.3 s. Set the new face at t0+.09.
+
+## Camera
+`shot(from,to,look,lookTo,fov)` moves from a to b. `zoomin(pos,look,fov,k)` slow push. `look(pos,target,fov)` direct. Close-up of a face: camera z = person z + 6.5, y 3.3, fov 42. Two people: +10, fov 46. Whole place: +16-20, fov 52. The look target is the focus: things clearly behind it go soft.
+
+## Places (zn) and props (hidden until you place them: `at(PROP,x,z,rot,y)`)
+| Zone | What | Where people stand |
+|---|---|---|
+| city | long street, shops, towers | x -4..4, z any |
+| kit | kitchen, table at z .4 with bowls | in front of the table: z 3-4 |
+| bth | bathroom, tub, sink, mirror | z -1..3 |
+| cls | classroom, board, 9 seats: `SEAT.forEach((s,i)=>at(who,s.position.x,s.position.z+.05,Math.PI,.32))` | teacher -2,-6.4 |
+| plz (sets: button) | round town square, `BTN` red button in the middle (radius 3), `SIGN`, `DOOR` | z 3-6 |
+| und (sets: button) | brick workshop, gears, letters | z -2..3 |
+Props: `MO` big furry monster (`MO.mood('grump|sad|calm|happy|laugh',t)`, 12 high, stand at z -14 or further), `DOG`, `CARS[0-3]`, `FT` fire truck, `rope([a],[b])`, `DUST[]`, `NOTE[]`. With sets button: `COWS[0-10]` (.P parachute), `HOUSE[0-4]` with legs, `CHK` chicken teacher, `MOLE`, `LET` letter, `DECK` chair.
+
+## New parts, in sets_<story>.js
+`const SNOW=zone(); ... ZONE.snow=SNOW; WD=sc;` a place. `room(w,d,h,wallMat,floorMat)`, `win(x,y,z,w,h)`, `chair(x,z,color)`, `plant(x,z,s)`. Light of a place: `ZLIT.snow={inn:0,hemi:2,sun:1.6,col:0xdfeaff}` (inn 1 = room).
+A prop: `const THING=new THREE.Group();sc.add(THING); mesh(geometry,color or material,x,y,z,THING); PROPS.push(THING);` For something that acts, give it `.B` (body) and `.H` (head) so take and hop work.
+Geometry: `rb(w,h,d,r)` rounded box, `sph(r)`, `cyl(top,bottom,h)`, `box`, `ico(r)`. Material: `M(0xcolor,{emissive,emissiveIntensity})`, `TX(texture)`. Textures: `tiles(a,line,n,rx,ry,b)`, `stripes(a,b,n,rx,ry)`, `wood(a,b)`, `facade(wall,trim,cols,rows)`, `text('SIGN',color,background)`, `tex(w,h,(g,w,h)=>{canvas drawing})`. Emissive intensity over 1 glows.
+Names already taken: one or two capital letters (S E W T M K X P R), t q u n w. Use words.
+
+## Sound (audio.py)
+`P(sound(),time,gain)`: pop ding click whoosh zap boom rumble(T) slide(T,from,to) moo(p) cluck(n) alarm(T) `steps(t0,t1,gap,gain)` `lau(voice,text,pitch)` `load('crowd_cheer|crowd_panic|splash|drip|rain_light|thunder|pop|hiss|fire',sec)`. `hush(a,b,k)` music down. End with `done()`.
+
+## Order of work
+voice.py -> `python3 voice.py` -> story.js, sets -> `bash $CCK_REPO/channels/tools/bo_stills.sh` -> one look at /tmp/h.jpg, at full size only what looks wrong -> fix -> `bo_render.sh` in the background.

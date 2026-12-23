@@ -2,6 +2,7 @@
 Newest first. Only things with numbers or with Jonas' own words behind them. One change at a time.
 
 ## From Jonas
+- 23 Dec 2026: "perfekt" about the finished look (soft background, crease shadows, rim light, glow) and the new way of working. Use as many of his skills as help, keep credit use low, let Gemini do part of the work when it is connected.
 - 23 Dec 2026: the red button story is "perfekt". That is the level: bright town, cool cast, jump cuts on the spoken word, short, twist, funny last line.
 - 23 Dec 2026: the characters are cool enough; do not change their looks.
 - 22 Dec 2026: more like the big "In this town" channels: new furnished places all the time, strange rule in everyday life, one huge funny thing.

@@ -70,7 +70,7 @@ def main(CUTS,sfx,bright=(),out=None):
         for i in range(int(a[1]),min(NF,int(a[2]))): p.stdin.write(frame(i).tobytes())
         p.stdin.close(); sys.exit(p.wait())
     from build4 import music,ding,place,SR; from build4 import pop as popS
-    v,_=sf.read(f'{WK}/{G.NAME}.wav'); mix=v.astype(np.float64); N=mix.size; tt=np.arange(N)/SR; mu=music(int(G.TOTAL)+1); m=np.zeros(N); k=min(N,mu.size); m[:k]=mu[:k]; m*=np.clip((G.TOTAL-tt)/(.5 if V else 2.5),0,1); e=np.convolve(np.abs(v),np.ones(int(.3*SR))/(.3*SR),'same'); mix+=.16*m*(1-.6*np.clip(e/.06,0,1))
+    v,_=sf.read(f'{WK}/{G.NAME}.wav'); v=v.astype(np.float64); N=v.size; mix=np.zeros(N); tt=np.arange(N)/SR; mu=music(int(G.TOTAL)+1); m=np.zeros(N); k=min(N,mu.size); m[:k]=mu[:k]; m*=np.clip((G.TOTAL-tt)/(.5 if V else 2.5),0,1)   # voice, music and effects (mix) meet in finish_mix.finish
     def shim():
         o=np.zeros(int(1.6*SR))
         for j,q in enumerate((1047,1319,1568,2093,2637)): n=np.arange(o.size-int(j*.08*SR))/SR; o[int(j*.08*SR):]+=np.sin(2*np.pi*q*n)*np.exp(-n*4)*.4
@@ -102,6 +102,6 @@ def main(CUTS,sfx,bright=(),out=None):
     def flush():
         n=int(1.7*SR); w=np.arange(n)/SR; x=np.random.default_rng(4).normal(size=n); y=lowp(x,14)*(1-w/1.7)+lowp(x,50)*(w/1.7)*1.6; return y/np.abs(y).max()*np.minimum(1,w/.12)*np.minimum(1,(1.7-w)/.8)
     for s,t,g in sfx: place(mix,{'gulp':gulp,'rumble':rumble,'flush':flush,'boing':boing,'down':lambda:slide(900,220),'up':lambda:slide(220,900),'note':note,'click':click,'crickets':crickets,'purr':purr,'pop':popS,'ding':ding,'shim':shim,'splash':splash,'drip':drip}[s](),t,g)
-    sf.write(f'{WK}/{G.NAME}_mix.wav',mix/max(1,np.abs(mix).max()),SR); K=int(os.environ.get('CCK_SEGS','2')); B=[NF*q//K for q in range(K+1)]; ps=[subprocess.Popen([sys.executable,sys.argv[0],'seg',str(x),str(y),f'{WK}/{G.NAME}_{q}.mp4']) for q,(x,y) in enumerate(zip(B,B[1:]))]
+    sys.path.insert(0,os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'channels','tools')); from finish_mix import finish; finish(v,m,mix,SR,f'{WK}/{G.NAME}_mix.wav'); K=int(os.environ.get('CCK_SEGS','2')); B=[NF*q//K for q in range(K+1)]; ps=[subprocess.Popen([sys.executable,sys.argv[0],'seg',str(x),str(y),f'{WK}/{G.NAME}_{q}.mp4']) for q,(x,y) in enumerate(zip(B,B[1:]))]
     assert not any([p.wait() for p in ps]); open(f'{WK}/{G.NAME}_l.txt','w').write(''.join(f"file '{WK}/{G.NAME}_{q}.mp4'\n" for q in range(K)))
-    subprocess.check_call(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',f'{WK}/{G.NAME}_l.txt','-i',f'{WK}/{G.NAME}_mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart',out]); print('done',out)
+    subprocess.check_call(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',f'{WK}/{G.NAME}_l.txt','-i',f'{WK}/{G.NAME}_mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af','aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart',out]); print('done',out)

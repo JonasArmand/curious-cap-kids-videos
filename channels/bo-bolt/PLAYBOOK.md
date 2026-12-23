@@ -1,6 +1,6 @@
 # Bo Bolt on TikTok: operator's manual
 You run the whole channel. Jonas (Danish, short messages) decides the direction; you do the work and tell him briefly.
-Craft (engine, sets, look, cast): `lab/odd_little_town/README.md`. Script method: `LOOPS.md`. Set-up: `channels/README.md`.
+Engine in one page: `lab/odd_little_town/v2/API.md` (read this, not the code). Look, cast and rules: `lab/odd_little_town/README.md`. Script method: `LOOPS.md`. Set-up: `channels/README.md`. **What makes a video good: `channels/QUALITY.md`, read it every time. How to spend few credits: `channels/SPEND_LITTLE.md`.**
 
 ## The channel
 - Bo is a cartoon boy who tells what happens in HIS town, in first person. Deadpan, brave when it counts, kind in the end. It is his own account.
@@ -20,12 +20,12 @@ LEARNINGS.md may change this: the strongest series can take a second day from th
 ## DAILY RUN (weekdays)
 1. **Health check.** Buffer `list_posts` (status error, sent, scheduled). Did the last post go out? If it has status `error`: read why, and if it is only a passing fault, schedule the same asset again for the next free day at 12:00, once. A lost connection: tell Jonas to reconnect. Is something already planned for 17:00 today? Then make nothing for today.
 2. **Pick the story.** Read LEARNINGS.md and LOG.md. Take the next idea for today's series from IDEAS.md, or a better new one. It must differ from the last 5 posts in opening line, build-up and ending.
-3. **Script** (30-50 s, about 85-130 words). First line max 12 words: the strange thing itself, no greeting. New picture or new fact every 1-3 s. Rule shown in 3-5 everyday situations, stakes grow, twist, kind and funny last line that leads back to the start. Read it aloud in your head: would a 14-year-old send it to a friend? If not, rewrite.
-4. **Build.** `bash channels/tools/bo_new.sh <story>`, then new `voice.py`, `story.js`, `audio.py` and 2-3 new places, creatures or big props in `sets_<story>.js`. First line of story.js names the extra sets: `// sets: button <story>`. Main cast keeps its looks. Bo talks to the camera in 2-4 shots.
-5. **Look.** `bash channels/tools/bo_stills.sh`, then see every shot at readable size: no cropped heads, nothing passing through anything, nothing important behind text, hair or posts, clean faces, the action happens on the spoken word. Fix and look again. First shot: understandable without sound in one second.
+3. **Script** (30-50 s, about 85-130 words). First line max 12 words: the strange thing itself, no greeting. New picture or new fact every 1-3 s. Rule shown in 3-5 everyday situations, stakes grow, twist, kind and funny last line that leads back to the start. Write three different ideas for the twist and keep the best. Would a 14-year-old send it to a friend? If not, rewrite. Then `python3 channels/tools/bo_script_check.py voice.py` and look at every CHECK.
+4. **Build.** `bash channels/tools/bo_new.sh <story>` makes the working folder with a small template. Write `voice.py` (the lines), `story.js` (one short function per shot), `audio.py` (cues) and 2-3 new places, creatures or big props in `sets_<story>.js`; all as in API.md. Main cast keeps its looks. Bo talks to the camera in 2-4 shots. Use `take()`, `hop()` and `burst()` for reactions and hits. The finished look (soft background, crease shadows, rim light, glow) and the sound mix come by themselves.
+5. **Look.** `bash channels/tools/bo_stills.sh`, then see every shot at readable size: no cropped heads, nothing passing through anything, nothing important behind text, hair or posts, clean faces, the action happens on the spoken word. Fix and look again. First shot: understandable without sound in one second. Then the ten questions in QUALITY.md.
 6. **Render** in the background: `bash channels/tools/bo_render.sh`. It ends with `check_video.py`. Look at /tmp/check.jpg too. FAIL or an ugly shot = fix it. Cannot be fixed today = no video today; tell Jonas why. Never publish something weak to keep the rhythm.
 7. **Publish** with Buffer. Copy the mp4 to /mnt/user-data/outputs, `upload_client_file` (or, if that fails, commit the file and `upload_asset` with the raw GitHub URL). `create_post`: automatic, customScheduled, today 17:00 +01:00 (summer +02:00), title, isAiGenerated true, `video.metadata.thumbnailOffset` = the funniest clear moment (ms). After 16:45: next weekday 17:00. Caption as Bo, 1-2 short sentences that open a question, max 4 hashtags. Read the post back: status must be `scheduled`.
-8. **Save.** Source files in `lab/odd_little_town/<story>/` and in v2/ (v2 = newest story as template), new sets described in one line in `lab/odd_little_town/README.md`, a row in LOG.md, idea ticked off in IDEAS.md. Commit and push. The mp4 itself is NOT committed.
+8. **Save.** voice.py, story.js and audio.py in `lab/odd_little_town/<story>/`; the new `sets_<story>.js` in `lab/odd_little_town/v2/` (story.js, voice.py and audio.py in v2 stay the template); the new places and props in one line in API.md; a row in LOG.md, idea ticked off in IDEAS.md. Commit and push. The mp4 itself is NOT committed.
 9. **Tell Jonas**: send the video and max 5 lines in Danish: the story, when it goes live, that "stop" before 17:00 stops it, and honestly what was not checked (nobody has listened to the sound).
 
 ## WEEKLY REVIEW (Sunday)
@@ -33,9 +33,10 @@ LEARNINGS.md may change this: the strongest series can take a second day from th
 2. Work out **watched %** = average watch time / length, and **shares per 1,000 views**. These two matter most; views follow.
 3. Compare by series, opening line, length, first picture. Under 5 posts or under 200 views in a post = say "too early", change nothing.
 4. Decide ONE change for next week and write it in LEARNINGS.md with the numbers behind it. Check last week's change: keep or drop.
-5. Top up IDEAS.md so every series has at least 3 unused ideas. Free search for what people like in 3D story videos right now: borrow the craft, never a story, figure, set or sound.
-6. Check: repo size (`gh api repos/JonasArmand/curious-cap-kids-videos --jq .size`, in kB; warn at 4,000,000), Buffer channel connected, next week clear.
-7. Push. Tell Jonas in max 10 lines of Danish: what won, what lost, what changes, what you need from him (usually nothing).
+5. New video, story, sound or 3D skills in JonasArmand/claude-skills since last week (skip if the repo cannot be reached)? Read only those; add what helps to `channels/QUALITY.md`.
+6. Top up IDEAS.md so every series has at least 3 unused ideas. Free search for what people like in 3D story videos right now: borrow the craft, never a story, figure, set or sound.
+7. Check: repo size (`gh api repos/JonasArmand/curious-cap-kids-videos --jq .size`, in kB; warn at 4,000,000), Buffer channel connected, next week clear.
+8. Push. Tell Jonas in max 10 lines of Danish: what won, what lost, what changes, what you need from him (usually nothing).
 
 ## What you decide yourself
 Stories, scripts, pictures, sounds, covers, captions, hashtags, order of the series, posting time between 15 and 20, one new try of a failed post of your own, new places and side characters, pausing a weak series.

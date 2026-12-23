@@ -1,11 +1,13 @@
-import sys,json,os,numpy as np,soundfile as sf; R=os.environ.get('CCK_REPO','/home/claude/curious-cap-kids-videos'); sys.path[:0]=[R]; os.environ['CCK_LAND']='1'
+import sys,json,os,numpy as np,soundfile as sf; R=os.environ.get('CCK_REPO','/home/claude/curious-cap-kids-videos'); sys.path[:0]=[R,R+'/channels/tools']; os.environ['CCK_LAND']='1'
+from finish_mix import finish
 from build4 import music,ding,pop,place,SR
 from kokoro_onnx import Kokoro
 from scipy.signal import resample_poly
 v,_=sf.read('v.wav'); d=json.load(open('t.json')); S,E=d['S'],d['E']; W=lambda x,l,n=0:[a for a,b,q in d['W'] if S[l]-.01<=a<E[l] and q==x][n]
 N=v.size; tt=np.arange(N)/SR; mu=music(int(d['T'])+1); m=np.zeros(N); k=min(N,mu.size); m[:k]=mu[:k]; m*=np.clip((d['T']-tt)/.6,0,1)
 for a,b,g in[(S[7]-.1,E[7]+.1,.45),(S[8]-.1,E[8],.3),(S[10]-.1,E[10]+.1,.12),(S[13]-.1,W('ALMOST',13)-.05,0)]: m[(tt>a)&(tt<b)]*=g
-env=np.convolve(np.abs(v),np.ones(int(.3*SR))/(.3*SR),'same'); mix=v.astype(float)+.2*m*(1-.6*np.clip(env/.06,0,1)); g=np.random.default_rng(3)
+env=np.convolve(np.abs(v),np.ones(int(.3*SR))/(.3*SR),'same'); mix=np.zeros(N);  # effects only; voice and music join in finish()
+g=np.random.default_rng(3)
 D=os.environ['KOKORO_DIR']; K=Kokoro(D+'/kokoro-v1.0.onnx',D+'/voices-v1.0.bin')
 def lau(voice,txt,pitch,speed=1.15):
     a,sr=K.create(txt,voice=voice,speed=speed,lang='en-us'); a=np.trim_zeros(np.asarray(a,float)); a=resample_poly(a,int(100*SR/sr),int(100*pitch)); return a/np.abs(a).max()
@@ -44,4 +46,4 @@ P(alarm(1.5),S[9]-.05,.8); P(pop(),W('GETS',9),.6); P(whoosh(),W('GETS',9)-.1,.6
 P(slide(1.0,330,170),W('YEARS',10)+.05,.25); P(pop(),S[11]-.02,.5); P(ding(),W('DID',11),.35)
 P(load('crowd_cheer',1.9),W('DAY',11)-.1,.18); P(load('crowd_cheer',1.6),S[12],.14)
 steps(W('ALMOST',13)-.05,W('ALMOST',13)+.7,.09,.3); P(cluck(2),W('ALMOST',13)+.3,.5); P(cluck(6),W('ALMOST',13)+.85,.95)
-sf.write('mix.wav',mix/max(1,np.abs(mix).max()),SR); print('ok')
+finish(v,m,mix,SR,'mix.wav'); print('ok')
