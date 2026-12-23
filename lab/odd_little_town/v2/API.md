@@ -31,6 +31,13 @@ Acting: `take(g,q-t0)` start of surprise (squash, stretch, settle), `hop(g,q-t0,
 With sets sign: `sign('hide',time,'swap')` turns the sign (words in `ST`: hop hop0 hide shh up swap kind empty; new word = one line with signT), `clock(minutes)`, `night()` / `dawn()` / `day()` for the square (call `day()` first in every frame, see the last lines of the_sign/story.js), `ice(i,person,q-t0)`, `CBOX` cardboard box, `BUSH`, `TRE` thin tree, `LAD` ladder, `BRU` brush, `DRF` door, `CHR` chair, `SLP` sleeping street, `BOW` cow with Bo's hair, `LAMP[0-1]`. Hopping people: `hp(g,phase,height)` in the_sign/story.js.
 Props: `MO` big furry monster (`MO.mood('grump|sad|calm|happy|laugh',t)`, 12 high, stand at z -14 or further), `DOG`, `CARS[0-3]`, `FT` fire truck, `rope([a],[b])`, `DUST[]`, `NOTE[]`. With sets button: `COWS[0-10]` (.P parachute), `HOUSE[0-4]` with legs, `CHK` chicken teacher, `MOLE`, `LET` letter, `DECK` chair.
 
+**More ready-made parts (Dec 2026), each file explains itself in its first lines:**
+- `sets_town.js` (needs button sign): `plz(showSign)`, `snow(fall)`, `eve(p)` evening + `lampAt(i,x,z)`, `hpp(g,phase,h)` hopping, `sit(g,x,z,rot,h)`, `BEN` bench, `PRS` giant present (`.lid`, `.pap`), `FRO` Frost the snowman (`FRO.set(eyes,mouth,brows)`, `.arms`), `TBL` long table, `STL`, `LGT` lights, `rope2`, `TAPE`, `PAPR`.
+- `sets_hair.js` (needs town): `hairs(g,'limp|flat|scared|happy|gone',amount)`, `big(amount,wobble)` Bo's hair in all colours, `HPB/HPH` headphones, zones `ruf` (roof, evening) and `mdr` (Max's door), `eveSky`.
+- `sets_hide.js` (needs town): `BRD` bread + `HAT`, `MBX` mailbox + `slot(e)`, `OLD` tiny old lady, `GRL` she as a child, `KD` children, `eyesHidden(g)`, `SHD` monster shadow on a wall, `old_()` old-photo light.
+- `sets_hop.js` (needs town): `BUS` hopping school bus with a face (`.B`), `CUS` customer with a bad haircut + `SCI` scissors, `SOU` soup (`.l` hops), zone `wnw` (house wall with a big window, stand at z 1.3-2.6), `cap(i,person,0-1)` snow on head and shoulders, `noz(i,person)` carrot nose, signs `still`, `frz`.
+Do not call your own function `win`, `mk` or `room`: the engine has them.
+
 ## New parts, in sets_<story>.js
 `const SNOW=zone(); ... ZONE.snow=SNOW; WD=sc;` a place. `room(w,d,h,wallMat,floorMat)`, `win(x,y,z,w,h)`, `chair(x,z,color)`, `plant(x,z,s)`. Light of a place: `ZLIT.snow={inn:0,hemi:2,sun:1.6,col:0xdfeaff}` (inn 1 = room).
 A prop: `const THING=new THREE.Group();sc.add(THING); mesh(geometry,color or material,x,y,z,THING); PROPS.push(THING);` For something that acts, give it `.B` (body) and `.H` (head) so take and hop work.

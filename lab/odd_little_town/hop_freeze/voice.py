@@ -1,0 +1,30 @@
+import sys,os,json; R=os.environ['CCK_REPO']; sys.path[:0]=[R+'/toon',R]; os.environ['CCK_LAND']='1'
+import build4
+L=["Remember when my whole town had to hop? Or freeze? Today I found out why.",
+"I wrote the first word. Hop. I thought it was funny.",
+"The bus hopped. The barber hopped. That was a mistake.",
+"Even the soup hopped.",
+"But somebody was watching us. From a window.",
+"This is Frost. He's a snowman. And nobody knew he had moved in.",
+"Snowmen don't have legs. So he couldn't hop. He just looked at us. All day.",
+"I even waved at him. But I didn't stop. I thought he was a decoration.",
+"So that night, he painted two more words.",
+"Or freeze.",
+"And in the morning, it was true.",
+"Max stopped to tie his shoe. Ice.",
+"Our teacher stopped to yell at Max. Ice.",
+"And Frost was so scared of what he did, he hid. In the biggest box he could find.",
+"And on the sign, he wrote, do not open.",
+"Today he finally told me. He was shaking.",
+"He said, I didn't want to hurt anybody. I just wanted somebody to stand still with me.",
+"And I didn't know what to say.",
+"I had hopped past his window eleven times.",
+"So I took my brush. And I wrote a new rule.",
+"Stand still.",
+"And I stopped. Then Max. Then Mia. Then everybody. Even the bus.",
+"It snowed. And nobody moved. For one whole minute.",
+"And after a while, we all looked exactly like him.",
+"Frost looked at us. And he laughed so hard, his nose fell off.",
+"Best minute of my life. I couldn't feel my feet."]
+v,st,en,cp,tot=build4.speak4([('n',x) for x in L],{'n':('am_puck',1.06,(1,1,1))},'v.wav',lead=.25,gap=.22,tail=1.8,extra={0:.3,2:.45,3:.6,4:.3,5:.3,6:.4,7:.5,8:.3,9:.8,10:.2,11:.5,12:.6,13:.4,14:.5,15:.4,16:.9,17:.4,18:.9,19:.3,20:.6,21:.4,22:1.0,23:.8,24:.7})
+json.dump(dict(S=st,E=en,W=[(a,b,g[h]) for a,b,g,h,_ in cp],T=tot),open('t.json','w')); print([round(x,2) for x in st],round(tot,2))
