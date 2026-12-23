@@ -4,7 +4,7 @@ from kokoro_onnx import Kokoro
 from scipy.signal import resample_poly
 v,_=sf.read('v.wav'); d=json.load(open('t.json')); S,E=d['S'],d['E']; W=lambda x,l,n=0:[a for a,b,q in d['W'] if S[l]-.01<=a<E[l] and q==x][n]
 N=v.size; tt=np.arange(N)/SR; mu=music(int(d['T'])+1); m=np.zeros(N); k=min(N,mu.size); m[:k]=mu[:k]; m*=np.clip((d['T']-tt)/.6,0,1)
-for a,b,g in[(S[5]-.1,E[6],.4),(W('GROUND',7)-.1,E[7]+.2,.15),(S[10]-.1,W('SMILES',13)-.1,.22),(W('STOP',17),d['T'],.0)]: m[(tt>a)&(tt<b)]*=g
+for a,b,g in[(S[7]-.1,E[7]+.1,.45),(S[8]-.1,E[8],.3),(S[10]-.1,E[10]+.1,.12),(S[13]-.1,W('ALMOST',13)-.05,0)]: m[(tt>a)&(tt<b)]*=g
 env=np.convolve(np.abs(v),np.ones(int(.3*SR))/(.3*SR),'same'); mix=v.astype(float)+.2*m*(1-.6*np.clip(env/.06,0,1)); g=np.random.default_rng(3)
 D=os.environ['KOKORO_DIR']; K=Kokoro(D+'/kokoro-v1.0.onnx',D+'/voices-v1.0.bin')
 def lau(voice,txt,pitch,speed=1.15):
@@ -17,22 +17,31 @@ def whoosh(): u=np.arange(int(.6*SR))/SR; return nz(.6,9)*np.sin(np.pi*u/.6)**2*
 def slide(T,a,b): u=np.arange(int(T*SR))/SR; f=a+(b-a)*u/T; return np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*u/T)**.4*.3
 def rumble(T): u=np.arange(int(T*SR))/SR; return (nz(T,240)*.55+.25*np.sin(2*np.pi*46*u))*np.sin(np.pi*u/T)**.6
 def boom(): u=np.arange(int(1.4*SR))/SR; return np.sin(2*np.pi*(62*u-16*u*u))*np.exp(-u*3.2)*.9+nz(1.4,120)*np.exp(-u*5)*.6
-kid=[lau('af_bella','Ha ha ha ha ha!',1.28),lau('am_puck','Ha ha ha ha ha ha!',1.3),lau('af_heart','Hee hee hee, ha ha ha!',1.22),lau('am_michael','Ha ha ha! Ha ha!',1.25)]
-def kids(t,n,g_=.2,sp=.13): [P(kid[(i+int(t*3))%4],t+i*sp,g_) for i in range(n)]
-kids(W('LAUGH',0),3,.2); P(slide(.7,280,900),W('FLOAT',0)-.1,.4); kids(S[1]+.2,2,.12); P(pop(),W('HOLD',1)-.05,.4)
-P(load('drip'),S[2]+.3,.3); P(slide(.5,200,760),W('JOKE',2)-.2,.5); P(load('splash',1.2),W('JOKE',2)+.05,.3); kids(W('JOKE',2),1,.16)
-kids(W('REALLY',3),4,.15); 
-for i in range(6): P(pop(),W('BECAUSE',3)+.26*i,.18)
-P(kid[2],S[4]+.2,.1); [P(pop(),W('HEAVY',4)+.2*i,.35) for i in range(3)]
-kids(S[5]+.1,2,.09); kids(S[6]+.2,3,.13)
-P(rumble(1.7),W('GROUND',7)-.2,1.1); P(slide(.55,900,160),W('SITS',7)-.55,.5); P(boom(),W('SITS',7),1.3); P(load('crowd_panic',2.2,1),W('SITS',7)-.2,.14)
-P(rumble(1.1),W('PULLS',8)-.2,.7); u=np.arange(int(1.0*SR))/SR; P(np.sign(np.sin(2*np.pi*np.cumsum(620+130*np.sign(np.sin(2*np.pi*2.2*u)))/SR))*np.sin(np.pi*u)*.1,S[8],.45); P(rumble(1.2),W('PUSH',8)-.2,.6)
-kids(W('LAUGHS',9),4,.18,.1); kids(W('FLOATS',9),4,.16,.12); P(slide(1.0,240,1100),W('FLOATS',9),.4); P(pop(),W('ME',10)-.05,.5)
-for t in np.arange(S[11],W('AND',11)-.1,.38): u=np.arange(int(.08*SR))/SR; P(nz(.08,14)*np.exp(-u*50),t,.35)
-P(whoosh(),W('RAN',12)-.1,.7); P(ding(),W('SMILES',13)-.05,.5)
-M_=[lau('am_fenrir','Ho ho ho ho!',.62,1.0),lau('am_fenrir','Ha ha ha ha ha ha!',.6,1.0),lau('bm_george','Ha ha ha ha ha!',.6,1.0)]
-P(lau('am_fenrir','Hm hm hm.',.66,1.0),W('GIGGLES',14)-.05,.35); P(M_[1],W('LAUGHS',14)-.05,.42); P(slide(1.2,120,620),W('UP',14)-.1,.7); P(load('crowd_cheer',2.6),W('UP',14)+.1,.2)
-P(kid[1],W('LAUGH',15)-.1,.32); kids(W('LAUGH',15)+.1,3,.16); P(slide(.7,260,900),W('LAUGH',15)-.1,.4); P(ding(),W('LAUGH',15),.3)
-P(M_[2],S[16],.26); P(M_[0],S[16]+1.2,.24); kids(S[16]+.3,3,.1); P(whoosh(),S[16]-.05,.7); P(M_[1][:int(.75*SR)],S[17],.24)
-P(slide(.9,520,150),W('STOP',17)+.1,.5); P(pop(),W('LAUGHING',17)+.35,.4)
+
+def click(): u=np.arange(int(.22*SR))/SR; return (np.sin(2*np.pi*150*u)*np.exp(-u*26)+nz(.22,4)*np.exp(-u*70)*.5)*.9
+def zap(): u=np.arange(int(.5*SR))/SR; return np.sin(2*np.pi*np.cumsum(300+1500*u+220*np.sin(2*np.pi*22*u))/SR)*np.sin(np.pi*u/.5)*.22
+def moo(p=1.): u=np.arange(int(.95*SR))/SR; f=p*(150+30*np.sin(np.pi*u/.95)-20*u); ph=2*np.pi*np.cumsum(f)/SR; x=sum(np.sin(k*ph)*np.exp(-((k*f-420)/260)**2) for k in range(1,9)); x=x+.6*np.sin(ph); return x/np.abs(x).max()*np.minimum(1,u/.12)*np.minimum(1,(.95-u)/.25)*.5
+def cluck(n=3):
+    o=[]
+    for i in range(n): d_=.09 if i<n-1 else .26; u=np.arange(int(d_*SR))/SR; f=520+380*np.sin(np.pi*u/d_)+(120 if i==n-1 else 0); ph=2*np.pi*np.cumsum(f)/SR; o+= [np.tanh(2.2*np.sin(ph)+.8*np.sin(2*ph))*np.sin(np.pi*u/d_)**.6*.32,np.zeros(int(.05*SR))]
+    return np.concatenate(o)
+def steps(t0,t1,r,g_=.3,lo=14):
+    for t in np.arange(t0,t1,r): u=np.arange(int(.08*SR))/SR; P(nz(.08,lo)*np.exp(-u*50),t,g_)
+def alarm(T): u=np.arange(int(T*SR))/SR; return np.sign(np.sin(2*np.pi*np.where((u*5)%1<.5,880,660)*u))*.07*np.minimum(1,(T-u)/.1)
+def snorepuff(): return slide(.5,260,140)
+P(whoosh(),.05,.5); P(ding(),W('BUTTON',0),.25); P(pop(),S[1],.3); [P(pop(),W(x,1),.35) for x in('DO','NOT','PRESS')]
+steps(S[2],W('PRESSED',2)-.1,.11,.35)
+for l,o in((2,.12),(4,.12),(5,.12),(6,.1)): P(click(),W('PRESSED',l)+o,1.1); P(zap(),W('PRESSED',l)+o+.06,.7)
+P(click(),W('TWICE',6)+.12,1.2); P(zap(),W('TWICE',6)+.18,.9)
+P(slide(1.0,1100,300),S[3]-.1,.45); [P(moo(p),S[3]+x,g_) for p,x,g_ in((1.25,.05,.22),(1.0,.3,.25),(1.4,.55,.18))]; P(boom(),W('COWS',3)+.14,.5); P(moo(.95),W('COWS',3)+.25,.5)
+steps(W('AND',4),S[5]-.15,.11,.6,40); P(rumble(1.5),W('ALL',4),.7)
+P(cluck(3),W('TEACHER',5)-.1,.45); P(cluck(5),W('CHICKEN',5)+.12,.9)
+P(rumble(1.1),W('SO',6)-.25,1.0); P(boom(),W('SO',6)-.1,.8); P(whoosh(),W("THAT'S",6)-.1,.6)
+steps(S[7],W('STOP',7)+.2,.36,.35); P(slide(.35,300,620),W('TINY',7)-.05,.5); P(ding(),W('TINY',7)+.12,.35)
+for t in np.arange(S[8],S[9]-.1,.16): u=np.arange(int(.03*SR))/SR; P(np.sin(2*np.pi*1900*u)*np.exp(-u*160)*.3,t,.4)
+P(slide(.7,300,130),W('TIRED',8)-.05,.35)
+P(alarm(1.5),S[9]-.05,.8); P(pop(),W('GETS',9),.6); P(whoosh(),W('GETS',9)-.1,.6); P(ding(),W('SURPRISE',9)-.1,.35)
+P(slide(1.0,330,170),W('YEARS',10)+.05,.25); P(pop(),S[11]-.02,.5); P(ding(),W('DID',11),.35)
+P(load('crowd_cheer',1.9),W('DAY',11)-.1,.18); P(load('crowd_cheer',1.6),S[12],.14)
+steps(W('ALMOST',13)-.05,W('ALMOST',13)+.7,.09,.3); P(cluck(2),W('ALMOST',13)+.3,.5); P(cluck(6),W('ALMOST',13)+.85,.95)
 sf.write('mix.wav',mix/max(1,np.abs(mix).max()),SR); print('ok')

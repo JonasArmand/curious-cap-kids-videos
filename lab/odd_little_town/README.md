@@ -14,6 +14,8 @@
 ## USE ENGINE v2 (folder `v2/`, 23 Dec 2026). The old engine (scene.js, egg_story/) is only for reference.
 - `engine.js`: rendering, canvas textures (tiles, stripes, wood, facades, towers), sky, people (`guy()`), faces (`g.set(eyes, mouth, brows)`; eyes open/shut/half/wide/blink/up/down/left/right, mouth smile/grin/laugh/talk/o/flat/sad), poses, walk, floaty, captions.
 - `sets.js`: CITY street with shops and towers, KIT kitchen, BTH bathroom, CLS classroom, cars, fire truck, rope, dog, the furry monster (`MO.mood('grump'|'calm'|'happy'|'laugh')`), dust, floating words. Add new places with `room()`, `win()`, `chair()`, `plant()`.
+- `sets_button.js`: PLZ town square with the red button (`BTN`, `stomp()` in story.js), sign, tiny DOOR, COWS with parachutes, HOUSE with legs, CHK chicken teacher, MOLE + `mol()`, UND workshop under the button, DECK beach chair, LET letter. New parts go in a new sets_<story>.js that build.sh joins in.
+- v2/ holds the newest story as template: its start hides EVERY object. Add your new objects to that hide list.
 - `story.js`: shot list CT tied to spoken words + one block per shot. A new story = new story.js (and new sets), not a copy of this one with new words.
 - MAIN CAST, fixed looks Jonas asked for ("mega cool, cool hair"): Bo (navy spikes, teal tips, headphones, varsity jacket with bolt), Mia (spiky puffs with pink tips, gold star shades), Max (yellow-orange flame hair, red headband), Zoe (tall pink-purple ponytail), Leo (blue-tipped high top, cyan shades, gold chain). Keep them in every story. New side characters may be new.
 - Run: copy v2/ to a working folder, `npm i`, set CCK_REPO, KOKORO_DIR and CHROME, `python3 voice.py`, `sh build.sh`, `node shoot.mjs still st $(node mids.mjs)` + `python3 sheet.py` (LOOK, fix, repeat), `python3 audio.py`, two halves with `node shoot.mjs seg`. About 0.8 s per frame: run the halves in the background (50 s video = 10-12 min).
@@ -51,4 +53,5 @@
 |---|---|---|
 | Hats grow out of your head (33 s) | scene.js | ready, not posted |
 | Everybody steals eggs from monsters (57 s) | egg_story/ | posted by Jonas 22 Dec 2026 |
-| Every time you laugh, you float (49 s, told by Bo) | v2/ | ready, not posted |
+| Every time you laugh, you float (49 s, told by Bo) | laugh/ | posted by Jonas 23 Dec 2026 (series: weird rules) |
+| The red button: cows, walking houses, chicken teacher, tired mole (34 s) | red_button/ (= v2/) | ready, waiting for the account's new name (series: do not press that) |

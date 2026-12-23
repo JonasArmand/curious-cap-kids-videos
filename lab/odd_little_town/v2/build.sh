@@ -1,1 +1,1 @@
-cat engine.js sets.js story.js > scene.js
+cat engine.js sets.js sets_button.js story.js > scene.js
