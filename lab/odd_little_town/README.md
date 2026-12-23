@@ -1,5 +1,15 @@
-# Odd Little Town (separate TikTok channel, NOT Curious Cap Kids)
-3D toy-town stories that start "In this town, ...". One new story a week (own scheduled task). The weekly Curious Cap Kids task must not use this folder.
+# Bo Bolt (TikTok, planned handle @itsbobolt) - formerly "Odd Little Town"
+3D toy-town stories, told by Bo himself. NOT Curious Cap Kids. One new story every weekday (own scheduled task).
+
+## IT IS BO'S OWN ACCOUNT (Jonas, 23 Dec 2026)
+- Bo is the main character and the narrator of EVERY story, in first person: "In MY town, ...", "I", "me". Voice am_puck. Never "In this town" or "Bo did".
+- Bo speaks to the camera in 2-4 shots per story (mouth moves on his words), like a real creator.
+- Bo's character: deadpan, unimpressed, brave when it counts, kind in the end. Mia has bad ideas, Max is too fast, Zoe is dramatic, Leo is cool about everything.
+- Captions on TikTok are written as Bo. The AI label is always on and he is clearly a cartoon; never pretend that he is a real person.
+- Series to rotate (no two of the same in a row): "My town's weird rules", "Things that fell from the sky", "Mia's bad ideas", "New kid in town", "Do not press that".
+- Length 30-50 s on weekdays. 2-3 new places, creatures or big props per story; reuse the old sets for the rest.
+- Every new set or creature goes into v2/sets.js as a reusable part, so the town grows.
+
 
 ## USE ENGINE v2 (folder `v2/`, 23 Dec 2026). The old engine (scene.js, egg_story/) is only for reference.
 - `engine.js`: rendering, canvas textures (tiles, stripes, wood, facades, towers), sky, people (`guy()`), faces (`g.set(eyes, mouth, brows)`; eyes open/shut/half/wide/blink/up/down/left/right, mouth smile/grin/laugh/talk/o/flat/sad), poses, walk, floaty, captions.
@@ -24,7 +34,7 @@
 - Own characters and world. No Roblox (or other game) names, avatars, logos, assets or tags.
 - 45-120 s, 1080x1920, 30 fps. Open/close loops (LOOPS.md), kind twist at the end, never scary or bloody. Every word on screen matches what is said.
 - Framing: heads, eggs and props fully in frame, never hidden by a held object, big text or the caption.
-- Cast: Bo (green shirt, the underdog), Mia, Max, Zoe, Leo.
+- Cast: see MAIN CAST above.
 
 ## Look to aim for (Jonas, 22 Dec 2026: "more like" the big "In this town" channels; seen in a 1:48 video with 9.7M views)
 - Places: a NEW, fully furnished place every 2-4 s (kitchen, bathroom, classroom, main street with shops and towers, town square with fountain), not the same road again. Rooms have floor, walls, ceiling, window and 6+ props.
@@ -33,7 +43,7 @@
 - One huge, funny creature or object towering over the street as the big picture of the video.
 - Camera: wide shot down a street, then close at table height; always drifting.
 - Captions: one lower-case word, rounded bold, yellow-green with thick black outline, about 3/4 down.
-- Length 60-110 s: the strange rule shown in 4-5 everyday situations first, then the problem, then the twist.
+- The strange rule shown in 4-5 everyday situations first, then the problem, then the twist.
 - Take the craft, never his stories, characters, sets or any game's avatars.
 
 ## Stories
@@ -41,4 +51,4 @@
 |---|---|---|
 | Hats grow out of your head (33 s) | scene.js | ready, not posted |
 | Everybody steals eggs from monsters (57 s) | egg_story/ | posted by Jonas 22 Dec 2026 |
-| Every time you laugh, you float (50 s) | v2/ | ready, not posted |
+| Every time you laugh, you float (49 s, told by Bo) | v2/ | ready, not posted |
