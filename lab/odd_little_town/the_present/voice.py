@@ -1,0 +1,33 @@
+import sys,os,json; R=os.environ['CCK_REPO']; sys.path[:0]=[R+'/toon',R]; os.environ['CCK_LAND']='1'
+import build4
+L=["There's a giant present in my town. And something inside it is knocking.",
+"It was just there, at seven in the morning. Taller than my school.",
+"And today's sign said, do not open.",
+"Which is weird. Because I write the sign. And I didn't write that.",
+"Of course, nobody could think about anything else.",
+"Leo measured it. Zoe smelled it. Our teacher gave it as homework.",
+"But I was the only one who listened.",
+"So I knocked back. And it answered.",
+"I told everybody. That was a mistake.",
+"Because now they were scared. Something in there was alive.",
+"So they got ropes, and the fire truck. They wanted it out of my town.",
+"It didn't move. But it made a sound.",
+"It was crying.",
+"That night, everybody went home. And I sat down next to it.",
+"I said, one knock is yes. Two is no.",
+"Are you dangerous?",
+"Are you stuck?",
+"Are you scared?",
+"And then I got it. The sign was never a warning.",
+"It was somebody asking us. Please, do not open.",
+"So I didn't. I got a table, a lamp, and two plates.",
+"And I said, I'm just having dinner out here. That's all.",
+"Then Max came with a chair. Then Mia. Then the whole town.",
+"And nobody said one word about the present.",
+"And then, very slowly, it opened. From the inside.",
+"And in all that paper sat one very small snowman.",
+"I said, hi. And I moved over.",
+"His name is Frost. He's the new kid.",
+"And I'm pretty sure I know who wrote, or freeze."]
+v,st,en,cp,tot=build4.speak4([('n',x) for x in L],{'n':('am_puck',1.06,(1,1,1))},'v.wav',lead=.25,gap=.22,tail=1.7,extra={0:.5,6:.95,7:.75,11:.9,12:.5,15:1.0,16:1.0,17:1.5,19:.5,23:.5,24:.9,25:.6,26:.5})
+json.dump(dict(S=st,E=en,W=[(a,b,g[h]) for a,b,g,h,_ in cp],T=tot),open('t.json','w')); print([round(x,2) for x in st],round(tot,2))
