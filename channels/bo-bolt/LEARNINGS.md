@@ -12,3 +12,5 @@ Newest first. Only things with numbers or with Jonas' own words behind them. One
 
 ## Trying right now
 - Fixed series per weekday, 17:00, 30-50 s. Judge after 10 posts.
+- 23 Dec 2026: Jonas wants the town itself to be the story: strange days like "today we all hide" or "today we all hop or we freeze", first one video about the whole town, then one story per day. He showed @dystoriaafx (59,700 likes in a day, 3 minutes, one long mystery about a town with a rule, evening light, warm lamps). Borrowed: a town with a rule and a secret, night scenes with warm lamps. Not borrowed: the story, seekers, masks, avatars, brand tags, the gloom.
+- 23 Dec 2026: Jonas: "you may polish our figures so they are more Roblox-like". Done in engine.js: straighter, blockier bodies and arms, knitted sweaters, denim with stitches, soles, hair with strands. They stay OUR figures (big square head, own drawn faces, wild hair, headphones, lightning jackets). Never copy the avatars, faces, items, logo or name of Roblox: another company owns them, and copies can get the account struck.

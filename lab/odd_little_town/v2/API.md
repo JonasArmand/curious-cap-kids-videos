@@ -2,7 +2,7 @@
 Working folder: `bash channels/tools/bo_new.sh <story>` -> ~/bo/<story>. You write only `voice.py` (the lines), `story.js`, `audio.py`, `sets_<story>.js`. The template files show the form. Open engine code only when something here is not enough, and then only the lines you need (grep).
 
 ## Clock
-`S[i]`, `E[i]` start and end of line i. `w('WORD',i,nth)` = time a word is spoken. `const CT=[0,...,1e9]` = shot starts, on one line. In a shot: `t`, `q` seconds into it, `u` 0-1, `ez` eased.
+`S[i]`, `E[i]` start and end of line i. `w('WORD',i,nth)` = time a word is spoken. A word that comes twice in the line needs nth (0 = first), or the cut lands on the wrong one. `const CT=[0,...,1e9]` = shot starts, on one line. In a shot: `t`, `q` seconds into it, `u` 0-1, `ez` eased.
 Per shot you may set: `zn` zone (default city), `sh` camera shake, `wide=1` big place, `fxo={dof:.3}` (dof 0-1 soft background, ao, glow, focus). Everything else is put back before every frame.
 
 ## Units
@@ -26,12 +26,15 @@ Acting: `take(g,q-t0)` start of surprise (squash, stretch, settle), `hop(g,q-t0,
 | cls | classroom, board, 9 seats: `SEAT.forEach((s,i)=>at(who,s.position.x,s.position.z+.05,Math.PI,.32))` | teacher -2,-6.4 |
 | plz (sets: button) | round town square, `BTN` red button in the middle (radius 3), `SIGN`, `DOOR` | z 3-6 |
 | und (sets: button) | brick workshop, gears, letters | z -2..3 |
+| plz (sets: button sign) | the square with THE TOWN SIGN `SG` (at z -4, sign y 5-9, clock above); hide the button with `BTN.visible=SIGN.visible=false` | z 0-5, camera z 12-20 |
+
+With sets sign: `sign('hide',time,'swap')` turns the sign (words in `ST`: hop hop0 hide shh up swap kind empty; new word = one line with signT), `clock(minutes)`, `night()` / `dawn()` / `day()` for the square (call `day()` first in every frame, see the last lines of the_sign/story.js), `ice(i,person,q-t0)`, `CBOX` cardboard box, `BUSH`, `TRE` thin tree, `LAD` ladder, `BRU` brush, `DRF` door, `CHR` chair, `SLP` sleeping street, `BOW` cow with Bo's hair, `LAMP[0-1]`. Hopping people: `hp(g,phase,height)` in the_sign/story.js.
 Props: `MO` big furry monster (`MO.mood('grump|sad|calm|happy|laugh',t)`, 12 high, stand at z -14 or further), `DOG`, `CARS[0-3]`, `FT` fire truck, `rope([a],[b])`, `DUST[]`, `NOTE[]`. With sets button: `COWS[0-10]` (.P parachute), `HOUSE[0-4]` with legs, `CHK` chicken teacher, `MOLE`, `LET` letter, `DECK` chair.
 
 ## New parts, in sets_<story>.js
 `const SNOW=zone(); ... ZONE.snow=SNOW; WD=sc;` a place. `room(w,d,h,wallMat,floorMat)`, `win(x,y,z,w,h)`, `chair(x,z,color)`, `plant(x,z,s)`. Light of a place: `ZLIT.snow={inn:0,hemi:2,sun:1.6,col:0xdfeaff}` (inn 1 = room).
 A prop: `const THING=new THREE.Group();sc.add(THING); mesh(geometry,color or material,x,y,z,THING); PROPS.push(THING);` For something that acts, give it `.B` (body) and `.H` (head) so take and hop work.
-Geometry: `rb(w,h,d,r)` rounded box, `sph(r)`, `cyl(top,bottom,h)`, `box`, `ico(r)`. Material: `M(0xcolor,{emissive,emissiveIntensity})`, `TX(texture)`. Textures: `tiles(a,line,n,rx,ry,b)`, `stripes(a,b,n,rx,ry)`, `wood(a,b)`, `facade(wall,trim,cols,rows)`, `text('SIGN',color,background)`, `tex(w,h,(g,w,h)=>{canvas drawing})`. Emissive intensity over 1 glows.
+Geometry: `rb(w,h,d,r)` rounded box, `sph(r)`, `cyl(top,bottom,h)`, `box`, `ico(r)`. Material: `M(0xcolor,{emissive,emissiveIntensity})`, `TX(texture)`. Cloth and hair: `cloth(0xcolor,'knit'|'denim'|'hair')`, `HR(0xcolor)`. Textures: `tiles(a,line,n,rx,ry,b)`, `stripes(a,b,n,rx,ry)`, `wood(a,b)`, `facade(wall,trim,cols,rows)`, `text('SIGN',color,background)`, `tex(w,h,(g,w,h)=>{canvas drawing})`. Emissive intensity over 1 glows.
 Names already taken: one or two capital letters (S E W T M K X P R), t q u n w. Use words.
 
 ## Sound (audio.py)
