@@ -7,7 +7,7 @@ P = sys.argv[1]; L = lines(P); T = ' '.join(L); W = lambda s: re.findall(r"[A-Za
 def row(ok, name, val, tip=''):
     global bad; bad += not ok; print(('ok    ' if ok else 'CHECK ') + f'{name}: {val}' + (f'   <- {tip}' if tip and not ok else ''))
 sec = json.load(open(sys.argv[3]))['T'] if len(sys.argv) > 3 else tot / 3.0
-row(28 <= sec <= 52, 'length', f'{tot} words, {sec:.0f} s', '30-50 s'); row(2.4 <= tot / sec <= 3.75, 'pace', f'{tot/sec:.1f} words a second', 'about 3')
+row(55 <= sec <= 92, 'length', f'{tot} words, {sec:.0f} s', '60-90 s'); row(2.4 <= tot / sec <= 3.75, 'pace', f'{tot/sec:.1f} words a second', 'about 3')
 row(n[0] <= 12, 'first line', f'{n[0]} words: {S[0]}', 'max 12 words, the strange thing itself'); row('my' in W(S[0] + ' ' + S[1]) or 'i' in W(S[0]), 'Bo tells it himself from the start', S[0][:50], '"my town", "my school", "I"')
 row(4 <= st.median(n) <= 8, 'typical sentence', f'{st.median(n):g} words', '5-7'); row(max(n) <= 20, 'longest sentence', f'{max(n)} words', 'split it')
 k = 100 * sum(x <= 4 for x in n) / len(n); row(18 <= k <= 55, 'very short sentences', f'{k:.0f} %', 'a quarter to a half: they are the punches'); j = 100 * sum(W(s)[0] in ('and', 'but', 'then', 'so', 'now') for s in S) / len(S); row(j >= 15, 'sentences that push on (And/But/Then/So)', f'{j:.0f} %', 'link the beats')

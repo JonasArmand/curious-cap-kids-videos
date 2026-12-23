@@ -8,7 +8,7 @@
 - Bo's character: deadpan, unimpressed, brave when it counts, kind in the end. Mia has bad ideas, Max is too fast, Zoe is dramatic, Leo is cool about everything.
 - Captions on TikTok are written as Bo. The AI label is always on and he is clearly a cartoon; never pretend that he is a real person.
 - Series to rotate (no two of the same in a row): "My town's weird rules", "Things that fell from the sky", "Mia's bad ideas", "New kid in town", "Do not press that".
-- Length 30-50 s on weekdays. 2-3 new places, creatures or big props per story; reuse the old sets for the rest.
+- Length 60-90 s: one whole story (since 24 Dec 2026). 2-3 new places, creatures or big props per story; reuse the old sets for the rest.
 - Every new set or creature goes into its own v2/sets_<story>.js as a reusable part, so the town grows. The first line of story.js says which ones it needs: `// sets: button snow`. `v2/build.sh` joins them.
 
 

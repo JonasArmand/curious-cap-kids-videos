@@ -2,7 +2,7 @@
 Also writes /tmp/check.jpg (one picture every 2 s, or 40 in all). The eye check of that sheet is still yours."""
 import sys, subprocess as sp, json, re, os
 f, kind = sys.argv[1], sys.argv[2]
-want = {'bo': (1080, 1920, 28, 62), 'short': (1080, 1920, 18, 60), 'long': (1920, 1080, 60, 720)}[kind]
+want = {'bo': (1080, 1920, 50, 100), 'short': (1080, 1920, 18, 60), 'long': (1920, 1080, 60, 720)}[kind]
 j = json.loads(sp.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', f], capture_output=True, text=True).stdout)
 v = next((s for s in j['streams'] if s['codec_type'] == 'video'), None); a = next((s for s in j['streams'] if s['codec_type'] == 'audio'), None)
 bad = []; ok = lambda c, m: (print(('ok    ' if c else 'FAIL  ') + m), None if c else bad.append(m))

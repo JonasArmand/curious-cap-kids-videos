@@ -4,22 +4,32 @@ Engine in one page: `lab/odd_little_town/v2/API.md` (read this, not the code). L
 
 ## The channel
 - Bo is a cartoon boy who tells what happens in HIS town, in first person. Deadpan, brave when it counts, kind in the end. It is his own account.
-- Promise to the viewer: one strange thing in Bo's town, every weekday at 17:00 Danish time, 30-50 seconds, with a twist.
+- Promise to the viewer: one strange thing in Bo's town, every weekday at 17:00 Danish time, 60-90 seconds, one whole story with a twist.
 - Account: TikTok, Buffer channel `6b2ada1901be4a856cb8ac25`, organisation `6b2ad9f2cd6841fa374355cc`. It is called curious.cap.kids until Jonas renames it around 30 Dec 2026 (Bo Bolt, @itsbobolt). Do not wait for that. Never write the account name in captions.
 
 ## The town sign (Jonas, 23 Dec 2026: this is what the channel is about)
 A big sign with a clock stands on the square. Every morning at seven it turns, and what it says is the rule for the whole day. Hop or freeze. Hide. Up is down. The video "the_sign" (24 Dec) shows it for the first time.
-- **Every story is one day with one sign.** The sign is seen in the first 5 seconds, big and readable: `sign('key', time, 'old key')` in sets_sign.js; add the new word to `ST`. Usually start with the odd thing itself ("Everyone in my town is hopping"), then the sign explains it. Vary the opening: sometimes the sign first, sometimes somebody who has not seen it.
-- Then: 3-5 situations of ordinary life under that rule, somebody breaks it, it gets bigger, twist, kind and funny end.
+- **One day, one sign, ONE whole story** (Jonas, 23 Dec 2026: "only show the sign briefly, the rest must be the whole story"). The tour of the town is done: never again a list of days or a row of loose jokes.
+- **The sign is on screen for 1-2 seconds in total**, once, near the start: `sign('key', time, 'old key')` in sets_sign.js; add the new word to `ST`. No close-ups of the clock, no second look at it unless the plot turns on it.
+- **The story**, 60-90 seconds, told by Bo as something that happened to HIM:
+  1. First line: the odd thing plus a question that is only answered at the end.
+  2. Somebody wants something, and the rule is in the way. Say who and why it matters to them.
+  3. Each scene happens BECAUSE of the one before (but / so / until, never "and then on Tuesday"). Three or four turns; each one changes what we believed.
+  4. A clue early on that looks like a detail.
+  5. The hard moment: Bo alone, or he has to choose. Quieter, slower, often evening with warm lamps. No joke for 5-8 seconds.
+  6. The answer: it explains the beginning in a new way, and it is about somebody's feeling, not a new bit of magic.
+  7. Short, funny last line. It may leave ONE small new question for another day.
+- Places: 3-5 that belong to the story, and stay in them long enough to feel something. People talk to each other and react; Bo does not explain what we can see.
+- Test before building: tell it in five sentences with "but" and "so". If a scene can be taken out without anybody noticing, take it out.
 - The rule is always harmless and funny. Nobody is punished: frozen people are fine tomorrow.
-- **Threads to keep:** the mole wrote the signs for a hundred years, is tired, and gave Bo the brush. Only Bo and the viewers know. Somebody else adds small print at night ("or freeze"): nobody knows who. Give one small clue now and then, solve it in "Hop" (IDEAS.md). After that, invent a new small mystery.
+- **Threads to keep:** the mole wrote the signs for a hundred years, is tired, and gave Bo the brush. Only Bo and the viewers know. Somebody else adds small print at night ("or freeze"): nobody knows who. It is Frost, the shy snowman kid from the giant present (25 Dec). After that, invent a new small mystery.
 - The caption may ask: what should the sign say tomorrow? Good answers go into IDEAS.md when Jonas passes them on.
 - The older series (weird rules, Mia's bad ideas, fell from the sky, new kid, do not press) are kinds of days now: use them for variety, not on fixed weekdays. Never the same kind two days in a row.
 
 ## DAILY RUN (weekdays)
 1. **Health check.** Buffer `list_posts` (status error, sent, scheduled). Did the last post go out? If it has status `error`: read why, and if it is only a passing fault, schedule the same asset again for the next free day at 12:00, once. A lost connection: tell Jonas to reconnect. Is something already planned for 17:00 today? Then make nothing for today.
 2. **Pick the story.** Read LEARNINGS.md and LOG.md. Take the next sign from the top of IDEAS.md (dated ones on their date), or a better new one. It must differ from the last 5 posts in opening line, build-up and ending.
-3. **Script** (30-50 s, about 85-130 words). First line max 12 words: the strange thing itself, no greeting. New picture or new fact every 1-3 s. Rule shown in 3-5 everyday situations, stakes grow, twist, kind and funny last line that leads back to the start. Think of three twists and take the best. Would a 14-year-old send it to a friend? If not, rewrite. Then `python3 channels/tools/bo_script_check.py voice.py` and look at every CHECK.
+3. **Script** (60-90 s, about 180-260 words, as described in "The town sign"). First line max 12 words: the strange thing itself, no greeting. New picture or new fact every 1-3 s. One problem that grows scene by scene, stakes grow, twist, kind and funny last line that leads back to the start. Think of three twists and take the best. Would a 14-year-old send it to a friend? If not, rewrite. Then `python3 channels/tools/bo_script_check.py voice.py` and look at every CHECK.
 4. **Build.** `bash channels/tools/bo_new.sh <story>` makes the working folder with a small template. Write `voice.py` (the lines), `story.js` (one short function per shot), `audio.py` (cues) and 2-3 new places, creatures or big props in `sets_<story>.js`; all as in API.md. Main cast keeps its looks. Bo talks to the camera in 2-4 shots. Use `take()`, `hop()` and `burst()` for reactions and hits. The finished look (soft background, crease shadows, rim light, glow) and the sound mix come by themselves.
 5. **Look.** `bash channels/tools/bo_stills.sh`, then see every shot at readable size: no cropped heads, nothing passing through anything, nothing important behind text, hair or posts, clean faces, the action happens on the spoken word. Fix and look again. First shot: understandable without sound in one second. Then the ten questions in QUALITY.md.
 6. **Render** in the background: `bash channels/tools/bo_render.sh`. It ends with `check_video.py`. Look at /tmp/check.jpg too. FAIL or an ugly shot = fix it. Cannot be fixed today = no video today; tell Jonas why. Never publish something weak to keep the rhythm.
