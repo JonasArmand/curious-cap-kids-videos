@@ -39,3 +39,7 @@ Kid-safe, correct facts (verify by search when unsure), no brands, real people o
 - What If You Never Blinked? (26 Dec) / Why Do Cats Purr? (27 Dec) / What Happens When You Sneeze? (28 Dec) / Why Do We Yawn? (29 Dec)
 - Reusable props for body and animal topics: toon/props_body.py (cat, brain, giant eye, dust friends)
 - Rewritten the same day with open and close loops: files *_loops.mp4 replace the *_v5.mp4 versions (first four videos made with LOOPS.md; compare with 22-25 Dec)
+
+## Made 2026-12-22 (v6 long, do not repeat)
+- What If You Were as Small as an Ant? (scheduled 1 Jan) / What Happens If You Swallow a Seed? (finished, not scheduled: see channels/curious-cap-kids/LOG.md)
+- Reusable props: toon/props_ant.py (garden from an ant's view), toon/props_seed.py (sleeping seed, food pipe, stomach, intestine, detective hat, notebook, bird)
