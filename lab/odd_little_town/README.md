@@ -1,4 +1,4 @@
-# Bo Bolt (TikTok, planned handle @itsbobolt) - formerly "Odd Little Town"
+# Bo Bolt (TikTok; still named curious.cap.kids until about 30 Dec 2026, then @itsbobolt) - formerly "Odd Little Town"
 3D toy-town stories, told by Bo himself. NOT Curious Cap Kids. One new story every weekday (own scheduled task).
 
 ## IT IS BO'S OWN ACCOUNT (Jonas, 23 Dec 2026)
@@ -54,4 +54,4 @@
 | Hats grow out of your head (33 s) | scene.js | ready, not posted |
 | Everybody steals eggs from monsters (57 s) | egg_story/ | posted by Jonas 22 Dec 2026 |
 | Every time you laugh, you float (49 s, told by Bo) | laugh/ | posted by Jonas 23 Dec 2026 (series: weird rules) |
-| The red button: cows, walking houses, chicken teacher, tired mole (34 s) | red_button/ (= v2/) | ready, waiting for the account's new name (series: do not press that) |
+| The red button: cows, walking houses, chicken teacher, tired mole (34 s) | red_button/ (= v2/) | scheduled 23 Dec 2026 17:00 (series: do not press that) |
