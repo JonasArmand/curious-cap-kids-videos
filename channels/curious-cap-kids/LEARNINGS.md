@@ -2,10 +2,12 @@
 Newest first. Our own numbers beat the research below as soon as there are enough of them.
 
 ## From Jonas
+- 24 Dec 2026: Jonas said yes to the plan under "Trying right now", because the channel has almost no views.
 - 23 Dec 2026: this channel is YouTube only and is run on its own.
 - 22 Dec 2026: open and close loops in every script. No title card, no transition effects or sounds. Style v5 made with Opus is the level.
 
 ## From the numbers
+- 24 Dec 2026, 01:14: 0 views on all 5 videos in Buffer (the oldest under 2 days old, numbers may lag; Metricool had none yet). Too early to judge the videos.
 - None yet. The first three videos went up on 22 Dec 2026. First useful look: Sunday 3 Jan 2027.
 
 ## From research (22 Dec 2026, reports/2026-12-22_what-works.md)
@@ -13,4 +15,10 @@ Newest first. Our own numbers beat the research below as soon as there are enoug
 - Everyday, animal and body topics beat weather. Longer videos and a main video on Fridays look better.
 
 ## Trying right now
-- 3 long + 3 shorts a week, main video Friday 16:00. Judge at the end of January.
+- From 24 Dec 2026 to **Sunday 17 Jan 2027** (yes from Jonas):
+  - Most new titles and first lines are "What if..." / "What happens if...".
+  - Topics: body, animals, everyday. No new weather, light or season videos in this period (what is already planned stays).
+  - Main video on Friday 3-5 min, every scene new.
+  - Playlists named like a show. The tools cannot set this up for sure: if not possible, give Jonas the names and videos to put in.
+- **DECISION in the review on Sunday 17 Jan 2027:** compare the "What if" videos (26 Dec, 1 Jan, 8 Jan and later) with the rest, and give Jonas the numbers and one recommendation. Still almost no views: recommend a new audience, real "What if" videos for about 13+ and adults, probably on a new channel. That needs new scripts and tone; NEVER just switch off "Made for kids" on videos made for children. Do not start it without his yes.
+- 3 long + 3 shorts a week, main video Friday 16:00. Judge on 17 Jan (see above).

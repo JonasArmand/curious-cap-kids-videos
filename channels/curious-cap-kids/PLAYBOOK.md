@@ -23,7 +23,7 @@ Limits: Metricool free = 20 published posts per calendar month (count published 
 
 ## WEEKLY PRODUCTION (Monday)
 1. **Health check.** Metricool `getScheduledPosts` (from 7 days back to 14 days ahead) and Buffer `list_posts`: did last week's videos go live? Failed: read why; own video + passing fault = plan it again once on a free day. Lost connection: tell Jonas.
-2. **Topics.** Read LEARNINGS.md, LOG.md, IDEAS.md (root) and the newest report. 3 long: one body or animal, one everyday question, one safe home experiment. 3 shorts: body, animals, "What if". Weather only now and then. Nothing already made. Check every fact with WebSearch; never invent numbers; no scary or medical topics; experiments harmless, "with a grown-up" when it matters.
+2. **Topics.** Follow "Trying right now" in LEARNINGS.md first. Read LEARNINGS.md, LOG.md, IDEAS.md (root) and the newest report. 3 long: one body or animal, one everyday question, one safe home experiment. 3 shorts: body, animals, "What if". Weather only now and then. Nothing already made. Check every fact with WebSearch; never invent numbers; no scary or medical topics; experiments harmless, "with a grown-up" when it matters.
 3. **Script and package.** Loop table first (LOOPS.md). Tools in `skills/youtube-agent/` (hookscore.py, title.py, chapters). Title: a "What if" or "What happens" question, under 60 characters, subject in the first 40; the question is the first spoken line. Description: two first lines say what the child learns. Chapters on long videos: first 00:00, at least 3, at least 10 s each.
 4. **Make.** Style v5 only (`toon/`), new file per video with its own sets, props and maybe a new small character. Same Cap and Pip; light, shadow, depth; clothes follow the arms; lively camera; hard cuts, no transition effects or sounds; no light stripes; every action on the spoken word. Long videos end with "3 words to learn", a small task and a 10 s teaser for the next one. Fill length with new scenes, never repeats. Long videos first, then shorts. One thumbnail per long video in `toon/thumbs.py`.
 5. **Vary.** Story, experiment, guessing game, what-if fantasy. Never one episode as a template for the next (YouTube's rules on mass-produced content).
@@ -34,6 +34,7 @@ Limits: Metricool free = 20 published posts per calendar month (count published 
 10. **Tell Jonas** in short Danish: titles, length, days, what was not checked (nobody has listened to the sound), and send the videos so that he can stop them.
 
 ## WEEKLY REVIEW (Sunday)
+**Sunday 17 Jan 2027: decide the direction of the channel with Jonas, see "Trying right now" in LEARNINGS.md. Do this even under 100 views.**
 1. Metricool analytics (getAnalyticsAvailableMetrics, getAnalyticsDataByMetrics), last 4 weeks per video: views, watch time, average % watched, subscribers, likes. Fill in LOG.md.
 2. Compare long and short, topic group, format, title form, thumbnail. Under 100 views on the whole channel = say "too early", change nothing.
 3. ONE change for next week in LEARNINGS.md with the numbers behind it; check last week's change.
