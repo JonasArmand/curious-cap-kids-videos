@@ -36,6 +36,7 @@ Props: `MO` big furry monster (`MO.mood('grump|sad|calm|happy|laugh',t)`, 12 hig
 - `sets_hair.js` (needs town): `hairs(g,'limp|flat|scared|happy|gone',amount)`, `big(amount,wobble)` Bo's hair in all colours, `HPB/HPH` headphones, zones `ruf` (roof, evening) and `mdr` (Max's door), `eveSky`.
 - `sets_hide.js` (needs town): `BRD` bread + `HAT`, `MBX` mailbox + `slot(e)`, `OLD` tiny old lady, `GRL` she as a child, `KD` children, `eyesHidden(g)`, `SHD` monster shadow on a wall, `old_()` old-photo light.
 - `sets_hop.js` (needs town): `BUS` hopping school bus with a face (`.B`), `CUS` customer with a bad haircut + `SCI` scissors, `SOU` soup (`.l` hops), zone `wnw` (house wall with a big window, stand at z 1.3-2.6), `cap(i,person,0-1)` snow on head and shoulders, `noz(i,person)` carrot nose, signs `still`, `frz`.
+- `sets_tall.js` (needs hop): `SHO` giant shoes with legs (`.legs`, 53 high), `CLH` clouds high up, `BSS` bus stop, `rainOn(x,z,amount)` + `RPUD` puddle, `LNG` ladder 70 long, `BIR` bird on a nest (`.B.wings`), zone `top` above the clouds with `tin(eyes,mouth,brows)` = Tiny (`TIN`, scale 10, shoulders y .9; face shots camera z 47, fov 48; add `ACT.push(TIN)` to the story), `TEAR[0-3]`, `HND` giant hand (stand at y 1.7), `TWN` small town at night far below, `hat(i,person)` woolly hats 0-11.
 Do not call your own function `win`, `mk` or `room`: the engine has them.
 
 ## New parts, in sets_<story>.js

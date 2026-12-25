@@ -8,6 +8,7 @@ Newest first. Only things with numbers or with Jonas' own words behind them. One
 - 22 Dec 2026: more like the big "In this town" channels: new furnished places all the time, strange rule in everyday life, one huge funny thing.
 
 ## From the numbers
+- 25 Dec 2026 (early, one post): the_present 266 views, 5 likes, 1 comment, watched 6.6 s of 80 s on average. So most people leave in the first 7 seconds. look_up was written for that: a giant thing in the first frame and a new picture about every second.
 - None yet. First Bo post through Buffer: 23 Dec 2026 17:00. First useful look: Sunday 3 Jan 2027.
 
 ## Trying right now

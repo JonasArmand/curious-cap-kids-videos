@@ -12,6 +12,7 @@ On 23 Dec 2026 all 1,186 skills in JonasArmand/claude-skills were sorted by name
 | youtube-agent | hooks, titles, chapters, SEO, retention | Curious Cap Kids, steps 3 and review |
 | tiktok-strategist, social | one format until it works, how to read the numbers | weekly review |
 | humanizer | captions and descriptions without AI phrases | captions, titles, descriptions |
+| animation-principles, motion-art-direction, motion-doctrine (24-25 Dec 2026) | one hero per shot, reaction on the same frame as its cause, 0.3-0.7 s still before the big moment, one wow per video, camera travels with a purpose instead of things wobbling | first used in Bo `look_up` |
 
 Looked at and left out: lemo-opuscar, style-sampling, vintage-dossier (other styles; Jonas has chosen his), the avatars in blocky-3d-story-video (the proportions of another company's game), agnes-video (needs its own AI video service), premiere-pro-mcp (needs Jonas' computer), all advertising skills (paid). When a new video, story, sound or 3D skill turns up in the repo, the weekly review reads it and adds a line here if it makes the videos better.
 

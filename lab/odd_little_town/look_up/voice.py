@@ -1,0 +1,31 @@
+import sys,os,json; R=os.environ['CCK_REPO']; sys.path[:0]=[R+'/toon',R]; os.environ['CCK_LAND']='1'
+import build4
+L=["The new kid is so tall, we've only met his shoes.",
+"They showed up on Monday. Right next to the bus.",
+"We said hi. Nothing.",
+"Max said hi louder. Still nothing.",
+"And the shoes never moved. Not once. All week.",
+"Oh, and it kept raining. But only on the shoes.",
+"So everybody decided. The new kid is rude.",
+"Then this morning, the sign said, look up.",
+"So we looked up. We saw knees. Then clouds.",
+"So I got the longest ladder in town. And I climbed.",
+"Past the knees. Past a very surprised bird.",
+"And on top of the clouds, there was a face.",
+"He wasn't rude. He was crying.",
+"That was the rain.",
+"He said, I say hi every single day. But nobody ever looks up.",
+"And I said, we say hi every day too. To your shoes.",
+"Then I asked him. Why don't you ever move?",
+"He was quiet for a while.",
+"Then he said, you're all so small. What if I step on somebody?",
+"He had been standing still for a whole week. For us.",
+"So I said, okay. Then don't walk. Just put your hand down.",
+"And it came down through the clouds. Really, really slowly.",
+"Nobody wanted to go first. So Frost did.",
+"And that night, my whole town sat on his shoulders.",
+"His name is Tiny, by the way.",
+"Now we all look up and say hi. Every morning.",
+"And when he waves back, we lose our hats."]
+v,st,en,cp,tot=build4.speak4([('n',x) for x in L],{'n':('am_puck',1.12,(1,1,1))},'v.wav',lead=.12,gap=.2,tail=1.9,extra={0:.2,2:.15,3:.2,4:.2,5:.2,6:.25,7:.25,8:.4,10:.35,11:.8,12:.4,13:.5,14:.5,15:.6,16:.4,17:.9,18:.6,19:.6,20:.25,21:.5,22:.6,23:1.4,24:.4,25:.25})
+json.dump(dict(S=st,E=en,W=[(a,b,g[h]) for a,b,g,h,_ in cp],T=tot),open('t.json','w')); print([round(x,2) for x in st],round(tot,2))
