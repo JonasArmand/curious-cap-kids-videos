@@ -65,3 +65,8 @@ Bo needs his own YouTube channel, not Curious Cap Kids: that one is "made for ki
 
 ## What you cannot do (say so if asked)
 Read or answer TikTok comments through Buffer, change the profile, use TikTok's own music, listen to the sound.
+
+## Notes from runs
+- Upload (25 Dec 2026): `upload_client_file` does not work in the cloud run; `upload_asset` with `file` {name,size} and one curl PUT does. No GitHub detour needed.
+- check_video FAIL only on max volume: AAC overshoot. Lay the sound on again with `-af volume=-0.7dB` and `-c:v copy`; no new render.
+- A render of 72 s takes about 30 min here (2 cores).

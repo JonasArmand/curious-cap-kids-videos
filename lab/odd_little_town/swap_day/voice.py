@@ -1,0 +1,30 @@
+import sys,os,json; R=os.environ['CCK_REPO']; sys.path[:0]=[R+'/toon',R]; os.environ['CCK_LAND']='1'
+import build4
+L=["This morning I woke up, and I was a cow.",
+"So who was being me?",
+"The sign said, swap. So everybody was somebody else.",
+"Max was the teacher. The teacher was Max.",
+"And the dog was driving the bus.",
+"But my left ear itched. So badly.",
+"And cows can't reach their ears. I tried a hoof. I tried a lamp post. I tried Leo.",
+"Then I saw me. With my hair. Chewing.",
+"So the cow got my body. And what did she do with it?",
+"She scratched people. Behind the ear. All day.",
+"And they loved it. They said, Bo, you're so nice today.",
+"Today?",
+"So I ran home to warn my mum. But it came out as moo.",
+"And then I saw them. Through the window.",
+"My mum was laughing. I hadn't made her laugh in weeks.",
+"And I thought, maybe she's a better me than me.",
+"So I went and stood in the field. In the dark. With my itchy ear.",
+"Then somebody sat down next to me. It was me.",
+"She didn't say anything. She just reached over. Left ear. The exact spot.",
+"How did she know?",
+"Because it was her ear. It had itched for years. And nobody ever noticed.",
+"She got hands for one day. And she used them on everybody else.",
+"At midnight, we swapped back.",
+"So now I go out there every morning. Left ear.",
+"Then I go home, and make my mum laugh.",
+"And yes. I still kind of like grass."]
+v,st,en,cp,tot=build4.speak4([('n',x) for x in L],{'n':('am_puck',1.12,(1,1,1))},'v.wav',lead=.12,gap=.2,tail=1.7,extra={0:.2,1:.2,4:.25,5:.2,6:.35,7:.3,9:.15,10:.1,11:.5,12:.5,13:.3,14:.6,15:.9,16:.7,17:.6,18:.7,19:.5,20:.7,21:.9,22:.5,23:.2,24:.35})
+json.dump(dict(S=st,E=en,W=[(a,b,g[h]) for a,b,g,h,_ in cp],T=tot),open('t.json','w')); print([round(x,2) for x in st],round(tot,2))
