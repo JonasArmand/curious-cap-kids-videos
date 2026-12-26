@@ -70,3 +70,6 @@ Read or answer TikTok comments through Buffer, change the profile, use TikTok's 
 - Upload (25 Dec 2026): `upload_client_file` does not work in the cloud run; `upload_asset` with `file` {name,size} and one curl PUT does. No GitHub detour needed.
 - check_video FAIL only on max volume: AAC overshoot. Lay the sound on again with `-af volume=-0.7dB` and `-c:v copy`; no new render.
 - A render of 72 s takes about 30 min here (2 cores).
+- 26 Dec 2026: Metricool has 20 of 20 posts for December, so upload nothing more there before 1 Jan (it would stop the planned Curious Cap Kids videos). In January 3 Bo videos are already planned for 1 Jan.
+- Upload the file from ~/bo/<story>/, not the copy in outputs: SendUserFile changes its size and the PUT is refused.
+- Jonas wants all videos private on TikTok and picks the day himself.

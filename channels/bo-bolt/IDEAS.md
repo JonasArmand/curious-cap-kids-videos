@@ -26,6 +26,13 @@ Every story is one day with one sign and ONE whole story of 60-90 s; the sign it
 - [ ] **Sign: ONE LOUD DAY.** (below)
 - [ ] **Sign: (nothing).** The sign stays empty and the whole town panics: nobody knows what to do with a normal day. Bo overslept.
 
+## From what people like right now (searched 26 Dec 2026; only the mood is borrowed, everything else is ours)
+- [x] **Sign: COPY BO.** (copy_bo, made for 26/27 Dec; from: copy-the-pose games, acting cool, dancing figures.) The whole town copies Bo; only Leo, the coolest, does not: he wrote the sign to get one day where nobody looks at him.
+- [x] **Sign: WHAT DAY IS IT?** (27-30 Dec: the week when nobody knows the day.) "Nobody in my town knows what day it is." School on a Sunday, breakfast at night, the teacher sings happy birthday to everybody just in case. Bo finds one person who knows exactly: somebody who is counting the days until a visit. Twist: it was yesterday, and nobody came; so the town decides that today is yesterday.
+- [x] **Sign: DO NOT REACT.** (From: acting as if nothing touches you.) "Today nobody in my town is allowed to be surprised." A whale lands on the square; everybody says: nice. Max wins the race of his life; nobody claps. Hard moment: Mia shows the thing she has built for a year, and everybody says: okay. Twist: Bo claps first.
+- [x] **Sign: SHOW THE WHOLE YEAR.** (31 Dec or 1-2 Jan; from: I got nothing done this year.) "Today a screen over your head shows your whole year. Mine is empty." Everybody shows off. Twist: Bo's screen is not empty, it plays in other people's screens: he is in the back of every good thing.
+- [ ] **Sign: GIVE IT BACK.** (after Christmas) "Today every present in my town walks home to the one who gave it." One jumper will not leave.
+
 ## More material: turn each into a day with a sign
 ### New kid in town
 - [ ] **The snowman at school** (keep apart from the snowman in HOP; use one of them). "The new kid in my class is a snowman. And nobody wants to be the one to say it." He drinks ice cubes, sits by the window, Leo lends him the shades. Then the heater goes on and he gets shorter. Without a word, everybody opens a window; the whole class sits blue in hats and blankets. Twist: covered in snow they all look like him: "Finally, kids like me." Last: "We have not told him about spring." New: snowman (melts in steps), snowy classroom, snowy street.
