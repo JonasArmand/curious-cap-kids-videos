@@ -7,6 +7,8 @@ Newest first. Our own numbers beat the research below as soon as there are enoug
 - 22 Dec 2026: open and close loops in every script. No title card, no transition effects or sounds. Style v5 made with Opus is the level.
 
 ## From the numbers
+- 27 Dec 2026 (first review): about 2-5 views on the whole channel in the first 5 days (Metricool 2, Buffer shorts 5), 0 net subscribers, 1 reaction. Far under 100 views: TOO EARLY to conclude. Nothing won or lost; no "What if" video is live yet (first: 26 Dec short, 1 Jan long).
+- ONE change for next week (27 Dec): no change to topics or titles. Only the measuring: Metricool gives no per-video numbers, so next Sunday read shorts with Buffer list_posts (includeMetrics) and ask Jonas for one YouTube Studio screenshot of the long videos (views, average % watched).
 - 24 Dec 2026, 01:14: 0 views on all 5 videos in Buffer (the oldest under 2 days old, numbers may lag; Metricool had none yet). Too early to judge the videos.
 - None yet. The first three videos went up on 22 Dec 2026. First useful look: Sunday 3 Jan 2027.
 
