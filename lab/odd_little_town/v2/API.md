@@ -52,7 +52,7 @@ Line 1 of story.js: `// sets: button sign town hair hop swap copy day shade real
 - `door3(color,open 0-1,boxes)` instead of `door()`: a real doorway. Somebody INSIDE the house stands at z -2.75 (y .3); in front of it z > 1. Never between z -2 and 1 next to the open door. Eyes behind the glass of a shut door: y 1.05.
 - Shadow people (SHADES) are flat 2D silhouettes that turn to the camera; everything else is 3D. Set rotation as usual.
 - Everybody wears real 3D clothes with cloth (wear()), blockier bodies, coloured eyes. No Roblox names, logos or avatars.
-- Captions are white, one word, small letters. Render: about 1.4-2 s a frame.
+- Captions are white, one word, small letters. Render: 143 s of video took 53 min. The file gets over 95 MB: join with `-b:v 4800k -maxrate 9000k -bufsize 12000k` and `volume=-1.0dB`.
 - `house(W,S,F,{w,n,wall:'brick|brickw|stone|plaster|timber',roof:'eave|gable|step',shop:0-7|null})`, `tree fir bench bike crate barrel streetLamp`: W all year, S winter, F summer; see the square in sets_real.js.
 
 ## New parts, in sets_<story>.js
