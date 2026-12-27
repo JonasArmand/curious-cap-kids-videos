@@ -45,6 +45,16 @@ Props: `MO` big furry monster (`MO.mood('grump|sad|calm|happy|laugh',t)`, 12 hig
 - Portrait is narrow: at fov 46 the picture is .48 x distance wide. Two people side by side need camera distance 13-14, three need 16. In `cls` leave out the children on the right or they hide the teacher.
 Do not call your own function `win`, `mk` or `room`: the engine has them.
 
+## The look since 27 Dec 2026 (Jonas asked for it: use it in EVERY new video)
+Line 1 of story.js: `// sets: button sign town hair hop swap copy day shade real` (more sets go before `real`; `real` is always LAST and needs all of these). It gives:
+- A real old town in zones city, plz, mdr, stp, hom: cobbles, brick, stone, timber, tiled roofs, lanterns, shops, light strings, church. Photo-scanned CC0 materials in `mat/`. Winter when `snow()` is on or `window.WINTER=1`, otherwise summer.
+- `mood('day'|'dusk'|'night'|'dark', strength, {lit:0,glow:0,pool:0,hall:.1})` in the shot, AFTER night()/eve()/cityN(). Reset it first in render: see the end of shadow_home/story.js. day -> dusk -> night follows the story. The braces = power cut.
+- `door3(color,open 0-1,boxes)` instead of `door()`: a real doorway. Somebody INSIDE the house stands at z -2.75 (y .3); in front of it z > 1. Never between z -2 and 1 next to the open door. Eyes behind the glass of a shut door: y 1.05.
+- Shadow people (SHADES) are flat 2D silhouettes that turn to the camera; everything else is 3D. Set rotation as usual.
+- Everybody wears real 3D clothes with cloth (wear()), blockier bodies, coloured eyes. No Roblox names, logos or avatars.
+- Captions are white, one word, small letters. Render: about 1.4-2 s a frame.
+- `house(W,S,F,{w,n,wall:'brick|brickw|stone|plaster|timber',roof:'eave|gable|step',shop:0-7|null})`, `tree fir bench bike crate barrel streetLamp`: W all year, S winter, F summer; see the square in sets_real.js.
+
 ## New parts, in sets_<story>.js
 `const SNOW=zone(); ... ZONE.snow=SNOW; WD=sc;` a place. `room(w,d,h,wallMat,floorMat)`, `win(x,y,z,w,h)`, `chair(x,z,color)`, `plant(x,z,s)`. Light of a place: `ZLIT.snow={inn:0,hemi:2,sun:1.6,col:0xdfeaff}` (inn 1 = room).
 A prop: `const THING=new THREE.Group();sc.add(THING); mesh(geometry,color or material,x,y,z,THING); PROPS.push(THING);` For something that acts, give it `.B` (body) and `.H` (head) so take and hop work.

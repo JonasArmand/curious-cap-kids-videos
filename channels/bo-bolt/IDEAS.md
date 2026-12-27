@@ -27,7 +27,8 @@ Every story is one day with one sign and ONE whole story of 60-90 s; the sign it
 - [ ] **Sign: (nothing).** The sign stays empty and the whole town panics: nobody knows what to do with a normal day. Bo overslept.
 
 ## World recipe: titles offered to Jonas on 27 Dec 2026 (one rule, one emoji)
-- [ ] Be Home Before Your Shadow 🌙 (script in lab/odd_little_town/shadow_home, waits for his yes)
+- [x] Be Home Before Your Shadow 🌙 (approved by Jonas, story in lab/odd_little_town/shadow_home)
+Scripts ready that Jonas likes, in channels/bo-bolt/scripts/: snow_remembers, sea_school, lie_flower, lend_name. Make these before inventing new ones.
 - [ ] Don't Wake The Stairs 🪜 | stairs sleep at night and move when they dream; Bo sleepwalks
 - [ ] Every House Has One Secret Guest 🚪 | nobody has met theirs; Bo leaves food in the wrong place
 - [ ] The Sea Comes To School 🌊 | once a year the sea sits in class; Bo is the only one who cannot swim
