@@ -26,10 +26,23 @@ A big sign with a clock stands on the square. Every morning at seven it turns, a
 - The caption may ask: what should the sign say tomorrow? Good answers go into IDEAS.md when Jonas passes them on.
 - The older series (weird rules, Mia's bad ideas, fell from the sky, new kid, do not press) are kinds of days now: use them for variety, not on fixed weekdays. Never the same kind two days in a row.
 
+## THE WORLD RECIPE (Jonas, 27 Dec 2026: use this from now on; it goes before older rules about length and form)
+From the TikTok tutorial by @howtocreate23 (seen through vidIQ). It analyses a YouTube channel (his numbers, not checked, and YouTube, not TikTok). The skill he uses is `blocky-3d-story-video` in JonasArmand/claude-skills; story rules: `references/title-script-style.md`.
+1. One strange rule for a whole world, said in the first sentence. Ours opens "In my town, ..." (Bo's own account), then "You see, ..." with 2-3 tiny examples, then "And there's only one rule.", then one odd detail.
+2. 370-435 words, about 2 minutes. Bo has the worst version of the rule, and that is what saves everybody. Turn at 34-43 %, the strong ones fail first, the twist explains the rule in a new way, a "Now ..." ending, last line a short joke that points back.
+3. Title: 3-6 words, the rule or a warning, exactly ONE emoji at the end.
+4. A new shot on almost every sentence: 70-90 shots in 2 minutes.
+5. Order: 10 titles -> Jonas picks -> script -> he approves -> voice -> cast and one picture per shot -> look and fix -> render.
+6. Voice: he uses ElevenLabs with Auto-tag. Jonas makes that file and sends it. No file = our own free voice (am_puck).
+Kept as ours: our figures, sets and drawn faces, no Roblox names, avatars or tags; free tools; private upload, Jonas publishes with the AI label.
+The town sign may be used (1-2 s) but is no longer needed in every story.
+In the daily run nobody can answer: pick the title and script yourself, use our own voice. `shadow_home` (Be Home Before Your Shadow) waits for Jonas' yes: do not make it in the daily run.
+Test: compare average watch time and views of the first 5 against the older Bo videos (the_present: 5.5 s of 80 s). Longer is only better if people stay: if they do not, tell him.
+
 ## DAILY RUN (weekdays)
 1. **Health check.** Buffer `list_posts` (status error, sent, scheduled). Did the last post go out? If it has status `error`: read why, and if it is only a passing fault, schedule the same asset again for the next free day at 12:00, once. A lost connection: tell Jonas to reconnect. LOG.md says which day the next video is for (private uploads do not go live by themselves).
 2. **Pick the story.** Read LEARNINGS.md and LOG.md. Take the next sign from the top of IDEAS.md (dated ones on their date), or a better new one. It must differ from the last 5 posts in opening line, build-up and ending.
-3. **Script** (60-90 s, about 180-260 words, as described in "The town sign"). First line max 12 words: the strange thing itself, no greeting. New picture or new fact every 1-3 s. One problem that grows scene by scene, stakes grow, twist, kind and funny last line that leads back to the start. Think of three twists and take the best. Would a 14-year-old send it to a friend? If not, rewrite. Then `python3 channels/tools/bo_script_check.py voice.py` and look at every CHECK.
+3. **Script** (THE WORLD RECIPE: about 2 min, 370-435 words). First line max 12 words: the strange thing itself, no greeting. New picture or new fact every 1-3 s. One problem that grows scene by scene, stakes grow, twist, kind and funny last line that leads back to the start. Think of three twists and take the best. Would a 14-year-old send it to a friend? If not, rewrite. Then `python3 channels/tools/bo_script_check.py voice.py` and look at every CHECK.
 4. **Build.** `bash channels/tools/bo_new.sh <story>` makes the working folder with a small template. Write `voice.py` (the lines), `story.js` (one short function per shot), `audio.py` (cues) and 2-3 new places, creatures or big props in `sets_<story>.js`; all as in API.md. Main cast keeps its looks. Bo talks to the camera in 2-4 shots. Use `take()`, `hop()` and `burst()` for reactions and hits. The finished look (soft background, crease shadows, rim light, glow) and the sound mix come by themselves.
 5. **Look.** `bash channels/tools/bo_stills.sh`, then see every shot at readable size: no cropped heads, nothing passing through anything, nothing important behind text, hair or posts, clean faces, the action happens on the spoken word. Fix and look again. First shot: understandable without sound in one second. Then the ten questions in QUALITY.md.
 6. **Render** in the background: `bash channels/tools/bo_render.sh`. It ends with `check_video.py`. Look at /tmp/check.jpg too. FAIL or an ugly shot = fix it. Cannot be fixed today = no video today; tell Jonas why. Never publish something weak to keep the rhythm.

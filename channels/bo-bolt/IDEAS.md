@@ -26,6 +26,18 @@ Every story is one day with one sign and ONE whole story of 60-90 s; the sign it
 - [ ] **Sign: ONE LOUD DAY.** (below)
 - [ ] **Sign: (nothing).** The sign stays empty and the whole town panics: nobody knows what to do with a normal day. Bo overslept.
 
+## World recipe: titles offered to Jonas on 27 Dec 2026 (one rule, one emoji)
+- [ ] Be Home Before Your Shadow 🌙 (script in lab/odd_little_town/shadow_home, waits for his yes)
+- [ ] Don't Wake The Stairs 🪜 | stairs sleep at night and move when they dream; Bo sleepwalks
+- [ ] Every House Has One Secret Guest 🚪 | nobody has met theirs; Bo leaves food in the wrong place
+- [ ] The Sea Comes To School 🌊 | once a year the sea sits in class; Bo is the only one who cannot swim
+- [ ] Don't Lend Your Name ✋ | who borrows your name is you for a day; nobody wants Bo's, it is two letters
+- [ ] Umbrellas Choose Their Owner ☂️ | Bo's has a hole
+- [ ] The Last Bus Goes Up 🚌 | it drives into the sky at midnight; Bo always misses it
+- [ ] Don't Feed The Statue 🗿 | Bo's hands always drop crumbs
+- [ ] Every Lie Grows A Flower 🌼 | Bo's garden is empty, except one
+- [ ] Snow Remembers Everything ❄️ | snow shows last year's footprints; one pair stops at Bo's door
+
 ## From what people like right now (searched 26 Dec 2026; only the mood is borrowed, everything else is ours)
 - [x] **Sign: COPY BO.** (copy_bo, made for 26/27 Dec; from: copy-the-pose games, acting cool, dancing figures.) The whole town copies Bo; only Leo, the coolest, does not: he wrote the sign to get one day where nobody looks at him.
 - [x] **Sign: WHAT DAY IS IT?** (27-30 Dec: the week when nobody knows the day.) "Nobody in my town knows what day it is." School on a Sunday, breakfast at night, the teacher sings happy birthday to everybody just in case. Bo finds one person who knows exactly: somebody who is counting the days until a visit. Twist: it was yesterday, and nobody came; so the town decides that today is yesterday.
