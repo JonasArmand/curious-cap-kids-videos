@@ -2,6 +2,7 @@
 Newest first. Our own numbers beat the research below as soon as there are enough of them.
 
 ## From Jonas
+- 28 Dec 2026: STOP. Make no more videos for Curious Cap Kids (long, shorts or compilation) until Jonas says "start igen". The Monday production task is turned off.
 - 24 Dec 2026: Jonas said yes to the plan under "Trying right now", because the channel has almost no views.
 - 23 Dec 2026: this channel is YouTube only and is run on its own.
 - 22 Dec 2026: open and close loops in every script. No title card, no transition effects or sounds. Style v5 made with Opus is the level.
