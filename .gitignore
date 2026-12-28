@@ -11,3 +11,7 @@ backgrounds/
 *.tmp.mp4
 sink_or_float.mp4
 drippy_the_raindrop.mp4
+# shorts are not kept as mp4 (PLAYBOOK step 8): they live in Buffer
+videos/what_if_you_slept_like_a_dolphin_v7.mp4
+videos/what_happens_when_you_hiccup_v7.mp4
+videos/what_if_you_had_a_tail_v7.mp4
