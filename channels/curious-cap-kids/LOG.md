@@ -17,6 +17,15 @@ Status: scheduled / live / failed. Numbers are filled in by the weekly review.
 | 2026-12-29 11:00 | Why Do We Yawn? 🥱 #Shorts | short | Metricool 481197044 | scheduled | | | |
 | 2027-01-01 18:00 | What If You Were as Small as an Ant? 🐜 | long | Metricool 481255299 | scheduled | | | |
 | 2027-01-08 16:00 | What Happens If You Swallow a Seed? 🌱 | long | Metricool 482137696 | scheduled (Jonas said yes 23 Dec) | | | |
+| 2026-12-30 17:00 | What If You Slept Like a Dolphin? 🐬 #Shorts | short | Buffer 6b322022db0813d082b9c26f | scheduled | | | |
+| 2027-01-02 16:00 | What If You Never Slept? 😴 (MAIN) | long | Metricool 489551003 | scheduled | | | |
+| 2027-01-02 17:00 | What Happens When You Hiccup? 😯 #Shorts | short | Buffer 6b322022f9cc51f51ec375fa | scheduled | | | |
+| 2027-01-03 16:00 | What Happens If You Drop Raisins Into Fizzy Water? 🫧 | long | Metricool 489551042 | scheduled | | | |
+| 2027-01-03 17:00 | What If You Had a Tail? 🐒 #Shorts | short | Buffer 6b32202271989f398808197c | scheduled | | | |
+| 2027-01-04 16:00 | What Happens When Popcorn Pops? 🍿 | long | Metricool 489551120 | scheduled | | | |
+
+Why not Tue 29 / Thu 31 Dec: December already has 20 posts in Metricool (12 YouTube + 8 TikTok, published and planned), and Fri 1 Jan has the ant video. So the long ones start on 2 Jan. January in Metricool after this run: 8 (3 TikTok, 5 YouTube).
+Not checked in the 28 Dec videos: nobody has listened to the sound (voices, the word "hic", the mix).
 
 ## Finished, not scheduled
 - Nothing at the moment.
