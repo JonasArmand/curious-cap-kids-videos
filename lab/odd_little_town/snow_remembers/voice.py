@@ -1,0 +1,14 @@
+import sys,os,json; R=os.environ['CCK_REPO']; sys.path[:0]=[R+'/toon',R]; os.environ['CCK_LAND']='1'
+import build4
+L=["In my town, the snow remembers everything.", "Except me.", "You see, when the first snow falls, last year's footprints come back.", "The dog's go around the same tree ninety times.", "Zoe's go to the bakery, and back, and to the bakery.", "The teacher's go to school, stop, and run home again.",
+"And you must never step in somebody's old footprints.", "Because then your feet want to go where they went.", "But one thing, nobody can explain.", "Every winter, one pair of footprints comes to my house.", "They walk right up to my door, and they stop.", "And then they turn around.", "Nobody ever knocked.",
+"I'm Bo.", "I don't go out in the snow.", "It gets in my socks, and it stays there.", "So my footprints never come back, because I never made any.", "Max calls me Ghost.", "And it stuck.", "My grandma just looks at the footprints and smiles.", "She says, somebody walked a long way not to knock.",
+"Then came the biggest snow we ever had.", "It fell all day, and it fell sideways.", "And at dinner time, the phone rang in every house.", "Max hadn't come home.", "The whole town went out with lamps.", "The fire truck got stuck at the corner.", "Leo looked in all the cool places.", "The dog went around the tree.", "And every new footprint was gone in a minute.",
+"I stood in my doorway, in my socks.", "And there they were.", "The old ones, coming up to my door, just like every year.", "Small boots, one heel dragging a little.", "I knew that heel.", "I had been late for school behind it for six years.", "That was no stranger.", "That was Max.", "And the snow remembered where he came from.",
+"So I did the thing you should never do.", "I put my foot in the first one.", "And my feet started walking.", "Past the school.", "Past the last lamp.", "Up, up, up the hill, with snow in both my socks.", "And there was a little house made of snow.", "And there was Max, inside, with a sore foot and a very small lamp.", "And there were two sleds.",
+"I said, why two?", "And he looked at his boots.", "He said, there's always two.", "I just never dared to knock.", "So I pulled him home.", "He steered.", "Badly.",
+"Now it's winter again, and the first snow fell last night.", "And there are two pairs of footprints, all the way up the hill, side by side.", "Nobody calls me Ghost anymore.", "But we did stop at the bakery first.", "Twice."]
+X={0:.1,1:.3,11:.1,12:.4,18:.15,20:.35,23:.1,24:.5,29:.25,31:.2,34:.1,37:.35,38:.2,40:.15,44:.1,45:.15,46:.1,47:.35,48:.3,49:.35,50:.3,51:.6,53:.12,54:.3,56:.2,57:.2,58:.25}
+X[23]=.25
+v,st,en,cp,tot=build4.speak4([('n',x) for x in L],{'n':('am_puck',1.03,(1,1,1))},'v.wav',lead=.12,gap=.13,tail=1.7,extra=X)
+json.dump(dict(S=st,E=en,W=[(a,b,g[h]) for a,b,g,h,_ in cp],T=tot),open('t.json','w')); print(len(L),round(tot,2),[(i,round(x,1)) for i,x in enumerate(st)])

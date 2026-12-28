@@ -18,11 +18,12 @@ Status: scheduled / live / failed / skipped (why). Numbers are filled in by the 
 | 29 Dec 2026 17:00 | Hop, or freeze: who wrote it (hop_freeze) | the town sign | Remember when my whole town had to hop? | 82 s | 6b2c03599bb41d32ab4695c1 (draft, do not post) | private on TikTok 25 Dec via Metricool; Jonas publishes | | | | |
 | 30 Dec 2026 17:00 | Look up: the very tall kid (look_up) | the town sign | The new kid is so tall, we've only met his shoes. | 74 s | 6b2dbda42b0a8710749db6c6 (draft, do not post) | live, public 25 Dec 23:52 by Jonas (planned day dropped) | 294 | 15.5 | 21 % | 0 |
 | 31 Dec 2026 17:00 | Swap: today I am a cow (swap_day) | the town sign | This morning I woke up, and I was a cow. | 72 s | 6b2dfffd6a8dfd2bf7a43d84 (draft, do not post) | live, public 25 Dec 23:54 by Jonas (planned day dropped) | 272 | 11.3 | 16 % | 0 |
+| 1 Jan 2027 17:00 | Snow Remembers Everything ❄️ (snow_remembers) | world recipe | In my town, the snow remembers everything. Except me. | 117 s | 6b31fcaed04507edc8cc107e (draft; Metricool full in Dec, 20 of 20) | not on TikTok yet; Jonas publishes | | | | |
 
 Numbers read 27 Dec 2026 (Buffer 16:19 Danish time; shadow_home and the check of all views from Metricool in the evening). Watched % = average seconds / length. * = one view, says nothing. Likes: laugh 5, the_present 11 (+1 comment), hair_truth 15, hide_seek 13, look_up 3, swap_day 1, shadow_home 16. Followers: 0 in Metricool (26 Dec).
 Not seen as public on 27 Dec: hop_freeze, copy_bo, rabbit, no_react, what_day, my_year (six finished videos).
 
-Made in advance (27 Dec): hide_seek, look_up and swap_day are already public, so 28-31 Dec is covered by the six finished videos above; Jonas picks which. The daily run makes the next new video for Fri 1 Jan. hair_truth (25 Dec) was still a draft on 25 Dec 06:35. Nobody has listened to the sound of these.
+Made in advance (27 Dec): hide_seek, look_up and swap_day are already public, so 28-31 Dec is covered by the six finished videos above; Jonas picks which. The daily run of 28 Dec made snow_remembers for Fri 1 Jan; the next new one is for Mon 4 Jan. hair_truth (25 Dec) was still a draft on 25 Dec 06:35. Nobody has listened to the sound of these.
 
 On another account: Eggs from monsters (57 s, pilot, 22 Dec 2026) is on @odd.little.town6, posted by Jonas. It is not on this channel: do not count it here. That account is not connected to Buffer or Metricool.
 Not posted: Hats grow out of your head (33 s, old engine). Do not use: it does not have Bo's new look.

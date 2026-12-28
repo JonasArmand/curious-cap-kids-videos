@@ -86,3 +86,4 @@ Read or answer TikTok comments through Buffer, change the profile, use TikTok's 
 - 26 Dec 2026: Metricool has 20 of 20 posts for December, so upload nothing more there before 1 Jan (it would stop the planned Curious Cap Kids videos). In January 3 Bo videos are already planned for 1 Jan.
 - Upload the file from ~/bo/<story>/, not the copy in outputs: SendUserFile changes its size and the PUT is refused.
 - Jonas wants all videos private on TikTok and picks the day himself.
+- 28 Dec 2026: 117 s of video took 45 min to render; the file was over 95 MB, so `ffmpeg -b:v 5600k -maxrate 9000k -bufsize 12000k -af volume=-0.7dB` gave 86 MB and PASS. `rope()` only works in the city zone, use `rope2(i,a,b)` elsewhere.

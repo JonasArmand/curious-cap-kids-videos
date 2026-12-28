@@ -32,7 +32,7 @@ New on 27 Dec 2026, all with Bo as the exception in the opening (see LEARNINGS, 
 
 ## World recipe: titles offered to Jonas on 27 Dec 2026 (one rule, one emoji)
 - [x] Be Home Before Your Shadow 🌙 (approved by Jonas, story in lab/odd_little_town/shadow_home)
-Scripts ready that Jonas likes, in channels/bo-bolt/scripts/: snow_remembers, sea_school, lie_flower, lend_name. Make these before inventing new ones.
+Scripts ready that Jonas likes, in channels/bo-bolt/scripts/: (snow_remembers made 28 Dec) sea_school, lie_flower, lend_name. Make these before inventing new ones.
 - [ ] Don't Wake The Stairs 🪜 | stairs sleep at night and move when they dream; Bo sleepwalks
 - [ ] Every House Has One Secret Guest 🚪 | nobody has met theirs; Bo leaves food in the wrong place
 - [ ] The Sea Comes To School 🌊 | once a year the sea sits in class; Bo is the only one who cannot swim
@@ -41,7 +41,7 @@ Scripts ready that Jonas likes, in channels/bo-bolt/scripts/: snow_remembers, se
 - [ ] The Last Bus Goes Up 🚌 | it drives into the sky at midnight; Bo always misses it
 - [ ] Don't Feed The Statue 🗿 | Bo's hands always drop crumbs
 - [ ] Every Lie Grows A Flower 🌼 | Bo's garden is empty, except one
-- [ ] Snow Remembers Everything ❄️ | snow shows last year's footprints; one pair stops at Bo's door
+- [x] (made 28 Dec) Snow Remembers Everything ❄️ | snow shows last year's footprints; one pair stops at Bo's door
 
 ## From what people like right now (searched 26 Dec 2026; only the mood is borrowed, everything else is ours)
 - [x] **Sign: COPY BO.** (copy_bo, made for 26/27 Dec; from: copy-the-pose games, acting cool, dancing figures.) The whole town copies Bo; only Leo, the coolest, does not: he wrote the sign to get one day where nobody looks at him.
