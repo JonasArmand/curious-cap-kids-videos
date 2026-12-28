@@ -56,3 +56,21 @@ def d(c):
     for e in(-1,1): c.save(); c.translate(X+e*112*K,Y-440*K); c.rotate(e*(1.5 if e<0 else .8)); PS.sprout(c,0,0,1.45,1,T+e); c.restore()
     boy(c,X,Y,K,T,((22,8),(22,8)),.75,(-.8,.35)); PS.seed(c,430,760,1.75,T,-.12)
 f=put(f,d,((.55,.85,1.),-6,3)); f=words(f,[('TREE IN',470,125,165,WH,-.03),('MY TUMMY?',510,285,140,YL,-.03)]); save(f,'seed')
+# 7 never slept
+if not ONLY or 'never_slept' in ONLY:
+    import props_night as PN
+    f=plate(PN.BEDR,Cam(960,540,1.2),.6); f=glow(f,1330,560,900,(150,200,255),.40)
+    def d(c): boy(c,1330,1420,1.85,T,((108,150),(22,8)),0,(-.5,.1),eyes='tired',frown=True); PN.sock(c,1330,1420,1.85,T); PN.clock(c,430,700,1.75,3)
+    f=put(f,d,((1,.8,.6),-6,3)); f=words(f,[('NEVER',420,130,185,WH,-.03),('SLEPT?',430,300,185,YL,-.03)]); save(f,'never_slept')
+# 8 dancing raisins
+if not ONLY or 'raisins' in ONLY:
+    import raisin_props as RP
+    f=plate(RP.UND,Cam(960,540,1.05),.3); f=glow(f,1330,560,1000,(255,230,170),.4)
+    def d(c): RP.rising(c,T,16,3); RP.raisin(c,1330,640,4.0,T,1,1,(-.4,.1),'wow',-.12); boy(c,340,1420,1.55,T,((22,8),(108,150)),.95,(.95,-.2),eyes='wide')
+    f=put(f,d); f=words(f,[('RAISINS CAN',560,120,150,WH,-.02),('DANCE?',500,290,190,YL,-.03)]); save(f,'raisins')
+# 9 popcorn
+if not ONLY or 'popcorn' in ONLY:
+    import corn_props as CO
+    f=plate(CO.TEAL,Cam(960,540,1.05),.3); f=glow(f,1330,600,1000,(170,240,255),.5)
+    def d(c): CO.burst(c,1290,640,.2,0,900,18); CO.kernel(c,480,740,2.5,T,(.8,-.1),'wow',.9,-.08); CO.fluff(c,1290,650,3.3,T,(-.5,0),'happy',sd=1)
+    f=put(f,d); f=words(f,[('WHY DOES',500,130,150,WH,-.03),('IT POP?',500,290,185,YL,-.03)]); save(f,'popcorn')

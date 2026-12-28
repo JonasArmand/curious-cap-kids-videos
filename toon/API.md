@@ -1,6 +1,10 @@
 # Cap and Pip engine in one page. READ THIS FIRST INSTEAD OF ALL THE CODE (toon/ is 150 kB)
 Then read ONE example that is closest to the new video, not all: `ant.py` (best and newest: long, what-if, `@shot`), `seed.py` (journey through the body), `sinkfloat.py` (guessing game), `day_night.py` (experiment, globe), `drippy.py` (own character), `short_purr.py` or `short_sneeze.py` (short). Open engine lines only when needed (grep).
 
+## Quickest way (28 Dec 2026)
+`toon/shots.py` holds the helpers (`C P labs @shot load run cam`-ready); examples `popcorn.py`, `dancing_raisins.py`, `never_slept.py`, short `short_tail.py` (CCK_V=1 first). `python3 toon/<x>.py auto /tmp/a.jpg [times]` = the ONE contact sheet, every shot, time on each. `channels/tools/cck_package.py meta.json` writes scripts/*.md and descriptions with true chapter times.
+Eyes: `eyes='tired'|'one'`, `frown=True` on boy. In shorts the caption sits at world y 815-885: keep faces and key props off it. Always look at the finished file too: the render runs in other processes than the sheet.
+
 ## A video file
 `import ep` things come through the example's first lines (`from ep import *`, `import props, sets`). `L=[('cap',"..."),('pip',"...")]`; `ep.load(name,L,lead=.35,extra={line:seconds})`; `S,E,TOTAL`. `W_(line,'WORD',nth)` = time of a word, `cut(line)` = cut just before a line.
 Long: copy the helpers from ant.py (`C`, `P`, `labs`, `@shot(time) def name(t,i,a,b)`), one function per shot, returns the picture. Short: `CCK_V=1` at the top, scenes `s0..sn`, `ep.main([(time,fn),...],SFX,bright=(...))`.

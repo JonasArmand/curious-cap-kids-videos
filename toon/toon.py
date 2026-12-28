@@ -75,7 +75,7 @@ def poses(t,keys):
         if t<=t0: break
         k=back((t-t0)/.42,1.4); q=POSE[n]; P=[[lerp(P[i][j],q[i][j],k) for j in(0,1)] for i in(0,1)]
     return P
-def boy(c,x,y,k,t,arms,mouth=0.,look=(0,0),d=1,talk=0.,walk=None,look2=CAPC,shadow=.35,tilt=0.,hop=0.,helmet=False,float_=False,sh_dx=0.,eyes='auto'):
+def boy(c,x,y,k,t,arms,mouth=0.,look=(0,0),d=1,talk=0.,walk=None,look2=CAPC,shadow=.35,tilt=0.,hop=0.,helmet=False,float_=False,sh_dx=0.,eyes='auto',frown=False):
     """d=1 faces right. Arm index 0 = back/left on screen, 1 = right on screen."""
     c.save(); c.translate(x,y); c.scale(k,k)
     if shadow: 
@@ -118,11 +118,13 @@ def boy(c,x,y,k,t,arms,mouth=0.,look=(0,0),d=1,talk=0.,walk=None,look2=CAPC,shad
     blink=(t*1.0+x*.013)%3.1<.13 if eyes=='auto' else eyes=='shut'
     for s in(-1,1):
         ex,ey=s*44+fx,hy+fy
-        if blink: line(c,[(ex-13,ey),(ex+13,ey)],9,INK)
+        if blink or (eyes=='one' and s<0): line(c,[(ex-13,ey),(ex+13,ey)],9,INK)
         else: disc(c,ex,ey,14.5,INK); disc(c,ex+4+lx*2,ey-5,4.6,(1,1,1))
+        if eyes=='tired' and not blink: c.new_path(); c.rectangle(ex-21,ey-22,42,22); c.set_source_rgb(.95,.90,.90); c.fill(); line(c,[(ex-19,ey-1),(ex+19,ey-1)],7,INK); line(c,[(ex-13,ey+25),(ex+11,ey+26)],5,(.70,.62,.78))
         disc(c,s*78+fx*.7,hy+36+fy*.7,18,(1,.55,.55,.55))
     mx,my=fx,hy+50+fy
-    if mouth<.12: c.new_path(); c.arc(mx,my-24,42,.25*math.pi,.75*math.pi); c.set_line_cap(1); c.set_source_rgb(*INK); c.set_line_width(11); c.stroke()
+    if mouth<.12 and frown: c.new_path(); c.arc(mx,my+44,40,1.28*math.pi,1.72*math.pi); c.set_line_cap(1); c.set_source_rgb(*INK); c.set_line_width(11); c.stroke()
+    elif mouth<.12: c.new_path(); c.arc(mx,my-24,42,.25*math.pi,.75*math.pi); c.set_line_cap(1); c.set_source_rgb(*INK); c.set_line_width(11); c.stroke()
     else:
         mw=22+10*mouth; mh=12+36*mouth; c.new_path(); c.move_to(mx-mw,my); c.curve_to(mx-mw*.5,my-6,mx+mw*.5,my-6,mx+mw,my); c.curve_to(mx+mw,my+mh,mx-mw,my+mh,mx-mw,my); c.close_path(); p=c.copy_path(); c.set_source_rgb(.32,.05,.07); c.fill_preserve()
         c.save(); c.clip(); disc(c,mx,my+mh*.95,mw*.72,(.95,.42,.45)); c.restore(); c.new_path(); c.append_path(p); c.set_line_join(1); c.set_source_rgb(*INK); c.set_line_width(8); c.stroke()
@@ -150,7 +152,7 @@ def pip(c,x,y,k,t,mouth=0.,look=(0,0),talk=0.,shadow=None,flap=1.,rot=0.,helmet=
     c.save(); c.new_path(); c.arc(0,0,67,0,7); c.clip(); c.new_path(); c.arc(0,24,47,0,7); c.set_source(lin(0,-20,0,72,(0,(.86,.94,1)),(1,(.6,.76,.96)))); c.fill(); c.restore()
     lx,ly=look; blink=(t+1.3)%2.7<.12 if eyes=='auto' else eyes=='shut'
     for s in(-1,1):
-        if blink: line(c,[(s*26+lx*6-12,-14),(s*26+lx*6+12,-14)],7,INK)
+        if blink or (eyes=='one' and s<0): line(c,[(s*26+lx*6-12,-14),(s*26+lx*6+12,-14)],7,INK)
         else: disc(c,s*26+lx*6,-14+ly*3,16,(1,1,1),6); disc(c,s*26+lx*12,-13+ly*8,7.5,INK); disc(c,s*26+lx*12+2.5,-16+ly*8,2.6,(1,1,1))
     bx=lx*8; o=16*mouth; c.set_line_join(1)
     if o>1.5: c.new_path(); c.move_to(bx-13,14); c.line_to(bx+13,14); c.line_to(bx,20+o*1.25); c.close_path(); c.set_source_rgb(.75,.2,.12); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()

@@ -16,7 +16,7 @@ def limit(x, ceil, SR):
 def lufs(path):
     e = subprocess.run(['ffmpeg', '-hide_banner', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr.split('Summary:')[-1]
     return float(re.search(r'I:\s+(-?[\d.]+)', e)[1]), float(re.search(r'Peak:\s+(-?[\d.]+)', e)[1])
-def finish(voice, music, sfx, SR, out, music_db=-17, sfx_db=-6, duck_db=-5, target=-14.):
+def finish(voice, music, sfx, SR, out, music_db=-17, sfx_db=-6, duck_db=-5, target=-14., ceil=-1.6):
     v, m, s = (np.asarray(x, float) for x in (voice, music, sfx)); N = len(v); m, s = (np.pad(x[:N], (0, max(0, N - len(x)))) for x in (m, s))
     v = _f(v, 'highpass', 70, SR); v = v + .22 * _f(v, 'bandpass', [2500, 6000], SR, 1)                                   # clean bottom, a little more presence
     e = np.convolve(np.abs(v), np.ones(int(.05 * SR)) / int(.05 * SR), 'same'); L = level(v, SR); talk = np.clip((db_a(e) - db(L) + 26) / 10, 0, 1)
@@ -27,7 +27,7 @@ def finish(voice, music, sfx, SR, out, music_db=-17, sfx_db=-6, duck_db=-5, targ
     mid = v + m + s; x = np.stack([mid + side + es, mid - side - es]); t = tempfile.mktemp('.wav')
     x = x / np.abs(x).max() * .7
     for _ in range(3):
-        sf.write(t, x.T, SR, subtype='FLOAT'); I, _p = lufs(t); x, g = limit(x * amp(target - I), amp(-1.6), SR)
+        sf.write(t, x.T, SR, subtype='FLOAT'); I, _p = lufs(t); x, g = limit(x * amp(target - I), amp(ceil), SR)
     sf.write(out, x.T, SR, subtype='PCM_24'); I, p = lufs(out); os.remove(t)
     print(f'mix: music {db(level(m, SR) / L):+.1f} dB and effects {db(level(s, SR) / L):+.1f} dB vs voice; {I:.1f} LUFS, true peak {p:.1f} dB, limiter {g:.1f} dB, effect limiter {cut:.1f} dB')
 def db_a(x): return 20 * np.log10(np.maximum(x, 1e-9))

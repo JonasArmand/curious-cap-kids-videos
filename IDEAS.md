@@ -44,8 +44,13 @@ Kid-safe, correct facts (verify by search when unsure), no brands, real people o
 - What If You Were as Small as an Ant? (scheduled 1 Jan) / What Happens If You Swallow a Seed? (scheduled 8 Jan)
 - Reusable props: toon/props_ant.py (garden from an ant's view), toon/props_seed.py (sleeping seed, food pipe, stomach, intestine, detective hat, notebook, bird)
 
+## Made 2026-12-28 (v7, do not repeat)
+- Long: What If You Never Slept? (2 Jan) / What Happens If You Drop Raisins Into Fizzy Water? (3 Jan) / What Happens When Popcorn Pops? (4 Jan)
+- Shorts: What If You Slept Like a Dolphin? (30 Dec) / What Happens When You Hiccup? (2 Jan) / What If You Had a Tail? (3 Jan)
+- Reusable props: props_night.py (bedroom, bed, clock, sock, night crew, koala, penguin, snail), raisin_props.py (theatre, glass, raisin, balloons), corn_props.py (kitchen, pot, bowl, kernel, popcorn, steam, drop)
+
 ## Topped up 2026-12-27 (unused, not yet fact-checked: check each with WebSearch before scripting)
-- Body: What If You Never Slept? / What Happens to Food Inside You? / What Happens When You Hiccup? / Why Do We Get Goosebumps? / Why Do Fingers Go Wrinkly in the Bath?
+- Body: What Happens to Food Inside You? / Why Do We Get Goosebumps? / Why Do Fingers Go Wrinkly in the Bath?
 - Animals: Why Do Dogs Wag Their Tails? / What If Bees Disappeared? / What Happens If a Bird Never Lands? (fantasy-light) / Why Do Cats Land on Their Feet?
-- Everyday: What If the Moon Disappeared? / Why Do We Have Hiccups at Night? (merge with hiccup) / What Happens When You Flush the Toilet? / Why Does Popcorn Pop?
-- Safe home experiments (grown-up nearby): Dancing raisins / Rainbow in a glass of water / Static balloon and paper bits / Floating egg in salt water (follow-up to Sink or Float)
+- Everyday: What If the Moon Disappeared? / What Happens When You Flush the Toilet?
+- Safe home experiments (grown-up nearby): Rainbow in a glass of water / Static balloon and paper bits / Floating egg in salt water (follow-up to Sink or Float)
