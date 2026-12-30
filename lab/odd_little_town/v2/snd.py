@@ -4,7 +4,7 @@ from finish_mix import finish
 from build4 import music,ding,pop,place,SR
 from kokoro_onnx import Kokoro
 from scipy.signal import resample_poly
-v,_=sf.read('v.wav');  d=json.load(open('t.json')); S,E=d['S'],d['E']; W=lambda x,l,n=0:[a for a,b,q in d['W'] if S[l]-.01<=a<E[l] and q==x][n]
+v,VR=sf.read('v.wav'); V_=v; v=resample_poly(v,SR,VR) if VR!=SR else v;  d=json.load(open('t.json')); S,E=d['S'],d['E']; W=lambda x,l,n=0:[a for a,b,q in d['W'] if S[l]-.01<=a<E[l] and q==x][n]
 N=v.size; tt=np.arange(N)/SR; mu=music(int(d['T'])+1); m=np.zeros(N); k=min(N,mu.size); m[:k]=mu[:k]; m*=np.clip((d['T']-tt)/.6,0,1)
 env=np.convolve(np.abs(v),np.ones(int(.3*SR))/(.3*SR),'same'); mix=np.zeros(N);  # effects only; voice and music join in finish()
 g=np.random.default_rng(3)
@@ -32,4 +32,5 @@ def steps(t0,t1,r,g_=.3,lo=14):
 def alarm(T): u=np.arange(int(T*SR))/SR; return np.sign(np.sin(2*np.pi*np.where((u*5)%1<.5,880,660)*u))*.07*np.minimum(1,(T-u)/.1)
 def snorepuff(): return slide(.5,260,140)
 def hush(a,b,k): m[(tt>a)&(tt<b)]*=k          # music down (or 0 = off) between two times
-def done(): finish(v,m,mix,SR,'mix.wav')
+def done():   # a 48 kHz voice (ElevenLabs) keeps its full sound: music and effects are lifted to its rate
+    up=(lambda a: resample_poly(a,VR,SR)) if VR!=SR else (lambda a: a); finish(V_,up(m),up(mix),VR,'mix.wav')
