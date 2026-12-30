@@ -3,6 +3,7 @@ Newest first. Only things with numbers or with Jonas' own words behind them. One
 
 ## From Jonas
 - 31 Dec 2026: ALWAYS check the trends of the moment while making a video, every video, before the title and caption are fixed (free web search; vidIQ costs credits). Write what was found and what was used under "Trends seen" below.
+- 31 Dec 2026: "Grafikken er fin" about the lie_flower stills: summer cobbles, giant flowers, faces never covered, flowers in the first frame.
 - 31 Dec 2026: the voice is Anatoly from ElevenLabs. Send the request, he approves it.
 - 23 Dec 2026: "perfekt" about the finished look (soft background, crease shadows, rim light, glow) and the new way of working. Use as many of his skills as help, keep credit use low. Later the same day: Gemini dropped, see SPEND_LITTLE.md.
 - 23 Dec 2026: the red button story is "perfekt". That is the level: bright town, cool cast, jump cuts on the spoken word, short, twist, funny last line.
