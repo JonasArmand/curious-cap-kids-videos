@@ -8,6 +8,7 @@ Jonas owns this repo. Answer him in short, practical Danish. Videos are in Engli
 ## Bo Bolt, where we are (31 Dec 2026; LOG.md is newer if they differ)
 - sea_school (The Sea Comes To School): finished. Jonas says he published it on YouTube himself and will post it on TikTok himself. The video file is in Buffer (TikTok draft 6b3584ac6fcef7f14c360252, YouTube draft 6b35856a066df54c82beecf4): do not publish those drafts, it would go up twice.
 - snow_remembers: draft in Buffer for 1 Jan, Jonas publishes.
-- Next new video: for Tue 5 Jan. Scripts he likes: channels/bo-bolt/scripts/ (lie_flower, lend_name).
+- lie_flower (Every Lie Grows A Flower): made 31 Dec for Tue 5 Jan, see LOG.md for the upload. Next new video: for Wed 6 Jan. Script he likes: channels/bo-bolt/scripts/ (lend_name).
+- Check the trends of the moment for every video (LEARNINGS.md).
 - Profile picture in the new look: lab/odd_little_town/profile_2027.png.
 - A scheduled task makes the weekday video by itself: check LOG.md first, never two videos for the same day.
