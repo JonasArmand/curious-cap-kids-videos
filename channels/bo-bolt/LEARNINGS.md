@@ -2,6 +2,8 @@
 Newest first. Only things with numbers or with Jonas' own words behind them. One change at a time.
 
 ## From Jonas
+- 31 Dec 2026: ALWAYS check the trends of the moment while making a video, every video, before the title and caption are fixed (free web search; vidIQ costs credits). Write what was found and what was used under "Trends seen" below.
+- 31 Dec 2026: the voice is Anatoly from ElevenLabs. Send the request, he approves it.
 - 23 Dec 2026: "perfekt" about the finished look (soft background, crease shadows, rim light, glow) and the new way of working. Use as many of his skills as help, keep credit use low. Later the same day: Gemini dropped, see SPEND_LITTLE.md.
 - 23 Dec 2026: the red button story is "perfekt". That is the level: bright town, cool cast, jump cuts on the spoken word, short, twist, funny last line.
 - 23 Dec 2026: the characters are cool enough; do not change their looks.
@@ -30,6 +32,11 @@ Newest first. Only things with numbers or with Jonas' own words behind them. One
 - 23 Dec 2026: Jonas wants the town itself to be the story: strange days like "today we all hide" or "today we all hop or we freeze", first one video about the whole town, then one story per day. He showed @dystoriaafx (59,700 likes in a day, 3 minutes, one long mystery about a town with a rule, evening light, warm lamps). Borrowed: a town with a rule and a secret, night scenes with warm lamps. Not borrowed: the story, seekers, masks, avatars, brand tags, the gloom.
 - 23 Dec 2026: Jonas: "you may polish our figures so they are more Roblox-like". Done in engine.js: straighter, blockier bodies and arms, knitted sweaters, denim with stitches, soles, hair with strands. They stay OUR figures (big square head, own drawn faces, wild hair, headphones, lightning jackets). Never copy the avatars, faces, items, logo or name of Roblox: another company owns them, and copies can get the account struck.
 - 23 Dec 2026: "Det er super godt" about the_sign and the new figures. From the next video on: the sign only briefly, and otherwise the WHOLE story, like the story in the video he showed. So longer (60-90 s), one line of events, real feelings, a secret that is solved.
+
+## Trends seen 31 Dec 2026 (web pages, their own numbers, not checked), used for lie_flower
+- "In this town ..." is a trend itself: a cartoon voice says that nobody in town is locked in / everybody is easy, except me. virlo.ai: 14-20 Dec about 32 creators a day, 65 on 18 Dec, not in its list for this week. theinfluencerprogram.com: on its list for the week of 28 Dec ("Huss Huss Huss Locked In"). It is our own opening: the town does it, except Bo.
+- Used: title "In This Town, Every Lie Grows A Flower" instead of the "Every Lie Grows A Flower" from the script, tag #inthistown. Spoken text unchanged ("In my town").
+- Not used: "What's your wish for 2027?" (needs its own sound and footage of luxury), year recaps (too late on 5 Jan).
 
 ## Trends seen 30 Dec 2026 (web pages, their own numbers, not checked)
 - YouTube Shorts: animated stories and animated "what if" lead one weekly list of breakouts (github subuwithasuu/clipping-autopilot issue 167). One guide says 50-60 s holds best and that most people watch without sound (anijam.ai). Ours are about 2 min: compare when there are numbers.
