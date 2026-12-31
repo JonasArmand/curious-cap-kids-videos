@@ -1,7 +1,7 @@
 """Branch-independent production slot guard. No external API or paid calls.
 
 check = read only; claim = explicit atomic remote Git reservation; next = first
-free weekday (read only); held = does this story hold a claim? Claims are never
+free day, weekends too (read only); held = does this story hold a claim? Claims are never
 automatically deleted/replaced. Run from a checkout with an authorized origin.
 Date is the intended Europe/Copenhagen publication date, not render day.
 Exit 0 = ok, 3 = taken/refused, 2 = blocked (could not be checked): 2 and 3 mean stop.
@@ -64,10 +64,8 @@ def story_rows(log, slug):
     return [title for _, title in table(log) if title == slug or title.endswith(f"({slug})")]
 
 def refused(date):
-    """Weekends need Jonas' yes, and a day that is over cannot be produced for."""
+    """A day that is over cannot be produced for. Weekends count since 31 Dec 2026 (Jonas: a video every single day)."""
     n = now()
-    if date.weekday() > 4:
-        return f"{date.isoformat()} is a weekend (needs Jonas' yes)"
     if date < n.date() or (date == n.date() and n.hour >= 15):
         return f"{date.isoformat()} is over"
 

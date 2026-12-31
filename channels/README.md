@@ -15,7 +15,7 @@ Each channel is run on its own. An operator reads and writes ONLY its own folder
 | Log of posts | channels/bo-bolt/LOG.md | channels/curious-cap-kids/LOG.md |
 | Code | lab/odd_little_town/ | toon/ |
 | Publishes with | Buffer | Metricool (long), Buffer (shorts) |
-| Makes | 1 video every weekday, 17:00 | 3 long + 3 shorts a week |
+| Makes | 1 video every day, 17:00 | 3 long + 3 shorts a week |
 
 Shared: QUALITY.md (what makes a video good, from the skills), SPEND_LITTLE.md (few credits), LOOPS.md (open and close loops) and channels/tools/.
 

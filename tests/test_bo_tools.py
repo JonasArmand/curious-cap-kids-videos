@@ -28,13 +28,13 @@ class SlotTests(Remote):
         b = self.dir / "b"; git("clone", "--depth", "1", "--filter=blob:none", "--sparse", self.remote.as_uri(), str(b)); git("sparse-checkout", "set", "channels", cwd=b)
         with contextlib.redirect_stdout(io.StringIO()): self.assertEqual(slot.claim(b, dt.date(2027, 1, 6), "lend_name"), [])
         self.assertEqual(slot.held(self.a, "lend_name"), "2027-01-06"); self.assertEqual(git("status", "--porcelain", cwd=b), "")
-    def test_next_skips_taken_weekend_and_claims(self):
+    def test_next_skips_taken_and_claims_but_not_weekends(self):
         self.assertEqual(slot.next_free(self.a), dt.date(2026, 12, 31))
         with mock.patch.dict(os.environ, BO_NOW="2027-01-02T05:41:00"):
-            self.assertEqual(slot.next_free(self.a), dt.date(2027, 1, 4)); self.claim("2027-01-04", "one"); self.assertEqual(slot.next_free(self.a), dt.date(2027, 1, 6))
-    def test_no_weekend_no_past(self):
-        self.assertIn("weekend", self.claim("2027-01-09", "x1")[0]); self.assertIn("over", self.claim("2026-12-30", "x1")[0])
-        with mock.patch.dict(os.environ, BO_NOW="2026-12-31T15:00:00"): self.assertIn("over", self.claim("2026-12-31", "x1")[0])
+            self.assertEqual(slot.next_free(self.a), dt.date(2027, 1, 2)); [self.claim(f"2027-01-0{d}", f"s{d}") for d in (2, 3, 4)]; self.assertEqual(slot.next_free(self.a), dt.date(2027, 1, 6))
+    def test_weekend_yes_past_no(self):
+        self.assertEqual(self.claim("2027-01-09", "x1"), []); self.assertIn("over", self.claim("2026-12-30", "x2")[0])
+        with mock.patch.dict(os.environ, BO_NOW="2026-12-31T15:00:00"): self.assertIn("over", self.claim("2026-12-31", "x2")[0])
     def test_a_made_story_is_never_made_again(self):
         self.assertIn("already made", self.claim("2027-01-06", "lie_flower")[0]); self.assertIn("already made", self.claim("2027-01-06", "sea_school")[0])
         (self.a / "lab/odd_little_town/cats").mkdir(parents=True); self.assertIn("already made", self.claim("2027-01-06", "cats")[0])

@@ -4,7 +4,7 @@ Engine in one page: `lab/odd_little_town/v2/API.md` (read this, not the code). L
 
 ## The channel
 - Bo is a cartoon boy who tells what happens in HIS town, in first person. Deadpan, brave when it counts, kind in the end. It is his own account.
-- Promise to the viewer: one strange thing in Bo's town, every weekday at 17:00 Danish time, 60-90 seconds, one whole story with a twist.
+- Promise to the viewer: one strange thing in Bo's town, every single day, weekends too (Jonas, 31 Dec 2026), at 17:00 Danish time, 60-90 seconds, one whole story with a twist.
 - Account: TikTok, Buffer channel `6b2ada1901be4a856cb8ac25`, organisation `6b2ad9f2cd6841fa374355cc`. It is called curious.cap.kids until Jonas renames it around 30 Dec 2026 (Bo Bolt, @itsbobolt). Do not wait for that. Never write the account name in captions.
 
 ## The town sign (Jonas, 23 Dec 2026: this is what the channel is about)
@@ -39,10 +39,10 @@ The town sign may be used (1-2 s) but is no longer needed in every story.
 In the daily run nobody can answer: pick the title and script yourself, and make a DRAFT with our own free voice. Anatoly is Bo's final voice; his credits need Jonas' yes each time, and then `bo_voice.sh final` turns the draft into the video. A second character keeps its own free voice: see `lab/odd_little_town/lend_name/ed.py`, run after `final`. `shadow_home` (Be Home Before Your Shadow) waits for Jonas' yes: do not make it in the daily run.
 Test: compare average watch time and views of the first 5 against the older Bo videos (the_present: 5.5 s of 80 s). Longer is only better if people stay: if they do not, tell him.
 
-## DAILY RUN (weekdays)
+## DAILY RUN (every day, weekends too)
 The commands in one place (each needs `. ~/cck_env.sh`; exit code other than 0 = stop and read why):
 ```
-python3 channels/tools/bo_slot.py next                 the first free weekday
+python3 channels/tools/bo_slot.py next                 the first free day
 bash channels/tools/bo_new.sh <story> --date <day>     claims the day, makes the folder
 bash channels/tools/bo_voice.sh draft                  our own free voice (final = Anatoly, after Jonas' yes)
 python3 channels/tools/bo_look.py                      after bo_stills.sh: covered, cut off, dark or burnt out pictures
@@ -75,7 +75,7 @@ bash channels/tools/bo_render.sh                       asks bo_gate.py first: da
 Stories, scripts, pictures, sounds, covers, captions, hashtags, order of the series, posting time between 15 and 20, one new try of a failed post of your own, new places and side characters, pausing a weak series.
 
 ## What needs Jonas' yes
-Two videos a day, weekend posts, deleting or changing posts that are already public, new accounts or platforms, anything that costs money or credits, a new look for Bo or the main cast, talking to other people in his name.
+Two videos a day, deleting or changing posts that are already public, new accounts or platforms, anything that costs money or credits, a new look for Bo or the main cast, talking to other people in his name.
 
 ## Fixed limits
 - AI label: always on when a video is public. Uploads are private and without it; Jonas switches it on when he publishes, remind him every time. Bo is clearly a cartoon; never claim that he is a real person or invent comments, fans or numbers.
