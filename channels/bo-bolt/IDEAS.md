@@ -32,11 +32,11 @@ New on 27 Dec 2026, all with Bo as the exception in the opening (see LEARNINGS, 
 
 ## World recipe: titles offered to Jonas on 27 Dec 2026 (one rule, one emoji)
 - [x] Be Home Before Your Shadow 🌙 (approved by Jonas, story in lab/odd_little_town/shadow_home)
-Scripts ready that Jonas likes, in channels/bo-bolt/scripts/: (snow_remembers made 28 Dec, sea_school made 30 Dec, lie_flower made 31 Dec) lend_name. Make these before inventing new ones.
+Scripts ready that Jonas likes, in channels/bo-bolt/scripts/: (snow_remembers made 28 Dec, sea_school made 30 Dec, lie_flower and lend_name made 31 Dec). All used: write a new one from the titles below.
 - [ ] Don't Wake The Stairs 🪜 | stairs sleep at night and move when they dream; Bo sleepwalks
 - [ ] Every House Has One Secret Guest 🚪 | nobody has met theirs; Bo leaves food in the wrong place
 - [x] (made 30 Dec) The Sea Comes To School 🌊 | once a year the sea sits in class; Bo is the only one who cannot swim
-- [ ] Don't Lend Your Name ✋ | who borrows your name is you for a day; nobody wants Bo's, it is two letters
+- [x] (made 31 Dec) Don't Lend Your Name ✋ | who borrows your name is you for a day; nobody wants Bo's, it is two letters
 - [ ] Umbrellas Choose Their Owner ☂️ | Bo's has a hole
 - [ ] The Last Bus Goes Up 🚌 | it drives into the sky at midnight; Bo always misses it
 - [ ] Don't Feed The Statue 🗿 | Bo's hands always drop crumbs

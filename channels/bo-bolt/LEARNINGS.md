@@ -34,6 +34,9 @@ Newest first. Only things with numbers or with Jonas' own words behind them. One
 - 23 Dec 2026: Jonas: "you may polish our figures so they are more Roblox-like". Done in engine.js: straighter, blockier bodies and arms, knitted sweaters, denim with stitches, soles, hair with strands. They stay OUR figures (big square head, own drawn faces, wild hair, headphones, lightning jackets). Never copy the avatars, faces, items, logo or name of Roblox: another company owns them, and copies can get the account struck.
 - 23 Dec 2026: "Det er super godt" about the_sign and the new figures. From the next video on: the sign only briefly, and otherwise the WHOLE story, like the story in the video he showed. So longer (60-90 s), one line of events, real feelings, a secret that is solved.
 
+## Trends seen 31 Dec 2026, second check (web pages, their own numbers, not checked), used for lend_name
+- "In this town ..." cools down: growthcurve.co says the copies peaked 18-24 Nov (103 M plays) and fell to 4.7 M by early Dec; newengen.com (updated 25 Dec) still lists it. So: only the tag #inthistown, not the title. Title kept: Don't Lend Your Name.
+
 ## Trends seen 31 Dec 2026 (web pages, their own numbers, not checked), used for lie_flower
 - "In this town ..." is a trend itself: a cartoon voice says that nobody in town is locked in / everybody is easy, except me. virlo.ai: 14-20 Dec about 32 creators a day, 65 on 18 Dec, not in its list for this week. theinfluencerprogram.com: on its list for the week of 28 Dec ("Huss Huss Huss Locked In"). It is our own opening: the town does it, except Bo.
 - Used: title "In This Town, Every Lie Grows A Flower" instead of the "Every Lie Grows A Flower" from the script, tag #inthistown. Spoken text unchanged ("In my town").
