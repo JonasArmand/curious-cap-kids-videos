@@ -1,5 +1,5 @@
-# New text for the scheduled tasks (NOT active: waits for Jonas' yes and for the merge to main)
-Everything else in the two tasks stays as it is: time, connectors, notifications and all fixed limits. Only these places change.
+# Text for the scheduled tasks (ACTIVE since 31 Dec 2026, with Jonas' yes)
+What changed in the two tasks. Time, connectors, notifications and the other fixed limits stayed as they were.
 
 ## "Dagens Bo-video til TikTok (hverdage)"
 **The permission, replaces the paragraph "TILLADELSE FRA JONAS":**
