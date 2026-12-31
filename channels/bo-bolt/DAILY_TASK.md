@@ -1,4 +1,6 @@
 # Text for the scheduled tasks (ACTIVE since 31 Dec 2026, with Jonas' yes)
+**Newer, 31 Dec 2026 ("Brug Anatoly fast"): the daily task makes the finished video with Anatoly without asking, one take, 1,500 credits at most, and asks only about YouTube. This goes before the lines about asking below.** The live text is in the task itself. The task needs the ElevenLabs connector, which only Jonas can add on its page.
+
 What changed in the two tasks. Time, connectors, notifications and the other fixed limits stayed as they were.
 
 ## "Dagens Bo-video (hver dag)", every day at 05:41 since 31 Dec 2026 (Jonas: "hver eneste dag")

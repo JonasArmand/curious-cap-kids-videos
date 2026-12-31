@@ -15,4 +15,4 @@ Jonas owns this repo. Answer him in short, practical Danish. Videos are in Engli
 - Profile picture in the new look: lab/odd_little_town/profile_2027.png.
 - A scheduled task makes a video every day (weekends too, Jonas 31 Dec) by itself: check LOG.md first, never two videos for the same day.
 
-- Before any new scheduled production, follow PRODUCTION_GATE.md and claim the explicit publication date via bo_new.sh --date. If TAKEN/BLOCKED, stop. The 5 Jan lie_flower slot is already taken. No public publish or paid voice without Jonas.
+- Before any new scheduled production, follow PRODUCTION_GATE.md and claim the explicit publication date via bo_new.sh --date. If TAKEN/BLOCKED, stop. The 5 Jan lie_flower slot is already taken. No public publish without Jonas. Anatoly: Jonas' standing yes of 31 Dec 2026 covers ONE take for each day's one video (about 1,100 credits, 1,500 at most); every other credit needs his yes.
