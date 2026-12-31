@@ -1,14 +1,27 @@
 """bo_script_check.py <voice.py> [story.js t.json] : is the script shaped like the ones that hold viewers? CHECK = look again, not a law.
 Numbers from the skill blocky-3d-story-video (10 story videos with 3.5-26 M views; theirs run 2 min, so only rhythm and shape are used)."""
-import re, sys, os, glob, statistics as st, json, math
+import ast, re, sys, os, glob, statistics as st, json, math
 def lines(p):
-    m = re.search(r'^L\s*=\s*(\[.*?\])\s*$', open(p).read(), re.S | re.M); return eval(m[1], {}) if m else []
-P = sys.argv[1]; L = lines(P); T = ' '.join(L); W = lambda s: re.findall(r"[A-Za-z0-9'-]+", s.lower()); S = [s for s in re.split(r'(?<=[.!?])\s+', T) if W(s)]; n = [len(W(s)) for s in S]; tot = sum(n); bad = 0
+    # Read a literal list, never execute a screenplay or its Python.
+    try:
+        tree = ast.parse(open(p, encoding="utf-8").read())
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "L" for t in node.targets):
+                result = ast.literal_eval(node.value)
+                return result if isinstance(result, list) and all(isinstance(x, str) for x in result) else []
+    except (OSError, ValueError, SyntaxError):
+        return []
+    return []
+P = sys.argv[1]; L = lines(P);
+if not L or not any(x.strip() for x in L): sys.exit('CHECK no literal non-empty L screenplay')
+T = ' '.join(L); W = lambda s: re.findall(r"[A-Za-z0-9'-]+", s.lower()); S = [s for s in re.split(r'(?<=[.!?])\s+', T) if W(s)]; n = [len(W(s)) for s in S]; tot = sum(n); bad = 0
+if not n: sys.exit('CHECK no spoken words')
 def row(ok, name, val, tip=''):
     global bad; bad += not ok; print(('ok    ' if ok else 'CHECK ') + f'{name}: {val}' + (f'   <- {tip}' if tip and not ok else ''))
 sec = json.load(open(sys.argv[3]))['T'] if len(sys.argv) > 3 else tot / 3.0
-row(55 <= sec <= 92, 'length', f'{tot} words, {sec:.0f} s', '60-90 s'); row(2.4 <= tot / sec <= 3.75, 'pace', f'{tot/sec:.1f} words a second', 'about 3')
-row(n[0] <= 12, 'first line', f'{n[0]} words: {S[0]}', 'max 12 words, the strange thing itself'); row('my' in W(S[0] + ' ' + S[1]) or 'i' in W(S[0]), 'Bo tells it himself from the start', S[0][:50], '"my town", "my school", "I"')
+if not math.isfinite(sec) or sec <= 0: sys.exit('CHECK invalid duration')
+row(55 <= sec <= 165, 'length', f'{tot} words, {sec:.0f} s', '55–165 s; compare short and world-recipe tests'); row(2.4 <= tot / sec <= 3.75, 'pace', f'{tot/sec:.1f} words a second', 'about 3')
+row(n[0] <= 12, 'first line', f'{n[0]} words: {S[0]}', 'max 12 words, the strange thing itself'); row('my' in W(' '.join(S[:2])) or 'i' in W(S[0]), 'Bo tells it himself from the start', S[0][:50], '"my town", "my school", "I"')
 row(4 <= st.median(n) <= 8, 'typical sentence', f'{st.median(n):g} words', '5-7'); row(max(n) <= 20, 'longest sentence', f'{max(n)} words', 'split it')
 k = 100 * sum(x <= 4 for x in n) / len(n); row(18 <= k <= 55, 'very short sentences', f'{k:.0f} %', 'a quarter to a half: they are the punches'); j = 100 * sum(W(s)[0] in ('and', 'but', 'then', 'so', 'now') for s in S) / len(S); row(j >= 15, 'sentences that push on (And/But/Then/So)', f'{j:.0f} %', 'link the beats')
 row(n[-1] <= 9, 'last line', S[-1], 'short callback joke')

@@ -1,0 +1,12 @@
+{
+ "6b3076c5c4797562b75a5073": {"story": "swap_day", "format": "town sign", "seconds": 72.3},
+ "6b3076c5c4797562b75a5072": {"story": "look_up", "format": "town sign", "seconds": 74.2},
+ "6b3076c5c4797562b75a5071": {"story": "hair_truth", "format": "town sign", "seconds": 77.0},
+ "6b3076c5c4797562b75a5070": {"story": "laugh", "format": "rules", "seconds": 50.4},
+ "6b3076c5c4797562b75a506f": {"story": "hide_seek", "format": "town sign", "seconds": 88.9},
+ "6b2d44f07519988f6a488bd6": {"story": "the_present", "format": "town sign", "seconds": 80.3},
+ "6b2bde1599c01d442d5ddf46": {"story": "the_sign", "format": "town sign", "seconds": 40.0},
+ "6b2b9974bb9e79a598e39245": {"story": "red_button", "format": "do not press", "seconds": 34.1},
+ "6b35861eddab61a0f0e82769": {"story": "sea_school", "format": "world recipe", "seconds": 117.4},
+ "6b2ae46925cf95f5c3bfe203": {"story": null, "note": "Why do cats purr, from the time before Bo"}
+}

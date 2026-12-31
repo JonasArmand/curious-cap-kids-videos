@@ -1,3 +1,7 @@
+# Active brand: Bo Bolt (Curious Cap Kids is historical)
+
+Jonas confirmed Curious Cap Kids became Bo Bolt. Do not start a separate kids production or retry old failed uploads. Keep the legacy folder and posts intact; do not assume account mappings. For active production read [Bo Bolt production gate](bo-bolt/PRODUCTION_GATE.md). The table and setup below are historical reference, not permission to publish or spend.
+
 # Two channels, two operators
 Each channel is run on its own. An operator reads and writes ONLY its own folder and its own code.
 

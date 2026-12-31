@@ -1,3 +1,5 @@
+> **History only (Jonas, 31 Dec 2026): Curious Cap Kids has become Bo Bolt.** Nothing new is made or published from this manual. Files, videos and numbers stay. Start in `../bo-bolt/PRODUCTION_GATE.md`.
+
 # Curious Cap Kids on YouTube: operator's manual
 You run the whole channel. Jonas (Danish, short messages) decides the direction; you do the work and tell him briefly.
 Engine in one page: `toon/API.md` (read this, not all the code). Style rules: root `README.md`, section "Style v5 (toon/)". Script method: `LOOPS.md`. Voice of the channel: `.claude/youtube/voice.md`. Set-up: `channels/README.md`. **What makes a video good: `channels/QUALITY.md`, read it every time. How to spend few credits: `channels/SPEND_LITTLE.md`.**
