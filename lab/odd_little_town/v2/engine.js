@@ -84,3 +84,16 @@ function star([p,q,r]){const v=new THREE.Vector3(...p).project(cam),x=(v.x+1)*PW
 // ---------- captions ----------
 const o2=document.getElementById('o'),cx=o2.getContext('2d');
 function overlay(t,sub=1){cx.drawImage(cv,0,0,PW,PH);HIT.splice(0).forEach(star);const w=[...W].reverse().find(q=>t>=q[0]-.03);if(!w||t>w[1]+.35)return;const s=w[2].toLowerCase().replace(/^(bo|i)$/,c=>c==='bo'?'Bo':'I'),p=cl((t-w[0]+.03)/.1),k=.82+.18*back(p,2.6);cx.save();cx.translate(PW/2,PH*.735);cx.scale(k,k);cx.font='122px "Nunito Black"';cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.shadowColor='rgba(0,0,0,.35)';cx.shadowOffsetY=9;cx.shadowBlur=8;cx.lineWidth=32;cx.strokeStyle='#0c1005';cx.strokeText(s,0,0);cx.shadowColor='transparent';cx.fillStyle=window.CAPC||'#dcff2a';cx.fillText(s,0,0);cx.restore()}
+// ---------- what bo_look.py asks about the picture that was just drawn: big faces that look at us but are covered, cut off or behind the word ----------
+// Only the people the shot is about: a face must be at least 60 % of the biggest one. A crowd that covers itself is normal; for Bo everything in front counts.
+const RC=new THREE.Raycaster();window.FACES=()=>{const out=[],seen=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true},v=(o,x,y,z)=>o.localToWorld(new THREE.Vector3(x,y,z)),ALL=[...Object.entries(K),...X.map((g,i)=>['person '+i,g])],who=new Set(ALL.map(e=>e[1]));sc.updateMatrixWorld(true);cam.updateMatrixWorld(true);RC.camera=cam;
+const owner=o=>{for(;o;o=o.parent)if(who.has(o))return o;return null},solid=h=>{const m=[h.object.material].flat()[h.face?.materialIndex??0]??[h.object.material].flat()[0];return h.object.isMesh&&seen(h.object)&&m.visible!==false&&!(m.transparent&&(m.opacity<.6||m.alphaMap||m.blending!==THREE.NormalBlending))},big=[];
+for(const [id,g] of ALL){if(!seen(g))continue;const c=v(g.fp,0,0,0),n=v(g.fp,0,0,1).sub(c).normalize(),d=cam.position.clone().sub(c);if(n.dot(d.normalize())<.35)continue;
+const px=(x,y,z)=>{const p=v(g.H,x,y,z).project(cam);return[(p.x+1)*PW/2,(1-p.y)*PH/2,p.z]},m=px(0,.62,.7),h=Math.abs(px(0,.02,.6)[1]-px(0,1.34,.6)[1]);if(m[2]>1||h<190||m[0]<0||m[0]>PW||m[1]<0||m[1]>PH)continue;big.push({id,g,px,m,h})}
+const mx=Math.max(0,...big.map(b=>b.h));for(const{id,g,px,m,h}of big){if(h<mx*.6)continue;
+const q=[[-.78,.02],[.78,.02],[-.78,1.34],[.78,1.34]].map(([x,y])=>px(x,y,.6)),cut=Math.max(0,...q.map(p=>Math.max(-p[0],p[0]-PW,-p[1],p[1]-PH)))/h;if(cut>.3&&!id.startsWith('person'))out.push({id,kind:'cut',what:`${id}'s head is cut off by the edge`});
+let hid=0;for(const[x,y]of[[0,0],[-.26,.18],[.26,.18],[0,-.26],[-.2,-.1],[.2,-.1]]){const p=v(g.fp,x,y,.02),r=p.clone().sub(cam.position);RC.set(cam.position,r.clone().normalize());RC.near=.1;RC.far=r.length()-.05;if(RC.intersectObject(sc,true).some(w=>{const o=owner(w.object);return o!==g&&(!o||id==='bo')&&solid(w)}))hid++}
+if(hid>=2)out.push({id,kind:'covered',what:`something is in front of ${id}'s face (${hid} of 6 points)`});
+if(Math.abs(m[1]-PH*.735)<h*.3&&Math.abs(m[0]-PW/2)<h*.6)out.push({id,kind:'word',what:`the spoken word is on ${id}'s face`})}
+return out};
+const draw0=R.render;window.DRAW=on=>{R.render=on?draw0:()=>{}}; // off = only move the figures, for FACES: much faster

@@ -1,0 +1,22 @@
+[
+ {
+  "name": "Bo's own problem in the first 5 seconds (LEARNINGS.md, 28 Dec)",
+  "platform": "TikTok",
+  "measure": "avg_watch_s",
+  "baseline": 13.0,
+  "baseline_from": [
+   "laugh",
+   "the_present",
+   "hair_truth",
+   "hide_seek",
+   "look_up",
+   "swap_day"
+  ],
+  "stories": [
+   "snow_remembers",
+   "sea_school",
+   "lie_flower",
+   "lend_name"
+  ]
+ }
+]
