@@ -1,6 +1,6 @@
 # curious-cap-kids-videos
 
-Videos and build scripts for the YouTube channel Curious Cap Kids (@CuriousCapKids).
+Videos and build scripts for Bo Bolt (formerly Curious Cap Kids). Old videos and their history remain archived in place. Start with `channels/bo-bolt/PRODUCTION_GATE.md`; old setup and publication notes below are historical, not permission to produce or publish for Curious Cap Kids.
 
 **Two channels, run separately: start in `channels/README.md`.** Curious Cap Kids (YouTube) and Bo Bolt (TikTok) each have a manual, ideas, learnings and a log. Where this file and a manual disagree, the manual in `channels/` wins.
 

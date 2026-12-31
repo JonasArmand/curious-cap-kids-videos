@@ -53,3 +53,6 @@ Answer each with the time of the worst place. Write notes as `t=4.2 s, where, pr
 9. Does the last shot make you want to see the first one again?
 10. Is it as good as the best one we have made? (Bo: red_button, finished look. Kids: the ant video.)
 If helpers can be started, let one that has not seen the work answer the ten questions from the contact sheet alone.
+
+## Bo Bolt regression pass
+Before rendering, use the visual, voice and rights checks in bo-bolt/PRODUCTION_GATE.md; review starting frame, season reset, face/prop intersections, light clipping, necklace position and safe captions. Log shot/time and manual reviewer approval. A technical pass or sampled contact sheet is never proof of visual quality.

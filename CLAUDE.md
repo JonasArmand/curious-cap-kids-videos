@@ -1,6 +1,6 @@
 # Start here (Claude Code reads this by itself)
 Jonas owns this repo. Answer him in short, practical Danish. Videos are in English.
-- Two channels: `channels/README.md`. Bo Bolt (TikTok + YouTube Shorts): `channels/bo-bolt/PLAYBOOK.md`, then LEARNINGS.md and LOG.md there. Curious Cap Kids has its own folder; production was stopped by Jonas on 28 Dec 2026: ask before making anything for it.
+- Jonas confirmed Curious Cap Kids became Bo Bolt; Bo Bolt is the only active brand in this repo (TikTok + YouTube Shorts). Preserve legacy assets and history, do not resume old kids production. Read `channels/bo-bolt/PRODUCTION_GATE.md`, PLAYBOOK.md, LEARNINGS.md and LOG.md.
 - Setting up for a video: `bash channels/tools/setup.sh`, then `. ~/cck_env.sh` in every shell.
 - Never publish anything publicly, delete posts, or spend money or credits without his yes. Uploads are private; he publishes and switches the AI label on himself.
 - Bo never goes on the Curious Cap Kids YouTube channel.
@@ -12,3 +12,5 @@ Jonas owns this repo. Answer him in short, practical Danish. Videos are in Engli
 - Check the trends of the moment for every video (LEARNINGS.md).
 - Profile picture in the new look: lab/odd_little_town/profile_2027.png.
 - A scheduled task makes the weekday video by itself: check LOG.md first, never two videos for the same day.
+
+- Before any new scheduled production, follow PRODUCTION_GATE.md and claim the explicit publication date via bo_new.sh --date. If TAKEN/BLOCKED, stop. The 5 Jan lie_flower slot is already taken. No public publish or paid voice without Jonas.
