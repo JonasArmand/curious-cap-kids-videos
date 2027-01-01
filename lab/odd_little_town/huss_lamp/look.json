@@ -1,16 +1,16 @@
 {
- "key": "d03079fef9ca40cb",
- "shots": 70,
+ "key": "f154b4df56c851aa",
+ "shots": 69,
  "checks": [
-  "shot 6 at 8.0 s something is in front of leo's face (2 of 6 points)",
-  "shot 10 at 16.7 s mia's head is cut off by the edge",
+  "shot 5 at 7.5 s something is in front of bo's face (2 of 6 points)",
+  "shot 6 at 9.7 s something is in front of fire's face (2 of 6 points)",
+  "shot 10 at 16.9 s mia's head is cut off by the edge",
   "shot 11 at 17.4 s something is in front of max's face (2 of 6 points)",
-  "shot 22 at 30.1 s leo's head is cut off by the edge",
-  "shot 22 at 30.4 s mia's head is cut off by the edge",
-  "shot 38 at 52.1 s something is in front of bo's face (2 of 6 points)",
-  "shot 47 at 63.7 s something is in front of max's face (2 of 6 points)",
-  "shot 57 at 74.2 s leo's head is cut off by the edge"
+  "shot 22 at 30.3 s leo's head is cut off by the edge",
+  "shot 22 at 30.6 s mia's head is cut off by the edge",
+  "shot 27 at 37.0 s something is in front of bo's face (2 of 6 points)",
+  "shot 56 at 74.3 s leo's head is cut off by the edge"
  ],
- "answer": "Worst: breath passes half a face for a moment (6, 11, 38, 47) and children at the edge of group shots (10, 22, 57). Breath is the story, the main faces are free. All 70 shots looked at at two moments.",
- "at": "2027-01-01T09:59:06+00:00"
+ "answer": "Worst: breath passes half a face for a moment (5, 6, 11, 27) and children at the edge of group shots (10, 22, 56). Breath is the story, main faces are free. All 69 shots looked at again after the snow was taken away.",
+ "at": "2027-01-01T10:28:08+00:00"
 }
