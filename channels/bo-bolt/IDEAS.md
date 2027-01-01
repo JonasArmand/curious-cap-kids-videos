@@ -2,8 +2,7 @@
 Every story is one day with one sign and ONE whole story of 60-90 s; the sign itself is seen for 1-2 s (see PLAYBOOK, "The town sign"). The short ones below are only seeds: work them out into turns like the first four before writing. Tick off when made. Keep at least 10 unused signs.
 
 ## Signs, in this order
-**FIRST, Jonas asked for it on 1 Jan 2027 ("in my town" and "noget med hush"): the next new video.**
-- [ ] **Sign: HUSH.** "In my town, you get one loud day a year. I used mine on a sneeze." Everybody lives in hush: felt shoes, a whispering fire truck, a shout you can see. Bo has to be quiet the whole year, until somebody needs a shout. Title starts with "In My Town". At most 1,500 characters (ElevenLabs price). Joins the two older quiet ideas below (THE STREET IS ASLEEP, one loud day).
+- [x] (1 Jan, huss_lamp) Jonas asked for "in my town" and "noget med hush": the huss huss huss trend. Own story: the lamps run on huss.
 
 New on 27 Dec 2026, all with Bo as the exception in the opening (see LEARNINGS, the one change):
 - [x] (made 1 Jan as worry_bags: a storm takes everybody who has no worries; Bo's giant bag is the anchor) **Sign: CARRY WHAT WORRIES YOU.** "Today, everybody's worries are bags. Mine won't fit through the door." Leo has a tiny purse and is proud of it, Zoe has six shopping bags, the teacher pulls a trolley. Bo's is as big as a sofa, so he stays outside all day. Everybody tries to lift it and fails. Twist: it is so heavy because half of it is other people's: he picked up every bag somebody put down. Each one takes theirs back, and one small bag is left. Last: "It's a spelling test." New: bags of all sizes, the sofa bag, a doorway shot.

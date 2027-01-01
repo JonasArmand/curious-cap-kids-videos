@@ -34,6 +34,10 @@ Newest first. Only things with numbers or with Jonas' own words behind them. One
 - 23 Dec 2026: Jonas: "you may polish our figures so they are more Roblox-like". Done in engine.js: straighter, blockier bodies and arms, knitted sweaters, denim with stitches, soles, hair with strands. They stay OUR figures (big square head, own drawn faces, wild hair, headphones, lightning jackets). Never copy the avatars, faces, items, logo or name of Roblox: another company owns them, and copies can get the account struck.
 - 23 Dec 2026: "Det er super godt" about the_sign and the new figures. From the next video on: the sign only briefly, and otherwise the WHOLE story, like the story in the video he showed. So longer (60-90 s), one line of events, real feelings, a secret that is solved.
 
+## Trends seen 1 Jan 2027, used for huss_lamp (web pages, not checked at the source)
+- Jonas asked for "in my town" with "huss": the sound of hard breathing, from a deadpan "In this town ..." skit of 13 Nov 2026 (@larpniverse, a Roblox-style skit) and a remix (routenote.com, trendbriefly.com, slapclip.com). Past its peak by other pages (see 31 Dec), but still listed for the week of 28 Dec.
+- Used: only the word huss and our own "In my town" opening. NOT used: the sound, the remix, the lines, the look or the plot of the skit.
+
 ## Trends seen 1 Jan 2027, used for worry_bags (web pages, their own numbers, not checked)
 - virlo.ai/trends, 1 Jan: what grows is short sounds and jokes (Christmas money, a push-up challenge, confetti). No story or cartoon format and no "In this town" on its list any more. So no trend title: the rule as a warning, and only the tag #inthistown.
 - uppbeat.io (17 Dec, about the reports of TikTok and YouTube for 2027): figures that come back and the same kind of opening and title turn single videos into a series. We do that already: same cast, "In my town, ...".
