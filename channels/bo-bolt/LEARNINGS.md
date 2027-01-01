@@ -36,6 +36,8 @@ Newest first. Only things with numbers or with Jonas' own words behind them. One
 
 ## Trends seen 1 Jan 2027, used for huss_lamp (web pages, not checked at the source)
 - Jonas asked for "in my town" with "huss": the sound of hard breathing, from a deadpan "In this town ..." skit of 13 Nov 2026 (@larpniverse, a Roblox-style skit) and a remix (routenote.com, trendbriefly.com, slapclip.com). Past its peak by other pages (see 31 Dec), but still listed for the week of 28 Dec.
+- Changed by Jonas the same day: for huss_lamp the huss must be exactly the viral sound and he said we may copy it. Only the 0.6 s "huss huss huss" without music is used (from @larpniverse, 55.7 s in the original); the file stays out of this public repo. It is somebody else's recording: a claim on YouTube is possible. This is a yes for huss_lamp, not for other sounds.
+- Jonas: no winter in this one. Summer town: `window.WINTER=0`, no `snow()`/`snf()`, few small stars (big blurred ones look like snow).
 - Used: only the word huss and our own "In my town" opening. NOT used: the sound, the remix, the lines, the look or the plot of the skit.
 
 ## Trends seen 1 Jan 2027, used for worry_bags (web pages, their own numbers, not checked)

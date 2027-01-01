@@ -50,8 +50,10 @@ def flap(t,n=6,g=.3): [P(rustle(.07),t+.085*i,g) for i in range(n)]
 def zipp(T=.7): u=np.arange(int(T*SR))/SR; f=60+90*u/T; return np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*nz(T,3)*np.sin(np.pi*u/T)**.4*.35
 def bagd(t,g=.5): P(thud(.14,130),t,g); P(rustle(.2),t,g*.6)          # a bag lands or is taken
 def gust(a,b,g=.5): P(wind(b-a),a,g); P(rumble(b-a),a,g*.35)
-def huss_(f=1.,T=.34):   # our own breath: air in the throat, made from noise
-    u=np.arange(int(T*SR))/SR; e=np.minimum(1,u/.05)*np.exp(-u*7); return (nz(T,5)*.55+nz(T,18)*.9+nz(T,45)*.5*f)*e
+_h,_r=sf.read('viral.wav'); _h=resample_poly(_h,SR,_r) if _r!=SR else _h; _h=_h/np.abs(_h).max()
+_U=[_h[int(a*SR):int(b*SR)]*np.minimum(1,np.minimum(np.arange(int(b*SR)-int(a*SR)),np.arange(int(b*SR)-int(a*SR))[::-1])/(.004*SR)) for a,b in((.0,.235),(.235,.43),(.43,.635))]; _n=[0]
+def huss_(f=1.,T=.34): _n[0]+=1; return _U[_n[0]%3]*.8     # one viral huss, the next of the three every time
+def crunch(f=1.): u=np.arange(int(.1*SR))/SR; return (np.sin(2*np.pi*130*u)*np.exp(-u*55)*.9+nz(.1,7)*np.exp(-u*75)*.5)*f      # a shoe on cobbles
 def lon(t,g=.35): P(tok(1900),t,g*.5); P(glint(1320),t+.02,g); P(glint(1980),t+.07,g*.6)   # a lamp goes on
 def loff(t,g=.4): P(tok(700),t,g); P(slide(.28,420,160),t+.02,g*.35)                      # and off
 def jog(a,b,g=.3,gap=.27,br=.22):
@@ -59,7 +61,7 @@ def jog(a,b,g=.3,gap=.27,br=.22):
     for t in np.arange(a+.1,b-.15,gap*2): P(huss_(),t,br)
 # 0-4 the rule
 w_=W('LAMPS',0); [lon(w_-.35+.11*i,.28) for i in range(2,6)]; jog(0,E[0],.22,.24,.12); lon(W('HUSS',0),.3)
-jog(S[1],E[1],.35,.42,.28); [(P(huss_(1.2,.45),W('HUSS',2,i)+.28,.5),walk_(W('HUSS',2,i),W('HUSS',2,i)+.5,.25,.25)) for i in range(3)]
+jog(S[1],E[1],.35,.42,.28); [(P(crunch(),W('HUSS',2,i)+.02,.5),lon(W('HUSS',2,i),.12) if i%3==0 else 0) for i in range(9)]
 jog(S[3],E[3],.25,.21,.14); P(bark(),W('WHEN',3)+.25,.25); lon(W('WHEN',3)+.35,.35)
 walk_(S[4],E[4],.25,.24); P(huss_(),W('ONE',4,1)-.3,.4); lon(W('ONE',4,1)-.1,.6); P(pop(),W('ONE',4,1)-.1,.4)
 # 5-8 the promise
@@ -77,14 +79,14 @@ jog(S[13],E[13],.25,.44,.25); [P(tok(900),S[13]+.15+.28*i,.16) for i in range(9)
 jog(S[14],W('LIT',14),.25,.44,.3); lon(W('ONE',14)-.1,.55); P(lau('af_heart','Hahaha!',1.1),S[15]+.05,.14); P(huss_(1.3),W('ALMOST',15)-.1,.5); lon(W('ALMOST',15)+.12,.3); loff(W('ALMOST',15)+.6,.4); P(thud(.1,200),W('ALMOST',15)+.45,.4)
 P(tok(500),W('WHY',16),.25); hush(S[17]-.1,E[17]+.1,.3); P(musicbox([72,71,67],.2,.4),S[17]+.2,.45)
 # 18-23 he runs, he falls
-jog(S[18],E[18],.45,.22,.3); [(P(huss_(.7,.55),W('HUSS',19,i)+.28,.5),walk_(W('HUSS',19,i),W('HUSS',19,i)+.5,.3,.3)) for i in range(2)]
-P(wind(E[21]-S[20]),S[20]-.1,.35); w_=W('FELL',20); P(slide(.25,420,160),w_-.25,.2); P(thud(.3,70),w_,1.); P(crunch(1.3),w_+.02,.8); hush(w_,S[24],.0)
+jog(S[18],E[18],.45,.22,.3); [P(crunch(),W('HUSS',19,i)+.02,.5) for i in range(6)]
+P(wind(E[21]-S[20]),S[20]-.1,.35); w_=W('FELL',20); P(slide(.25,420,160),w_-.25,.2); P(thud(.3,70),w_,1.); P(crunch(1.3),w_+.06,.8); hush(w_,S[24],.0)
 P(huss_(.5,.6),W('NO',21),.3); P(huss_(.4,.5),E[21]-.1,.18); [P(tok(1500),S[22]+.15+.13*i,.14) for i in range(6)]; loff(W('WENT',22)+.15,.7); P(wind(E[24]-S[23]),S[23]-.1,.28)
 # 24-28 they come
-P(rustle(.2),S[24]+.5,.25); hush(S[24],S[25],.0); w_=S[25]; P(huss_(1.,.45),w_+.35,.4); lon(w_+.15,.5); walk_(w_,S[26],.2,.22)
+P(rustle(.2),S[24]+.5,.25); hush(S[24],S[25],.0); w_=S[25]; lon(w_+.15,.5); walk_(w_,S[26],.2,.22)
 jog(S[26],S[27],.4,.22,.3); [P(blub(500+80*(i%2),.08),W('IN',26)+.05+.22*i,.4) for i in range(4)]
 jog(S[27],W('THEN',27,1),.4,.19,.3); lon(S[27]+.1); jog(W('THEN',27,1),W('THEN',27,2),.4,.18,.3); lon(W('THEN',27,1)+.1); P(bark(),W('TEACHER',27)+.2,.3); jog(W('THEN',27,2),E[27],.6,.12,.4); [lon(W('WHOLE',27)+.1*i,.25) for i in range(5)]
-[(P(huss_(1.,.5),W('HUSS',28,i)+.3,.5+.15*i),P(huss_(.6,.5),W('HUSS',28,i)+.33,.35*i),P(thud(.2,70),W('HUSS',28,i),.5+.15*i)) for i in range(3)]
+[P(thud(.2,70),W('HUSS',28,i),.35+.05*i) for i in range(9)]
 # 29-32 the light, the window
 [lon(S[29]+.13*i,.4) for i in range(12)]; P(whoosh(),W('THE',29)-.1,.5); [lon(W('THE',29)+.08*i,.4) for i in range(8)]; P(load('crowd_cheer',2.0),W('THE',29),.14); P(musicbox([60,64,67,72,76,79],.24,.12),W('THE',29),.5)
 hush(S[30],E[32]+.2,.25); P(musicbox([72,None,76,None,74,None,71,None,72],.22,.42),W('THE',30)-.1,.6); P(creak(.5),W('IN',31),.15); P(musicbox([67,71,74,79],.22,.25),S[32]+.3,.6); lon(S[32]+.4,.35); P(snorepuff(),W('NEEDED',32),.25)
