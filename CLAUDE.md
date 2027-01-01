@@ -9,7 +9,7 @@ Jonas owns this repo. Answer him in short, practical Danish. Videos are in Engli
 ## Bo Bolt, where we are (31 Dec 2026; LOG.md is newer if they differ)
 - sea_school (The Sea Comes To School): finished. Jonas says he published it on YouTube himself and will post it on TikTok himself. The video file is in Buffer (TikTok draft 6b3584ac6fcef7f14c360252, YouTube draft 6b35856a066df54c82beecf4): do not publish those drafts, it would go up twice.
 - snow_remembers: in reserve, no day. Jonas said no for 1 Jan: do not send it.
-- huss_lamp (In My Town, Somebody Has To Huss): made 1 Jan for the same day, private on TikTok, vidIQ YouTube draft waits for Jonas' yes; ids in LOG.md.
+- huss_lamp (In My Town, Somebody Has To Huss): made 1 Jan for the same day, private on TikTok (Jonas publishes), sent to YouTube after his yes, public 1 Jan 17:00; ids in LOG.md.
 - lie_flower (Every Lie Grows A Flower): made 31 Dec for Tue 5 Jan, drafts in Buffer (TikTok and YouTube), Jonas publishes; ids in LOG.md. 
 - lend_name (Don't Lend Your Name): made 31 Dec for Wed 6 Jan, TikTok draft in Buffer, Jonas publishes. Next new videos: Sun 3 Jan, then Thu 7 Jan (`bo_slot.py next`).
 - worry_bags (Never Carry Somebody Else's Bag): made 1 Jan for Sat 2 Jan, private on TikTok, vidIQ YouTube draft waits for Jonas' yes; ids in LOG.md.
