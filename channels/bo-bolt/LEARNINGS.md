@@ -34,6 +34,11 @@ Newest first. Only things with numbers or with Jonas' own words behind them. One
 - 23 Dec 2026: Jonas: "you may polish our figures so they are more Roblox-like". Done in engine.js: straighter, blockier bodies and arms, knitted sweaters, denim with stitches, soles, hair with strands. They stay OUR figures (big square head, own drawn faces, wild hair, headphones, lightning jackets). Never copy the avatars, faces, items, logo or name of Roblox: another company owns them, and copies can get the account struck.
 - 23 Dec 2026: "Det er super godt" about the_sign and the new figures. From the next video on: the sign only briefly, and otherwise the WHOLE story, like the story in the video he showed. So longer (60-90 s), one line of events, real feelings, a secret that is solved.
 
+## Trends seen 1 Jan 2027, used for worry_bags (web pages, their own numbers, not checked)
+- virlo.ai/trends, 1 Jan: what grows is short sounds and jokes (Christmas money, a push-up challenge, confetti). No story or cartoon format and no "In this town" on its list any more. So no trend title: the rule as a warning, and only the tag #inthistown.
+- uppbeat.io (17 Dec, about the reports of TikTok and YouTube for 2027): figures that come back and the same kind of opening and title turn single videos into a series. We do that already: same cast, "In my town, ...".
+- newengen.com (4 Dec): resolutions and "what I want from 2027" run into January. Used only as the mood: what you carry for others and may give back. Title kept: Never Carry Somebody Else's Bag 🎒
+
 ## Trends seen 31 Dec 2026, second check (web pages, their own numbers, not checked), used for lend_name
 - "In this town ..." cools down: growthcurve.co says the copies peaked 18-24 Nov (103 M plays) and fell to 4.7 M by early Dec; newengen.com (updated 25 Dec) still lists it. So: only the tag #inthistown, not the title. Title kept: Don't Lend Your Name.
 
